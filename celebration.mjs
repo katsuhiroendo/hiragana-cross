@@ -1,4 +1,5 @@
 const durationMs = 3300;
+const retryDurationMs = 4900;
 let removalTimer;
 let finishPlayback;
 
@@ -16,7 +17,7 @@ export function showCelebration(container, { start, finish, retry = false } = {}
   const clip = retry ? 'retry-gods' : 'clear-dragon';
   const portrait = !retry && container.clientHeight > container.clientWidth;
   const movingClip = clip + (portrait ? '-portrait' : '');
-  const version = retry ? '1' : '3';
+  const version = retry ? '2' : '3';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function showImage(animated) {
@@ -29,7 +30,7 @@ export function showCelebration(container, { start, finish, retry = false } = {}
     }, { once: true });
     container.replaceChildren(image);
     clearTimeout(removalTimer);
-    removalTimer = setTimeout(() => clearCelebration(container), animated ? durationMs : 1400);
+    removalTimer = setTimeout(() => clearCelebration(container), animated ? (retry ? retryDurationMs : durationMs) : 1400);
   }
 
   if (reducedMotion) {
@@ -44,6 +45,7 @@ export function showCelebration(container, { start, finish, retry = false } = {}
   }
   video.src = 'assets/' + movingClip + '.webm?v=' + version;
   video.className = 'dragon-film';
+  if (retry) video.playbackRate = 2 / 3;
   video.muted = true;
   video.playsInline = true;
   const stillShowing = () => container.firstElementChild === video;

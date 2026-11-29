@@ -198,9 +198,9 @@ Object.assign(copy, {
 
 Object.assign(copy, {
   retryTitle: ['Try again!','Thử lại nhé!','ลองใหม่!','Cuba lagi!','Coba lagi!','¡Inténtalo de nuevo!','ざんねん！'],
-  retryDesc: ['−10 points · This puzzle restarts from an empty board.','−10 điểm · Màn này bắt đầu lại với bảng trống.',
-    '−10 คะแนน · เริ่มด่านนี้ใหม่ด้วยตารางว่าง','−10 mata · Mulakan semula dengan petak kosong.',
-    '−10 poin · Ulangi teka-teki ini dari papan kosong.','−10 puntos · Este nivel vuelve a empezar con el tablero vacío.',
-    '−10てん。この パズルを まっさらな マスから やりなおします。'],
+  retryDesc: ['−10 points · Try the incorrect word again.','−10 điểm · Hãy thử lại từ vừa điền sai.',
+    '−10 คะแนน · ลองเติมคำที่ผิดใหม่','−10 mata · Cuba semula perkataan yang salah.',
+    '−10 poin · Coba isi kembali kata yang salah.','−10 puntos · Vuelve a intentar la palabra incorrecta.',
+    '−10てん。まちがえた ことばだけ やりなおします。'],
   retryPlay: ['Try now','Thử ngay','เริ่มใหม่เลย','Cuba sekarang','Coba sekarang','Volver a jugar','すぐに やりなおす']
 });

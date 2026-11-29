@@ -1,6 +1,6 @@
-import { copy, languages, stages } from './content.mjs?v=9';
+import { copy, languages, stages } from './content.mjs?v=10';
 import { effect } from './audio.mjs?v=7';
-import { clearCelebration, showCelebration } from './celebration.mjs?v=8';
+import { clearCelebration, showCelebration } from './celebration.mjs?v=9';
 
 import { pointsForMove } from './scoring.mjs';
 import { topScores } from './ranking.mjs';
@@ -299,14 +299,21 @@ function input(value, reveal = false) {
   const current = word.cells.includes(state.cell) && !locked(state.cell)
     ? state.cell : word.cells.find(cell => !locked(cell));
   if (current === undefined) return;
-  const wrong = Boolean(value) && !reveal && value !== answer()[current];
-  if (wrong) {
-    retryPuzzle();
-    return;
-  }
   if (state.cells[current] === value && !reveal) return;
   const cells = [...state.cells];
   cells[current] = value;
+  // A shared tile can finish either the across word or the down word.
+  const incorrect = entry =>
+    entry.cells.includes(current) &&
+    entry.cells.every(cell => cells[cell]) &&
+    entry.cells.some((cell, index) => cells[cell] !== entry.answer[index]);
+  if (value && !reveal) {
+    const failedClue = incorrect(word) ? state.clue : words().findIndex(incorrect);
+    if (failedClue !== -1) {
+      retryPuzzle(failedClue, cells);
+      return;
+    }
+  }
   state = { ...state, cells, usedHint: state.usedHint || reveal, revealed: reveal ? [...state.revealed, current] : state.revealed };
   if (value) {
     const next = [...word.cells.slice(word.cells.indexOf(current) + 1), ...word.cells].find(cell => !locked(cell) && !cells[cell]);
@@ -330,10 +337,12 @@ function input(value, reveal = false) {
   update();
 }
 
-function retryPuzzle() {
-  const reset = empty(state.locale, state.stage, state);
+function retryPuzzle(clue, cells) {
+  const failedWord = words()[clue];
+  for (const cell of failedWord.cells) cells[cell] = '';
   scoreChange = pointsForMove({ completedWords: 0, wrong: true });
-  state = { ...state, cells: reset.cells, clue: reset.clue, cell: reset.cell, revealed: [],
+  state = { ...state, cells, clue, cell: failedWord.cells[0],
+    revealed: state.revealed.filter(cell => !failedWord.cells.includes(cell)),
     totalScore: state.totalScore + scoreChange, stageScore: state.stageScore + scoreChange };
   $('ime').value = '';
   update();
