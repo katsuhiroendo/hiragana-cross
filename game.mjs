@@ -13,7 +13,7 @@ const boards = stages.map(({ size, words }) => {
   }
   return cells;
 });
-const tracks = { a: 'Spring Tiles A' };
+const tracks = { a: 'Spring Tiles A', b: 'Spring Tiles B' };
 const initialAudio = { sound: true, music: 'a', musicVolume: 28, effectVolume: 65 };
 const volume = (value, fallback) => Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : fallback;
 function audioSettings(settings) {
