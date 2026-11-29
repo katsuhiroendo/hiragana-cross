@@ -187,24 +187,24 @@ let playing = false;
 let scoreChange = 0;
 const voice = new Audio();
 const music = new Audio();
-const victory = new Audio();
+const sceneMusic = new Audio();
 music.loop = true;
 let currentTrack = '';
 let ducked = false;
-let victoryStarted = false;
+let sceneMusicStarted = false;
 for (const [id, label] of Object.entries(tracks)) $('music').add(new Option(label, id));
 
 function mixMusic() {
   const volume = state.musicVolume / 100;
-  music.volume = volume * (victoryStarted ? .10 : ducked ? .20 : 1);
-  victory.volume = volume;
+  music.volume = volume * (sceneMusicStarted ? .10 : ducked ? .20 : 1);
+  sceneMusic.volume = volume;
 }
 
 function syncMusic() {
   mixMusic();
   if (!playing || document.hidden || !state.sound || !state.music || state.musicVolume === 0) {
     music.pause();
-    if (victoryStarted) stopVictory();
+    if (sceneMusicStarted) stopSceneMusic();
     return;
   }
   if (state.music !== currentTrack) {
@@ -214,23 +214,22 @@ function syncMusic() {
   if (music.paused) void music.play().catch(() => {});
 }
 
-function stopVictory() {
-  victoryStarted = false;
-  victory.pause();
+function stopSceneMusic() {
+  sceneMusicStarted = false;
+  sceneMusic.pause();
   mixMusic();
 }
 
-function playVictory() {
-  if (!playing || document.hidden || !state.sound || !state.music || !state.musicVolume || victoryStarted) return;
-  const track = state.stage % 2 === 0 ? 'a' : 'b';
-  victory.src = 'assets/bgm/dragon-victory-' + track + '.mp3';
-  victoryStarted = true;
+function playSceneMusic(track) {
+  if (!playing || document.hidden || !state.sound || !state.music || !state.musicVolume || sceneMusicStarted) return;
+  sceneMusic.src = 'assets/bgm/' + track + '.mp3';
+  sceneMusicStarted = true;
   mixMusic();
-  void victory.play().catch(stopVictory);
+  void sceneMusic.play().catch(stopSceneMusic);
 }
 
-victory.addEventListener('ended', stopVictory);
-victory.addEventListener('error', stopVictory);
+sceneMusic.addEventListener('ended', stopSceneMusic);
+sceneMusic.addEventListener('error', stopSceneMusic);
 
 function stopVoice() {
   voice.pause();
@@ -354,11 +353,12 @@ function retryPuzzle(clue, cells) {
       if (!state.sound || document.hidden) return;
       ducked = true;
       mixMusic();
+      playSceneMusic('storm-retry');
       effect('retry', state.effectVolume / 100);
     },
     finish: () => {
       ducked = false;
-      mixMusic();
+      stopSceneMusic();
       if (dialog.open) dialog.close();
     }
   });
@@ -570,7 +570,7 @@ function render() {
 
 function playWord(index) {
   if (!state.sound) return;
-  stopVictory();
+  stopSceneMusic();
   const word = words()[index];
   const prefix = puzzle().size === 4 ? '1-v' + state.revision + '-' : '';
   const source = word.voiceId ?? prefix + index;
@@ -618,7 +618,7 @@ function renderCelebration(done) {
   celebratingStage = state.stage;
   recordRanking();
   renderRanking($('clear-ranking'));
-  showCelebration($('celebration-show'), { start: playVictory, finish: stopVictory });
+  showCelebration($('celebration-show'), { start: () => playSceneMusic(state.stage % 2 === 0 ? 'dragon-victory-a' : 'dragon-victory-b'), finish: stopSceneMusic });
   const reviewWords = new Map(words().map((word, index) => [word.answer, index]));
   $('learned-words').replaceChildren(...[...reviewWords].map(([answer, index]) => {
     const review = button(answer + ' 🔊', () => playWord(index));
