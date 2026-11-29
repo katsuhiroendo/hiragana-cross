@@ -17,7 +17,7 @@ export function showCelebration(container, { start, finish } = {}) {
 
   function showImage(animated) {
     const image = document.createElement('img');
-    image.src = animated ? 'assets/clear-dragon.webp' : 'assets/clear-dragon-still.webp';
+    image.src = animated ? 'assets/clear-dragon.webp?v=2' : 'assets/clear-dragon-still.webp?v=2';
     image.alt = '';
     image.className = animated ? 'dragon-film' : 'dragon-still';
     if (animated) image.addEventListener('load', () => {
@@ -38,7 +38,7 @@ export function showCelebration(container, { start, finish } = {}) {
     showImage(true);
     return;
   }
-  video.src = 'assets/clear-dragon.webm';
+  video.src = 'assets/clear-dragon.webm?v=2';
   video.className = 'dragon-film';
   video.muted = true;
   video.playsInline = true;

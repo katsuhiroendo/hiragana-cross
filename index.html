@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ひらがなクロス · Hiragana Cross</title>
 <link rel="stylesheet" href="style.css?v=12">
-<link rel="stylesheet" href="arcade.css?v=3">
+<link rel="stylesheet" href="arcade.css?v=4">
 <main>
   <header>
     <div class="header-titles">
@@ -24,6 +24,7 @@
     <p id="puzzle-updated" role="status" data-text="puzzleUpdated" hidden></p>
     <button class="primary" id="resume" data-text="resume" hidden></button>
     <button id="start" data-text="start"></button>
+    <div id="home-ranking"></div>
   </section>
   <section id="play" hidden>
     <div class="progress"><strong id="stage"></strong><span id="size"></span><button id="sound" data-text="sound" aria-pressed="true"></button><button id="exit" data-text="exit"></button></div>
@@ -57,6 +58,7 @@
       <p><span data-text="stagePoints"></span> <strong id="clear-score"></strong></p>
       <p data-text="learned"></p>
       <div id="learned-words"></div>
+      <div id="clear-ranking"></div>
       <div class="actions"><button id="next" class="primary" data-text="next"></button><button id="home-button" data-text="home"></button></div>
     </section>
     <input id="ime" type="text" lang="ja" autocomplete="off" autocapitalize="off" inputmode="text">
@@ -71,5 +73,5 @@
     <a href="https://jls-prod.xendouk.workers.dev" id="back-jls-btn" class="primary auth-gate-link" data-text="openJls">Open JLS</a>
   </div>
 </div>
-<script type="module" src="game.mjs?v=13"></script>
+<script type="module" src="game.mjs?v=14"></script>
 </html>

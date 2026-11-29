@@ -1,8 +1,9 @@
-import { copy, languages, stages } from './content.mjs?v=7';
+import { copy, languages, stages } from './content.mjs?v=8';
 import { effect } from './audio.mjs?v=6';
-import { clearCelebration, showCelebration } from './celebration.mjs?v=5';
+import { clearCelebration, showCelebration } from './celebration.mjs?v=6';
 
 import { pointsForMove } from './scoring.mjs';
+import { topScores } from './ranking.mjs';
 
 const $ = id => document.getElementById(id);
 
@@ -324,6 +325,51 @@ function revealLetter() {
   if (cell !== undefined) input(answer()[cell], true);
 }
 
+const rankingKey = 'hiragana-cross:ranking:v1';
+
+function readRanking() {
+  try { return topScores(JSON.parse(localStorage.getItem(rankingKey))); }
+  catch { return []; }
+}
+
+function recordRanking() {
+  const ranked = topScores(readRanking(), {
+    uid: session.uid, name: typeof session.name === 'string' ? session.name : 'Player', score: state.totalScore
+  });
+  try { localStorage.setItem(rankingKey, JSON.stringify(ranked)); }
+  catch { /* Gameplay remains available when storage is full. */ }
+}
+
+function renderRanking(container) {
+  const scores = readRanking();
+  const heading = document.createElement('h3');
+  heading.textContent = t('topScores');
+  const scope = document.createElement('p');
+  scope.className = 'ranking-scope';
+  scope.textContent = t('localScores');
+  const items = document.createElement('ol');
+  const format = new Intl.NumberFormat(state.locale);
+  scores.forEach((score, index) => {
+    const entry = document.createElement('li');
+    const rank = document.createElement('span');
+    const name = document.createElement('span');
+    const total = document.createElement('strong');
+    rank.className = 'rank-medal';
+    rank.textContent = String(index + 1);
+    name.className = 'rank-name';
+    name.textContent = score.name;
+    total.textContent = format.format(score.score);
+    entry.append(rank, name, total);
+    items.append(entry);
+  });
+  if (!scores.length) {
+    const empty = document.createElement('p');
+    empty.className = 'rank-empty';
+    empty.textContent = t('noScores');
+    container.replaceChildren(heading, scope, empty);
+  } else container.replaceChildren(heading, scope, items);
+}
+
 function update() {
   $('status').textContent = '';
   persist();
@@ -400,7 +446,10 @@ function render() {
   $('play').hidden = !playing;
   $('resume').hidden = !saved;
   $('puzzle-updated').hidden = !puzzleUpdated || playing;
-  if (!playing) return;
+  if (!playing) {
+    renderRanking($('home-ranking'));
+    return;
+  }
   if (renderedStage !== state.stage) buildBoard();
   const main = document.querySelector('main');
   main.dataset.theme = puzzle().theme;
@@ -506,8 +555,13 @@ function renderCelebration(done) {
   $('celebration-progress').textContent = t('stage') + ' ' + (state.stage + 1) + ' / ' + stages.length + ' · ' + t('clear');
   $('course-progress').max = stages.length;
   $('course-progress').value = state.stage + 1;
-  if (celebratingStage === state.stage) return;
+  if (celebratingStage === state.stage) {
+    renderRanking($('clear-ranking'));
+    return;
+  }
   celebratingStage = state.stage;
+  recordRanking();
+  renderRanking($('clear-ranking'));
   showCelebration($('celebration-show'), { start: playVictory, finish: stopVictory });
   const reviewWords = new Map(words().map((word, index) => [word.answer, index]));
   $('learned-words').replaceChildren(...[...reviewWords].map(([answer, index]) => {

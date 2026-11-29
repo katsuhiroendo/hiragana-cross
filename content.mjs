@@ -97,10 +97,43 @@ const beginnerEntries = [
     ['South, the direction opposite north.','Hướng nam, đối diện hướng bắc.','ทิศใต้ ตรงข้ามกับทิศเหนือ','Selatan, arah yang bertentangan dengan utara.','Selatan, arah yang berlawanan dengan utara.','Sur, la dirección opuesta al norte.','きたの はんたいの ほうがく。']]
 ];
 
+const fourByFourEntries = [
+  ["すきやき", "four-0", ["Sukiyaki: thin beef and vegetables cooked in a sweet soy sauce broth", "Món bò và rau nấu với nước tương ngọt", "สุกี้ยากี้ญี่ปุ่น เนื้อวัวและผักต้มในน้ำซอสรสหวาน", "Hidangan daging lembu dan sayur dalam kuah kicap manis", "Hidangan daging sapi dan sayur dalam kuah kecap manis", "Carne de vacuno fina y verduras cocinadas con salsa de soja dulce", "うすい ぎゅうにくや やさいを あまからく にる なべりょうり"]],
+  ["こんきょ", "four-1", ["Evidence or a reason that supports what you say", "Căn cứ để chứng minh điều mình nói", "หลักฐานหรือเหตุผลที่รองรับสิ่งที่พูด", "Bukti atau alasan yang menyokong sesuatu kenyataan", "Bukti atau alasan yang mendukung pernyataan", "Prueba o razón que respalda lo que dices", "そう いえる りゆうや しょうこ"]],
+  ["やりとり", "four-2", ["An exchange, such as sending messages back and forth", "Sự trao đổi qua lại, chẳng hạn bằng tin nhắn", "การโต้ตอบไปมา เช่น การส่งข้อความ", "Pertukaran seperti menghantar mesej berbalas", "Pertukaran seperti berkirim pesan bolak-balik", "Intercambio, por ejemplo de mensajes de ida y vuelta", "メッセージなどを たがいに おくったり うけとったり すること"]],
+  ["かんり", "four-3", ["Managing something, such as money or a schedule", "Việc quản lý tiền bạc hoặc lịch trình", "การจัดการ เช่น จัดการเงินหรือตารางเวลา", "Mengurus sesuatu seperti wang atau jadual", "Mengelola sesuatu, seperti uang atau jadwal", "Gestionar algo, como el dinero o un horario", "おかねや よていなどを きちんと まとめて あつかうこと"]],
+  ["すこやか", "four-4", ["Healthy, as in a child growing up healthy", "Khỏe mạnh, như một đứa trẻ lớn lên khỏe mạnh", "แข็งแรง เช่น เด็กที่เติบโตอย่างแข็งแรง", "Sihat, seperti kanak-kanak yang membesar dengan sihat", "Sehat, seperti anak yang tumbuh sehat", "Sano, como un niño que crece con buena salud", "からだや こころが げんきな ようす"]],
+  ["きんりん", "four-5", ["The area close by, such as the area around your house", "Khu vực lân cận, như xung quanh nhà", "บริเวณใกล้เคียง เช่น รอบบ้าน", "Kawasan berdekatan, seperti sekitar rumah", "Daerah sekitar, seperti sekitar rumah", "Zona cercana, por ejemplo alrededor de tu casa", "いえなどの まわりに ある、ちかい ばしょ"]],
+  ["やきとり", "four-6", ["Pieces of chicken grilled on skewers", "Thịt gà xiên nướng", "ไก่เสียบไม้ย่าง", "Ayam yang dipanggang pada lidi", "Ayam yang dipanggang dengan tusuk", "Brochetas de pollo a la parrilla", "とりの にくを くしに さして やいた たべもの"]],
+  ["きょり", "four-7", ["How far apart two places are", "Khoảng cách giữa hai nơi", "ระยะห่างระหว่างสองสถานที่", "Jarak antara dua tempat", "Jarak antara dua tempat", "Distancia entre dos lugares", "ふたつの ばしょが どのくらい はなれているか"]],
+  ["ときどき", "four-8", ["Sometimes, on some occasions", "Đôi khi", "บางครั้ง", "Kadang-kadang", "Kadang-kadang", "A veces", "いつも ではなく、たまに"]],
+  ["しんじゅ", "four-9", ["A shiny round gem made inside an oyster", "Viên ngọc sáng tròn hình thành trong con trai", "ไข่มุกกลมแวววาวที่เกิดในหอย", "Mutiara bulat berkilau yang terbentuk dalam tiram", "Mutiara bulat berkilau yang terbentuk dalam tiram", "Perla redonda y brillante que se forma en una ostra", "かいの なかで できる、まるくて ひかる たま"]],
+  ["よじょう", "four-10", ["Left over, such as food prepared in excess", "Phần dư, như đồ ăn làm nhiều hơn mức cần", "ส่วนที่เหลือเกิน เช่น อาหารที่ทำเกินจำเป็น", "Lebihan, seperti makanan yang disediakan melebihi keperluan", "Kelebihan, seperti makanan yang dibuat melebihi kebutuhan", "Excedente, como comida preparada de más", "ひつような ぶんより おおくて、あまった ぶん"]],
+  ["りょうり", "four-11", ["Cooking, or a dish prepared to eat", "Việc nấu ăn hoặc món ăn đã chế biến", "การทำอาหาร หรืออาหารที่ทำเสร็จแล้ว", "Memasak atau hidangan yang sudah disediakan", "Memasak atau hidangan yang sudah dibuat", "Cocinar o un plato ya preparado", "たべものを つくることや、つくった たべもの"]],
+  ["としより", "four-12", ["An elderly person", "Người cao tuổi", "ผู้สูงอายุ", "Orang yang sudah lanjut usia", "Orang lanjut usia", "Una persona mayor", "ねんれいが たかい ひと"]],
+  ["きんじょ", "four-13", ["The neighborhood close to where you live", "Khu phố gần nơi bạn sống", "ละแวกใกล้บ้าน", "Kawasan berhampiran tempat tinggal", "Lingkungan dekat tempat tinggal", "El vecindario cerca de donde vives", "じぶんの いえの すぐ ちかく"]],
+  ["どじょう", "four-14", ["A small freshwater fish with whiskers that lives in muddy water", "Cá chạch nhỏ có râu sống ở vùng nước bùn", "ปลาน้ำจืดตัวเล็กมีหนวดที่อาศัยในน้ำโคลน", "Ikan air tawar kecil bermisai yang hidup di air berlumpur", "Ikan air tawar kecil berkumis yang hidup di air berlumpur", "Locha: pez pequeño de agua dulce con barbas que vive en agua fangosa", "たんぼなどの どろに すむ、ひげの ある ちいさな さかな"]],
+  ["まいとし", "four-15", ["Every year", "Mỗi năm", "ทุกปี", "Setiap tahun", "Setiap tahun", "Cada año", "いちねんに いちどずつ、なんねんも"]],
+  ["えんりょ", "four-16", ["Holding back out of politeness, as when refusing an extra serving", "Giữ ý vì lịch sự, chẳng hạn từ chối phần ăn thêm", "เกรงใจ เช่น ปฏิเสธอาหารเพิ่มอย่างสุภาพ", "Menahan diri kerana sopan, seperti menolak hidangan tambahan", "Menahan diri demi sopan santun, seperti menolak porsi tambahan", "Contenerse por cortesía, como al rechazar otra ración", "あいてに きを つかって、じぶんの したいことを ひかえること"]],
+  ["むしょう", "four-17", ["Free of charge, with no payment required", "Miễn phí, không cần trả tiền", "ฟรี ไม่ต้องจ่ายเงิน", "Percuma, tidak perlu membayar", "Gratis, tidak perlu membayar", "Gratuito, sin pagar nada", "おかねを はらわなくて よいこと"]],
+  ["まえむき", "four-18", ["Positive and ready to try, even after a setback", "Tích cực và sẵn sàng thử lại dù gặp thất bại", "คิดบวกและพร้อมลองแม้จะเจอความล้มเหลว", "Bersikap positif dan sedia mencuba walaupun pernah gagal", "Bersikap positif dan siap mencoba walaupun pernah gagal", "Positivo y dispuesto a intentarlo pese a un revés", "うまく いかなくても、つぎに むけて がんばろうと する ようす"]],
+  ["いんしゅ", "four-19", ["Drinking alcohol", "Việc uống đồ có cồn", "การดื่มเครื่องดื่มแอลกอฮอล์", "Meminum minuman beralkohol", "Meminum minuman beralkohol", "Consumo de bebidas alcohólicas", "おさけを のむこと"]],
+  ["とりょう", "four-20", ["Paint used to cover a wall or other surface", "Sơn phủ lên tường hoặc bề mặt khác", "สีสำหรับทาผนังหรือพื้นผิว", "Cat untuk menyalut dinding atau permukaan", "Cat untuk melapisi dinding atau permukaan", "Pintura para recubrir una pared u otra superficie", "かべなどに ぬって、いろを つける ざいりょう"]],
+  ["しょうり", "four-21", ["Victory in a game or competition", "Chiến thắng trong trò chơi hoặc cuộc thi", "ชัยชนะในการเล่นหรือการแข่งขัน", "Kemenangan dalam permainan atau pertandingan", "Kemenangan dalam permainan atau perlombaan", "Victoria en un juego o competición", "しあいや ゲームで かつこと"]],
+];
+const fourByFourGrids = [
+  { across: ['すきやき', 'こんきょ', 'やりとり', 'かんり'], down: ['すこやか', 'きんりん', 'やきとり', 'きょり'] },
+  { across: ['ときどき', 'しんじゅ', 'よじょう', 'りょうり'], down: ['としより', 'きんじょ', 'どじょう', 'きゅうり'] },
+  { across: ['まいとし', 'えんりょ', 'むしょう', 'きゅうり'], down: ['まえむき', 'いんしゅ', 'とりょう', 'しょうり'] }
+];
+
 const beginnerWords = new Map([
   ...vocabulary.map(([answer, ...clues], index) => [answer, { answer, clues, voiceId: 'vocab-' + index }]),
-  ...beginnerEntries.map(([answer, voiceId, clues]) => [answer, { answer, clues, voiceId: 'beginner-' + voiceId }])
+  ...[...beginnerEntries, ...fourByFourEntries].map(([answer, voiceId, clues]) => [answer, { answer, clues, voiceId: 'beginner-' + voiceId }])
 ]);
+
+const cucumber = openingStages[1].words.find(word => word.answer === 'きゅうり');
+beginnerWords.set(cucumber.answer, { answer: cucumber.answer, clues: cucumber.clues, icon: cucumber.icon, voiceId: '1-v2-3' });
 
 const starterGrid = [['さくら', 0], ['いるい', 3], ['とまと', 6], ['さいと', 0, true], ['くるま', 1, true], ['らいと', 2, true]];
 
@@ -110,10 +143,10 @@ const beginnerGrids = [
   [['かお', 0], ['みなみ', 3], ['かぎ', 7], ['かみ', 0, true], ['おなか', 1, true], ['みぎ', 5, true]]
 ];
 
-function beginnerPuzzle(entries) {
+function checkedPuzzle(entries, size) {
   return entries.map(([answer, start, vertical]) => ({
     ...beginnerWords.get(answer), direction: vertical ? 'down' : 'across',
-    cells: [...answer].map((_, index) => start + index * (vertical ? 3 : 1))
+    cells: [...answer].map((_, index) => start + index * (vertical ? size : 1))
   }));
 }
 
@@ -121,14 +154,18 @@ export const stages = themes.flatMap(([theme, color], index) => {
   const size = index + 3;
   const opening = openingStages[index];
   const added = grids[size].slice(0, opening ? 3 : 4).map((entries, puzzleIndex) => ({
-    size, theme, color, ...(size >= 5 ? { barred: true, revision: 2 } : {}), ...(size === 3 ? { revision: 2 } : {}), id: size + 'x' + size + '-' + (puzzleIndex + (opening ? 2 : 1)),
-    words: size === 3 ? beginnerPuzzle(beginnerGrids[puzzleIndex]) : entries.map(([wordIndex, start, vertical]) => {
+    size, theme, color, ...(size >= 5 ? { barred: true, revision: 2 } : {}), ...(size <= 4 ? { revision: 2 } : {}), id: size + 'x' + size + '-' + (puzzleIndex + (opening ? 2 : 1)),
+    words: size === 3 ? checkedPuzzle(beginnerGrids[puzzleIndex], size)
+      : size === 4 ? checkedPuzzle([
+        ...fourByFourGrids[puzzleIndex].across.map((word, row) => [word, row * size]),
+        ...fourByFourGrids[puzzleIndex].down.map((word, col) => [word, col, true])
+      ], size) : entries.map(([wordIndex, start, vertical]) => {
       const [answer, ...clues] = vocabulary[wordIndex];
       return { answer, clues, direction: vertical ? 'down' : 'across', voiceId: 'vocab-' + wordIndex,
         cells: [...answer].map((_, index) => start + index * (vertical ? size : 1)) };
     })
   }));
-  if (size === 3) return [{ ...opening, color, revision: 2, id: '3x3-1', words: beginnerPuzzle(starterGrid) }, ...added];
+  if (size === 3) return [{ ...opening, color, revision: 2, id: '3x3-1', words: checkedPuzzle(starterGrid, size) }, ...added];
   return opening ? [{ ...opening, color, id: size + 'x' + size + '-1' }, ...added] : added;
 });
 
@@ -150,4 +187,11 @@ Object.assign(copy, {
     '100 per kata · −10 jika salah · −25 per huruf bantuan · +50 jika selesai tanpa bantuan',
     '100 por palabra · −10 por error · −25 por letra revelada · +50 por completar sin revelar letras',
     '1ことば 100てん・まちがい −10・1もじ みる −25・ヒントなしで クリア +50']
+});
+
+
+Object.assign(copy, {
+  topScores: ['Top 3 scores','3 điểm cao nhất','คะแนนสูงสุด 3 อันดับ','3 skor tertinggi','3 skor tertinggi','Las 3 mejores puntuaciones','とくてん TOP 3'],
+  localScores: ['On this browser','Trên trình duyệt này','ในเบราว์เซอร์นี้','Dalam pelayar ini','Di peramban ini','En este navegador','この ブラウザーの きろく'],
+  noScores: ['Clear a puzzle to set the first score.','Giải một ô chữ để ghi điểm đầu tiên.','ไขปริศนาเพื่อบันทึกคะแนนแรก','Selesaikan teka silang kata untuk mencatat skor pertama.','Selesaikan teka-teki untuk mencatat skor pertama.','Resuelve un crucigrama para registrar la primera puntuación.','パズルを クリアして、さいしょの きろくを つくろう。']
 });
