@@ -188,25 +188,11 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
   #learned-words {max-height:91px;}
 }
 
-#board.barred {gap:1px;border-radius:14px;}
-#board.barred .tile {position:relative;border-radius:3px;box-shadow:none;border-width:1px;}
-#board.barred .tile.bar-right::after,#board.barred .tile.bar-bottom::before {
-  content:'';position:absolute;background:var(--stage-color);pointer-events:none;z-index:1;
-}
-#board.barred .tile.bar-right::after {right:-2px;top:-1px;bottom:-2px;width:4px;}
-#board.barred .tile.bar-bottom::before {bottom:-2px;left:-1px;right:-2px;height:4px;}
-#bar-help {margin-top:7px;font-size:.82rem;font-weight:700;text-align:center;}
-@media (min-width:760px) {
-  #board.barred.dense {width:min(95%,410px,max(200px,calc(100svh - 297px)));}
-}
-
 #board {container-type:inline-size;}
 #board .tile {
   display:grid;place-items:center;overflow:hidden;line-height:1;
   font-size:clamp(.65rem,calc(64cqi / var(--size,3)),3.45rem);
 }
-#board.barred .tile.bar-right::after {right:-1px;top:0;bottom:0;width:3px;}
-#board.barred .tile.bar-bottom::before {bottom:-1px;left:0;right:0;height:3px;}
 
 
 .dragon-film,.dragon-still {

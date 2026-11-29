@@ -1,4 +1,4 @@
-import { copy, languages, stages } from './content.mjs?v=12';
+import { copy, languages, stages } from './content.mjs?v=13';
 import { effect } from './audio.mjs?v=7';
 import { clearCelebration, showCelebration } from './celebration.mjs?v=9';
 
@@ -447,16 +447,7 @@ function buildBoard() {
   focusedClue = -1;
   $('board').replaceChildren();
   $('clues').replaceChildren();
-  const { size, barred } = puzzle();
-  $('board').style.setProperty('--size', size);
-  $('board').classList.toggle('barred', Boolean(barred));
-  $('bar-help').hidden = !barred;
-  const across = new Set();
-  const down = new Set();
-  if (barred) for (const word of words()) {
-    const open = word.direction === 'across' ? across : down;
-    word.cells.slice(0, -1).forEach(cell => open.add(cell));
-  }
+  $('board').style.setProperty('--size', puzzle().size);
   tiles = answer().map((letter, cell) => {
     if (!letter) {
       const block = document.createElement('div');
@@ -469,10 +460,6 @@ function buildBoard() {
       if (event.pointerType === 'mouse' && !$('ime').disabled) $('ime').focus({ preventScroll: true });
     });
     tile.className = 'tile';
-    if (barred) {
-      tile.classList.toggle('bar-right', cell % size !== size - 1 && !across.has(cell));
-      tile.classList.toggle('bar-bottom', cell < size * (size - 1) && !down.has(cell));
-    }
     tile.lang = 'ja';
     $('board').append(tile);
     return tile;

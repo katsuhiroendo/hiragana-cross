@@ -1,4 +1,4 @@
-import { vocabulary, grids } from './course-data.mjs?v=2';
+import { vocabulary, grids } from './course-data.mjs?v=3';
 
 export const languages = [
   ['en','🇬🇧','English'], ['vi','🇻🇳','Tiếng Việt'], ['th','🇹🇭','ไทย'],
@@ -140,6 +140,18 @@ const fiveByFiveEntries = [
   ["しゅういつ", "five-10", ["Outstanding, as in an especially fine work", "Xuất sắc, chẳng hạn một tác phẩm đặc biệt hay", "ยอดเยี่ยมโดดเด่น เช่น ผลงานที่ดีเป็นพิเศษ", "Cemerlang dan menonjol, misalnya sebuah karya yang sangat baik", "Sangat unggul, misalnya sebuah karya yang istimewa", "Sobresaliente, como una obra especialmente lograda", "たくさんの さくひんの なかで、とくに すぐれて いること"]],
   ["いう", "five-11", ["To say something aloud", "Nói thành lời", "พูดออกมาเป็นคำ", "Mengucapkan sesuatu", "Mengucapkan sesuatu", "Decir algo en voz alta", "ことばを こえに だす"]],
   ["くき", "five-12", ["The stem of a plant that holds up leaves and flowers", "Thân cây đỡ lá và hoa", "ลำต้นของพืชที่รองรับใบและดอก", "Batang tumbuhan yang menyokong daun dan bunga", "Batang tumbuhan yang menyangga daun dan bunga", "Tallo de una planta que sostiene las hojas y las flores", "はなや はっぱを ささえる、しょくぶつの ほそい ぶぶん"]],
+  ["うつくしい", "five-13", ["Beautiful to look at, like a sunset", "Đẹp, như cảnh hoàng hôn", "สวยงาม เช่น พระอาทิตย์ตก", "Indah dipandang, seperti matahari terbenam", "Indah dipandang, seperti matahari terbenam", "Hermoso a la vista, como un atardecer", "ゆうやけ などが とても きれいな ようす"]],
+  ["たいりょく", "five-14", ["Physical strength and stamina for running or working", "Thể lực để chạy hoặc làm việc", "กำลังกายและความอึดสำหรับวิ่งหรือทำงาน", "Kekuatan dan daya tahan badan untuk berlari atau bekerja", "Kekuatan dan daya tahan tubuh untuk berlari atau bekerja", "Fuerza y resistencia física para correr o trabajar", "はしったり はたらいたり する ための、からだの ちから"]],
+  ["かくど", "five-15", ["How wide a corner opens, measured in degrees", "Độ mở của một góc, đo bằng độ", "ความกว้างของมุม วัดเป็นองศา", "Bukaan antara dua garis, diukur dalam darjah", "Bukaan antara dua garis, diukur dalam derajat", "Abertura entre dos líneas, medida en grados", "２ほんの せんが つくる かどの ひろがり。９０ど などで あらわす"]],
+  ["けいえい", "five-16", ["Running a business, such as a shop or restaurant", "Điều hành một cơ sở kinh doanh, như cửa hàng hoặc nhà hàng", "การบริหารกิจการ เช่น ร้านค้าหรือร้านอาหาร", "Mengurus perniagaan seperti kedai atau restoran", "Mengelola usaha seperti toko atau restoran", "Gestión de un negocio, como una tienda o un restaurante", "みせや かいしゃを うごかして いくこと"]],
+  ["どくしん", "five-17", ["Being unmarried", "Chưa kết hôn", "สถานะโสด ยังไม่ได้แต่งงาน", "Bujang, belum berkahwin", "Lajang, tidak menikah", "Estado de soltero, sin estar casado", "けっこん していない こと"]],
+  ["うた", "five-18", ["A song you can sing", "Bài hát", "เพลงที่ร้องได้", "Lagu yang boleh dinyanyikan", "Lagu yang bisa dinyanyikan", "Canción que puedes cantar", "メロディーに あわせて、こえに だす おんがく"]],
+  ["けど", "five-19", ["But or although, in casual conversation", "Nhưng, trong lời nói thân mật", "แต่ ในภาษาพูดแบบกันเอง", "Tetapi, dalam perbualan santai", "Tapi, dalam percakapan santai", "Pero, en una conversación informal", "「いきたい＿＿、じかんが ない」の「でも」に にた ことば"]],
+  ["つい", "five-20", ["Without meaning to, as when you eat one more cookie", "Vô tình làm, như lỡ ăn thêm một cái bánh quy", "เผลอทำ เช่น เผลอกินคุกกี้อีกชิ้น", "Terbuat tanpa sengaja, seperti termakan sekeping lagi biskut", "Tanpa sengaja, seperti kebablasan makan satu kukis lagi", "Sin querer, como cuando comes otra galleta sin pensarlo", "その つもりは なかったのに、してしまう ときの ことば"]],
+  ["いく", "five-21", ["To go from here to another place", "Đi từ đây đến nơi khác", "ไปจากที่นี่ไปยังที่อื่น", "Pergi dari sini ke tempat lain", "Pergi dari sini ke tempat lain", "Ir de aquí a otro lugar", "ここから べつの ばしょへ むかう"]],
+  ["くりかえし", "five-22", ["Doing the same thing again and again", "Làm đi làm lại cùng một việc", "ทำสิ่งเดิมซ้ำแล้วซ้ำอีก", "Melakukan perkara yang sama berulang kali", "Melakukan hal yang sama berulang kali", "Hacer lo mismo una y otra vez", "おなじ ことを なんかいも すること"]],
+  ["しょくいん", "five-23", ["A staff member at a school or public office", "Nhân viên ở trường học hoặc cơ quan công", "เจ้าหน้าที่ของโรงเรียนหรือหน่วยงานรัฐ", "Kakitangan di sekolah atau pejabat awam", "Staf di sekolah atau kantor pemerintahan", "Miembro del personal de una escuela u oficina pública", "がっこうや やくしょで はたらく ひと"]],
+  ["いくど", "five-24", ["How many times, as in wondering how often something happened", "Bao nhiêu lần, khi hỏi số lần một việc xảy ra", "กี่ครั้ง ใช้ถามจำนวนครั้งที่เกิดขึ้น", "Berapa kali sesuatu berlaku", "Berapa kali sesuatu terjadi", "Cuántas veces ocurrió algo", "「なんど」と おなじ いみの ３もじの ことば"]],
 ];
 
 const fiveByFiveGrid = [
@@ -155,6 +167,21 @@ const fiveByFiveGrid = [
   ["しゅういつ", 3, true],
   ["いう", 4, true],
   ["くき", 19, true],
+];
+
+const secondFiveByFiveGrid = [
+  ["うつくしい", 0],
+  ["たいりょく", 5],
+  ["かくど", 12],
+  ["けいえい", 15],
+  ["どくしん", 20],
+  ["うた", 0, true],
+  ["けど", 15, true],
+  ["つい", 1, true],
+  ["いく", 16, true],
+  ["くりかえし", 2, true],
+  ["しょくいん", 3, true],
+  ["いくど", 4, true],
 ];
 
 const beginnerWords = new Map([
@@ -183,8 +210,9 @@ function checkedPuzzle(entries, size) {
 export const stages = themes.flatMap(([theme, color], index) => {
   const size = index + 3;
   const opening = openingStages[index];
-  const added = grids[size].slice(0, opening ? 3 : 4).map((entries, puzzleIndex) => ({
-    size, theme, color, ...(size >= 5 ? { barred: true, revision: 2 } : {}), ...(size <= 4 ? { revision: 2 } : {}), id: size + 'x' + size + '-' + (puzzleIndex + (opening ? 2 : 1)),
+  const firstAdded = size === 5 ? 3 : opening ? 2 : 1;
+  const added = grids[size].slice(0, 5 - firstAdded).map((entries, puzzleIndex) => ({
+    size, theme, color, revision: size >= 5 ? 3 : 2, id: size + 'x' + size + '-' + (puzzleIndex + firstAdded),
     words: size === 3 ? checkedPuzzle(beginnerGrids[puzzleIndex], size)
       : size === 4 ? checkedPuzzle([
         ...fourByFourGrids[puzzleIndex].across.map((word, row) => [word, row * size]),
@@ -196,8 +224,10 @@ export const stages = themes.flatMap(([theme, color], index) => {
     })
   }));
   if (size === 5) {
-    const first = { size, theme, color, id: '5x5-1', revision: 3, words: checkedPuzzle(fiveByFiveGrid, size) };
-    return [first, ...added.slice(1)];
+    const checked = [fiveByFiveGrid, secondFiveByFiveGrid].map((grid, index) => ({
+      size, theme, color, id: '5x5-' + (index + 1), revision: 3, words: checkedPuzzle(grid, size)
+    }));
+    return [...checked, ...added];
   }
   if (size === 3) return [{ ...opening, color, revision: 2, id: '3x3-1', words: checkedPuzzle(starterGrid, size) }, ...added];
   return opening ? [{ ...opening, color, id: size + 'x' + size + '-1' }, ...added] : added;
@@ -209,7 +239,6 @@ Object.assign(copy, {
   learned: ['Listen to the words you solved.','Nghe lại những từ bạn đã giải.','ฟังคำศัพท์ที่คุณตอบถูกอีกครั้ง','Dengar semula perkataan yang anda selesaikan.','Dengarkan kembali kata yang kamu pecahkan.','Escucha las palabras que resolviste.','といた ことばを きいてみよう。']
 });
 
-copy.bars = ['Thick lines separate words.','Đường đậm ngăn cách các từ.','เส้นหนาคั่นระหว่างคำ','Garis tebal memisahkan perkataan.','Garis tebal memisahkan kata.','Las líneas gruesas separan palabras.','ふとい せんで ことばが わかれます。'];
 
 Object.assign(copy, {
   stagePoints: ['Stage score','Điểm màn','คะแนนด่าน','Skor peringkat','Skor tahap','Puntos del nivel','ステージ とくてん'],

@@ -29,7 +29,7 @@ test('all 56 puzzles use real uninterrupted slots, matching crossings and seven 
   for (let size = 3; size <= 16; size++) {
     const group = stages.filter(stage => stage.size === size);
     assert.equal(group.length, 4);
-    for (const { id, words, barred } of group) {
+    for (const { id, words } of group) {
       const board = new Map();
       const entries = new Set();
       const edges = new Map();
@@ -59,8 +59,8 @@ test('all 56 puzzles use real uninterrupted slots, matching crossings and seven 
         });
         entries.add(direction + ':' + cells.join(','));
       }
-      if (!barred) assert.equal(new Set(words.map(word => word.answer)).size, words.length, id);
-      assert.ok(size * size - board.size <= 4, id);
+      assert.equal(new Set(words.map(word => word.answer)).size, words.length, id);
+      assert.ok(board.size >= size * size * .39, id);
       const signature = Array.from({ length: size * size }, (_, index) => board.get(index) || '#').join('');
       assert.ok(!layouts.has(signature), id);
       layouts.add(signature);
@@ -75,7 +75,6 @@ test('all 56 puzzles use real uninterrupted slots, matching crossings and seven 
         }
       }
       assert.equal(reached.size, board.size, id);
-      if (barred) continue;
       for (const direction of ['across', 'down']) {
         const step = direction === 'across' ? 1 : size;
         for (let line = 0; line < size; line++) {
@@ -96,8 +95,8 @@ test('all 56 puzzles use real uninterrupted slots, matching crossings and seven 
 });
 
 
-test('every puzzle without bars crosses every white square in both directions', () => {
-  for (const stage of stages.filter(puzzle => !puzzle.barred)) {
+test('the first ten puzzles cross every white square and use at most four black squares', () => {
+  for (const stage of stages.slice(0, 10)) {
     const across = new Set(stage.words.filter(word => word.direction === 'across').flatMap(word => word.cells));
     const down = new Set(stage.words.filter(word => word.direction === 'down').flatMap(word => word.cells));
     assert.deepEqual(across, down, stage.id);

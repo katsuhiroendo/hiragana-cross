@@ -163,8 +163,6 @@ main[data-theme] #board, main #board {
 main[data-theme] #board .block,main #board .block {
   border-radius:3px;background:repeating-linear-gradient(136deg,#211a2b 0 5px,#2e2234 5px 7px);
 }
-#board.barred .tile.bar-right::after,#board.barred .tile.bar-bottom::before {background:#130e21;}
-#bar-help {color:#f5dab0;}
 #clues button {min-height:36px;}
 .clue {
   color:#fff1d2;background:linear-gradient(135deg,#332637,#231a30);border:1px solid #b58853;
@@ -193,7 +191,7 @@ main[data-theme] #board .block,main #board .block {
 @media (min-width:760px) {
   #play {column-gap:24px;}
   #board {width:min(85%,360px,max(195px,calc(100svh - 253px)));}
-  #board.barred.dense {width:min(93%,410px,max(190px,calc(100svh - 277px)));}
+  #board.dense {width:min(93%,410px,max(190px,calc(100svh - 277px)));}
   .clue {min-height:68px;}
 }
 @media (max-width:550px) {
