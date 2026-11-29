@@ -250,3 +250,20 @@ li:nth-child(3) .rank-medal {background:#db9766;}
   #clear-ranking {grid-column:2;grid-row:1/7;margin-top:0;}
   #celebration > .actions {grid-row:7;margin-top:6px;}
 }
+
+#retry-dialog {
+  width:min(620px,calc(100vw - 22px));max-height:calc(100svh - 20px);margin:auto;
+  border:1px solid #f2a465;border-radius:4px 19px;padding:0;
+  color:#fff0ce;background:radial-gradient(ellipse,#492238,#1b1328 72%);
+  box-shadow:0 0 36px #f66b554c,0 12px 24px #0a0816;
+}
+#retry-dialog::backdrop {background:#100818ca;}
+#retry-show {position:relative;height:clamp(130px,42svh,275px);overflow:hidden;}
+#retry-show .dragon-film {transform:scale(1.2);}
+#retry-show .dragon-still {width:78%;}
+.retry-copy {
+  padding:5px 15px 15px;text-align:center;
+  background:linear-gradient(145deg,#542c35,#24172c);border-top:1px solid #b57256;
+}
+.retry-copy h2 {color:#ffb681;font-size:clamp(1.65rem,8vw,3.2rem);line-height:1.13;text-shadow:2px 2px #801f2c;}
+.retry-copy p {margin:7px auto 11px;}

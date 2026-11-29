@@ -1,6 +1,6 @@
-import { copy, languages, stages } from './content.mjs?v=8';
-import { effect } from './audio.mjs?v=6';
-import { clearCelebration, showCelebration } from './celebration.mjs?v=6';
+import { copy, languages, stages } from './content.mjs?v=9';
+import { effect } from './audio.mjs?v=7';
+import { clearCelebration, showCelebration } from './celebration.mjs?v=7';
 
 import { pointsForMove } from './scoring.mjs';
 import { topScores } from './ranking.mjs';
@@ -147,7 +147,7 @@ function audioSettings(settings) {
   };
 }
 const empty = (locale, stage = 0, settings = initialAudio) =>
-  ({ stage, puzzleId: stages[stage].id, revision: stages[stage].revision ?? 1, cells: boards[stage].map(() => ''), clue: 0, cell: stages[stage].words[0].cells[0], revealed: [], stageScore: 0, totalScore: Number.isSafeInteger(settings.totalScore) ? settings.totalScore : 0, locale, ...audioSettings(settings) });
+  ({ stage, puzzleId: stages[stage].id, revision: stages[stage].revision ?? 1, cells: boards[stage].map(() => ''), clue: 0, cell: stages[stage].words[0].cells[0], revealed: [], creditedWords: [], usedHint: false, stageScore: 0, totalScore: Number.isSafeInteger(settings.totalScore) ? settings.totalScore : 0, locale, ...audioSettings(settings) });
 const validKana = value => typeof value === 'string' && /^[ぁ-ゖ]$/u.test(value);
 let puzzleUpdated = false;
 function read() {
@@ -165,7 +165,11 @@ function read() {
     }
     if (!saved.cells.every((value, index) => value === '' || (answer[index] && validKana(value))) ||
         !stages[stage].words[saved.clue]?.cells.includes(saved.cell)) return null;
-    return { ...saved, stageScore: Number.isSafeInteger(saved.stageScore) ? saved.stageScore : 0,
+    const creditedWords = Array.isArray(saved.creditedWords)
+      ? [...new Set(saved.creditedWords.filter(index => Number.isInteger(index) && index >= 0 && index < stages[stage].words.length))]
+      : stages[stage].words.flatMap((word, index) =>
+        word.cells.every((cell, letter) => saved.cells[cell] === word.answer[letter]) ? [index] : []);
+    return { ...saved, creditedWords, usedHint: saved.usedHint === true || Boolean(saved.revealed?.length), stageScore: Number.isSafeInteger(saved.stageScore) ? saved.stageScore : 0,
       totalScore: Number.isSafeInteger(saved.totalScore) ? saved.totalScore : 0, stage, puzzleId: stages[stage].id, ...audioSettings(saved), revealed: Array.isArray(saved.revealed) ? saved.revealed : [] };
   } catch { return null; }
 }
@@ -289,16 +293,20 @@ function selectClue(clue) {
 }
 
 function input(value, reveal = false) {
-  if (complete()) return;
+  if (complete() || $('retry-dialog').open) return;
   const word = words()[state.clue];
   const current = word.cells.includes(state.cell) && !locked(state.cell)
     ? state.cell : word.cells.find(cell => !locked(cell));
   if (current === undefined) return;
+  const wrong = Boolean(value) && !reveal && value !== answer()[current];
+  if (wrong) {
+    retryPuzzle();
+    return;
+  }
   if (state.cells[current] === value && !reveal) return;
-  const solvedBefore = words().filter(solved).length;
   const cells = [...state.cells];
   cells[current] = value;
-  state = { ...state, cells, revealed: reveal ? [...state.revealed, current] : state.revealed };
+  state = { ...state, cells, usedHint: state.usedHint || reveal, revealed: reveal ? [...state.revealed, current] : state.revealed };
   if (value) {
     const next = [...word.cells.slice(word.cells.indexOf(current) + 1), ...word.cells].find(cell => !locked(cell) && !cells[cell]);
     if (next !== undefined) state.cell = next;
@@ -308,16 +316,52 @@ function input(value, reveal = false) {
     } else state.cell = current;
   } else state.cell = current;
   const finished = complete();
-  const completedWords = words().filter(solved).length - solvedBefore;
-  const wrong = Boolean(value) && !reveal && value !== answer()[current];
-  scoreChange = pointsForMove({ completedWords, wrong, hint: reveal,
-    clearedWithoutHints: finished && state.revealed.length === 0 });
+  const newlyCredited = words().flatMap((word, index) =>
+    solved(word) && !state.creditedWords.includes(index) ? [index] : []);
+  state.creditedWords = [...state.creditedWords, ...newlyCredited];
+  const completedWords = newlyCredited.length;
+  scoreChange = pointsForMove({ completedWords, hint: reveal,
+    clearedWithoutHints: finished && !state.usedHint });
   state.stageScore += scoreChange;
   state.totalScore += scoreChange;
   if (state.sound && !finished) effect(completedWords ? 'word' :
-    wrong ? 'mistake' : value ? 'tile' : 'erase', state.effectVolume / 100);
+    value ? 'tile' : 'erase', state.effectVolume / 100);
   update();
 }
+
+function retryPuzzle() {
+  const reset = empty(state.locale, state.stage, state);
+  scoreChange = pointsForMove({ completedWords: 0, wrong: true });
+  state = { ...state, cells: reset.cells, clue: reset.clue, cell: reset.cell, revealed: [],
+    totalScore: state.totalScore + scoreChange, stageScore: state.stageScore + scoreChange };
+  $('ime').value = '';
+  update();
+  stopVoice();
+  const dialog = $('retry-dialog');
+  dialog.showModal();
+  showCelebration($('retry-show'), { retry: true,
+    start: () => {
+      if (!state.sound || document.hidden) return;
+      ducked = true;
+      mixMusic();
+      effect('retry', state.effectVolume / 100);
+    },
+    finish: () => {
+      ducked = false;
+      mixMusic();
+      if (dialog.open) dialog.close();
+    }
+  });
+}
+
+$('retry-skip').onclick = () => clearCelebration($('retry-show'));
+$('retry-dialog').addEventListener('cancel', event => {
+  event.preventDefault();
+  clearCelebration($('retry-show'));
+});
+$('retry-dialog').addEventListener('close', () => {
+  if (playing) tiles[state.cell]?.focus({ preventScroll: true });
+});
 
 function revealLetter() {
   const word = words()[state.clue];
@@ -644,7 +688,7 @@ $('ime').addEventListener('input', event => {
     if (!validKana(value)) continue;
     const clue = state.clue;
     input(value);
-    if (state.clue !== clue) break;
+    if (state.clue !== clue || $('retry-dialog').open) break;
   }
   event.target.value = '';
 });

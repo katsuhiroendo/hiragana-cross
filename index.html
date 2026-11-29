@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ひらがなクロス · Hiragana Cross</title>
 <link rel="stylesheet" href="style.css?v=12">
-<link rel="stylesheet" href="arcade.css?v=4">
+<link rel="stylesheet" href="arcade.css?v=5">
 <main>
   <header>
     <div class="header-titles">
@@ -65,6 +65,14 @@
   </section>
   <p id="status" role="status"></p>
 </main>
+<dialog id="retry-dialog" aria-labelledby="retry-title" aria-describedby="retry-desc">
+  <div id="retry-show" aria-hidden="true"></div>
+  <div class="retry-copy">
+    <h2 id="retry-title" data-text="retryTitle"></h2>
+    <p id="retry-desc" data-text="retryDesc"></p>
+    <button class="primary" id="retry-skip" data-text="retryPlay"></button>
+  </div>
+</dialog>
 <div id="jls-auth-gate" class="auth-gate-backdrop" hidden>
   <div class="auth-gate-card">
     <div class="auth-gate-icon">🧩</div>
@@ -73,5 +81,5 @@
     <a href="https://jls-prod.xendouk.workers.dev" id="back-jls-btn" class="primary auth-gate-link" data-text="openJls">Open JLS</a>
   </div>
 </div>
-<script type="module" src="game.mjs?v=14"></script>
+<script type="module" src="game.mjs?v=15"></script>
 </html>

@@ -195,3 +195,12 @@ Object.assign(copy, {
   localScores: ['On this browser','Trên trình duyệt này','ในเบราว์เซอร์นี้','Dalam pelayar ini','Di peramban ini','En este navegador','この ブラウザーの きろく'],
   noScores: ['Clear a puzzle to set the first score.','Giải một ô chữ để ghi điểm đầu tiên.','ไขปริศนาเพื่อบันทึกคะแนนแรก','Selesaikan teka silang kata untuk mencatat skor pertama.','Selesaikan teka-teki untuk mencatat skor pertama.','Resuelve un crucigrama para registrar la primera puntuación.','パズルを クリアして、さいしょの きろくを つくろう。']
 });
+
+Object.assign(copy, {
+  retryTitle: ['Try again!','Thử lại nhé!','ลองใหม่!','Cuba lagi!','Coba lagi!','¡Inténtalo de nuevo!','ざんねん！'],
+  retryDesc: ['−10 points · This puzzle restarts from an empty board.','−10 điểm · Màn này bắt đầu lại với bảng trống.',
+    '−10 คะแนน · เริ่มด่านนี้ใหม่ด้วยตารางว่าง','−10 mata · Mulakan semula dengan petak kosong.',
+    '−10 poin · Ulangi teka-teki ini dari papan kosong.','−10 puntos · Este nivel vuelve a empezar con el tablero vacío.',
+    '−10てん。この パズルを まっさらな マスから やりなおします。'],
+  retryPlay: ['Try now','Thử ngay','เริ่มใหม่เลย','Cuba sekarang','Coba sekarang','Volver a jugar','すぐに やりなおす']
+});
