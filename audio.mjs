@@ -1,11 +1,11 @@
 let context;
 const tunes = {
   tile: [[510, 0, .08]],
+  mistake: [[220, 0, .11], [165, .06, .13]],
   erase: [[315, 0, .09]],
   word: [[523, 0, .15], [659, .07, .17], [784, .14, .2]],
-  cracker: [[523, .30, .22], [659, .40, .23], [784, .50, .27], [1047, .62, .39]],
-  kusudama: [[659, .35, .26], [880, .48, .29], [1047, .62, .40]],
-  applause: [[523, .35, .30], [784, .49, .31], [1047, .63, .45]]
+  dragon: [[98, 0, .57], [147, .14, .5], [196, .29, .58], [294, .55, .44],
+    [392, .72, .50], [587, .87, .65], [784, 1.13, .64]]
 };
 
 export function effect(name, volume) {
@@ -14,11 +14,10 @@ export function effect(name, volume) {
   context ??= new AudioContext();
   if (context.state === 'suspended') void context.resume().catch(() => {});
   const now = context.currentTime;
-  if (name === 'cracker') burst(now + .34, .18, .24 * volume);
-  if (name === 'applause') {
-    for (let i = 0; i < 19; i++) {
-      burst(now + .33 + i * .061 + Math.random() * .03, .10, (.055 + Math.random() * .06) * volume);
-    }
+  if (name === 'dragon') {
+    burst(now + .12, .38, .24 * volume);
+    burst(now + .63, .30, .21 * volume);
+    burst(now + 1.13, .23, .17 * volume);
   }
   for (const [pitch, offset, length] of tunes[name]) {
     const tone = context.createOscillator();

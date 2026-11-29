@@ -1,6 +1,8 @@
-import { copy, languages, stages } from './content.mjs?v=6';
-import { effect } from './audio.mjs?v=3';
-import { celebrationKind, showCelebration } from './celebration.mjs?v=3';
+import { copy, languages, stages } from './content.mjs?v=7';
+import { effect } from './audio.mjs?v=5';
+import { clearCelebration, showCelebration } from './celebration.mjs?v=4';
+
+import { pointsForMove } from './scoring.mjs';
 
 const $ = id => document.getElementById(id);
 
@@ -144,7 +146,7 @@ function audioSettings(settings) {
   };
 }
 const empty = (locale, stage = 0, settings = initialAudio) =>
-  ({ stage, puzzleId: stages[stage].id, revision: stages[stage].revision ?? 1, cells: boards[stage].map(() => ''), clue: 0, cell: stages[stage].words[0].cells[0], revealed: [], locale, ...audioSettings(settings) });
+  ({ stage, puzzleId: stages[stage].id, revision: stages[stage].revision ?? 1, cells: boards[stage].map(() => ''), clue: 0, cell: stages[stage].words[0].cells[0], revealed: [], stageScore: 0, totalScore: Number.isSafeInteger(settings.totalScore) ? settings.totalScore : 0, locale, ...audioSettings(settings) });
 const validKana = value => typeof value === 'string' && /^[ぁ-ゖ]$/u.test(value);
 let puzzleUpdated = false;
 function read() {
@@ -162,7 +164,8 @@ function read() {
     }
     if (!saved.cells.every((value, index) => value === '' || (answer[index] && validKana(value))) ||
         !stages[stage].words[saved.clue]?.cells.includes(saved.cell)) return null;
-    return { ...saved, stage, puzzleId: stages[stage].id, ...audioSettings(saved), revealed: Array.isArray(saved.revealed) ? saved.revealed : [] };
+    return { ...saved, stageScore: Number.isSafeInteger(saved.stageScore) ? saved.stageScore : 0,
+      totalScore: Number.isSafeInteger(saved.totalScore) ? saved.totalScore : 0, stage, puzzleId: stages[stage].id, ...audioSettings(saved), revealed: Array.isArray(saved.revealed) ? saved.revealed : [] };
   } catch { return null; }
 }
 const preferred = langParam && languages.some(([l]) => l === langParam)
@@ -175,6 +178,7 @@ if (saved && langParam && languages.some(([l]) => l === langParam)) {
   state.locale = langParam;
 }
 let playing = false;
+let scoreChange = 0;
 const voice = new Audio();
 const music = new Audio();
 music.loop = true;
@@ -266,7 +270,8 @@ function input(value, reveal = false) {
   const current = word.cells.includes(state.cell) && !locked(state.cell)
     ? state.cell : word.cells.find(cell => !locked(cell));
   if (current === undefined) return;
-  const wasSolved = solved(word);
+  if (state.cells[current] === value && !reveal) return;
+  const solvedBefore = words().filter(solved).length;
   const cells = [...state.cells];
   cells[current] = value;
   state = { ...state, cells, revealed: reveal ? [...state.revealed, current] : state.revealed };
@@ -278,7 +283,15 @@ function input(value, reveal = false) {
       state.cell = words()[state.clue].cells.find(cell => !locked(cell));
     } else state.cell = current;
   } else state.cell = current;
-  if (state.sound) effect(complete() ? celebrationKind(state.stage) : !wasSolved && solved(word) ? 'word' : value ? 'tile' : 'erase', state.effectVolume / 100);
+  const finished = complete();
+  const completedWords = words().filter(solved).length - solvedBefore;
+  const wrong = Boolean(value) && !reveal && value !== answer()[current];
+  scoreChange = pointsForMove({ completedWords, wrong, hint: reveal,
+    clearedWithoutHints: finished && state.revealed.length === 0 });
+  state.stageScore += scoreChange;
+  state.totalScore += scoreChange;
+  if (state.sound) effect(finished ? 'dragon' : completedWords ? 'word' :
+    wrong ? 'mistake' : value ? 'tile' : 'erase', state.effectVolume / 100);
   update();
 }
 
@@ -372,6 +385,12 @@ function render() {
   $('board').classList.toggle('dense', puzzle().size >= 8);
   $('clues').classList.toggle('dense', puzzle().size >= 8);
   $('size').textContent = puzzle().size + '×' + puzzle().size;
+  const format = new Intl.NumberFormat(state.locale);
+  $('stage-score').textContent = format.format(state.stageScore);
+  $('total-score').textContent = format.format(state.totalScore);
+  $('clear-score').textContent = format.format(state.stageScore);
+  $('score-change').textContent = scoreChange ? (scoreChange > 0 ? '+' : '−') + format.format(Math.abs(scoreChange)) : '';
+  $('score-change').dataset.negative = String(scoreChange < 0);
   $('sound').setAttribute('aria-pressed', String(state.sound));
   $('music').value = state.music;
   $('music-volume').value = state.musicVolume;
@@ -456,6 +475,7 @@ function renderCelebration(done) {
   $('play').classList.toggle('celebrating', done);
   if (!done) {
     celebratingStage = -1;
+    clearCelebration($('celebration-show'));
     return;
   }
   $('celebration-title').textContent = t(state.stage === stages.length - 1 ? 'victory' : 'bravo');
@@ -464,7 +484,7 @@ function renderCelebration(done) {
   $('course-progress').value = state.stage + 1;
   if (celebratingStage === state.stage) return;
   celebratingStage = state.stage;
-  showCelebration($('celebration-show'), state.stage);
+  showCelebration($('celebration-show'));
   const reviewWords = new Map(words().map((word, index) => [word.answer, index]));
   $('learned-words').replaceChildren(...[...reviewWords].map(([answer, index]) => {
     const review = button(answer + ' 🔊', () => playWord(index));
@@ -477,7 +497,8 @@ function renderCelebration(done) {
 $('start').onclick = () => {
   if (saved && !confirm(t('restart'))) return;
   puzzleUpdated = false;
-  state = empty(state.locale, 0, state);
+  scoreChange = 0;
+  state = empty(state.locale, 0, { ...state, totalScore: 0 });
   playing = true;
   update();
   syncMusic();
@@ -496,7 +517,9 @@ function exit() {
   if (persist()) {
     stopVoice();
     playing = false;
+    scoreChange = 0;
     celebratingStage = -1;
+    clearCelebration($('celebration-show'));
     syncMusic();
     render();
   }
@@ -523,6 +546,7 @@ for (const [id, key] of [['music-volume', 'musicVolume'], ['effect-volume', 'eff
 $('next').onclick = () => {
   if (!complete() || state.stage + 1 >= stages.length) return;
   stopVoice();
+  scoreChange = 0;
   state = empty(state.locale, state.stage + 1, state);
   update();
 };

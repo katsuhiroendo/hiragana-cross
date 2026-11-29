@@ -137,13 +137,6 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
 
 #clues{flex-wrap:wrap}
 
-main:not([data-theme=garden]):not([data-theme=lunch]) {
-  background:radial-gradient(ellipse at top,#fff8e9,color-mix(in srgb,var(--stage-color),#fff 77%));
-}
-main:not([data-theme=garden]):not([data-theme=lunch]) header,
-main:not([data-theme=garden]):not([data-theme=lunch]) #board {background:var(--stage-color)}
-main:not([data-theme=garden]):not([data-theme=lunch]) .block {background:color-mix(in srgb,var(--stage-color),#000 34%)}
-main:not([data-theme=garden]) .board-scene img {display:none}
 #board {grid-template-columns:repeat(var(--size,3),minmax(0,1fr));}
 #board .tile {min-height:0;min-width:0;}
 #board.dense {width:min(95%,415px);gap:2px;border-radius:13px;}
@@ -156,7 +149,7 @@ main:not([data-theme=garden]) .board-scene img {display:none}
 #focus-word button {min-width:42px;font-size:1.2rem;}
 #focus-word .current {background:#ffce60;}
 #focus-word .solved {background:#cae8cf;}
-#play.celebrating > :not(.progress):not(.audio-settings):not(#celebration) {display:none;}
+#play.celebrating > :not(.progress):not(.audio-settings):not(.score-hud):not(#celebration) {display:none;}
 #celebration {
   grid-column:1/-1;grid-row:3;margin:12px auto 4px;width:min(100%,630px);
   text-align:center;background:#fff8e9;padding:clamp(14px,4vw,26px);
@@ -190,26 +183,6 @@ main:not([data-theme=garden]) .board-scene img {display:none}
   position:absolute;inset:0;overflow:hidden;border-radius:inherit;
   z-index:2;pointer-events:none;
 }
-.party-art,.party-confetti {position:absolute;inset:0;pointer-events:none;}
-.party-art {animation:party-vanish .40s 1.85s forwards;}
-@keyframes party-vanish {to {opacity:0;}}
-.party-piece {
-  position:absolute;left:50%;top:42%;width:7px;height:9px;border-radius:2px;
-  background:var(--ink-party);color:var(--ink-party);opacity:0;font-size:14px;
-  animation:party-fall 1.4s var(--delay) cubic-bezier(.12,.56,.34,1) both;
-}
-.party-piece:nth-child(6n + 1) {background:none;}
-.party-piece:nth-child(4n) {width:4px;height:14px;}
-.clap {
-  position:absolute;left:50%;top:50%;font-size:clamp(35px,7vw,70px);line-height:1;
-  transform:translate(-50%,-50%);animation:party-clap .32s .19s alternate 5 both;
-}
-.clap.side-left {left:30%;top:69%;font-size:2.3rem;rotate:-18deg;animation-delay:.31s;}
-.clap.side-right {left:70%;top:64%;font-size:2.3rem;rotate:20deg;animation-delay:.23s;}
-@keyframes party-clap {from {transform:translate(-50%,-53%) scale(.78) rotate(-11deg);} to {transform:translate(-50%,-47%) scale(1.09) rotate(8deg);}}
-@media (prefers-reduced-motion:reduce) {
-  .party-piece:nth-child(-n + 24) {opacity:.85;transform:translate(var(--dx),var(--dy)) rotate(var(--spin));}
-}
 @media (min-width:760px) and (max-height:740px) {
   #celebration {padding:14px 20px;margin-top:7px;}
   #learned-words {max-height:91px;}
@@ -235,39 +208,10 @@ main:not([data-theme=garden]) .board-scene img {display:none}
 #board.barred .tile.bar-right::after {right:-1px;top:0;bottom:0;width:3px;}
 #board.barred .tile.bar-bottom::before {bottom:-1px;left:0;right:0;height:3px;}
 
-.party-motif {
-  position:absolute;top:41%;left:50%;font-size:clamp(48px,10vw,88px);line-height:1;
-  translate:-50% -50%;filter:drop-shadow(0 5px 12px #ffffffa3);
-  animation:motif-bounce 1.6s cubic-bezier(.21,.61,.38,1) both;
+
+.dragon-film,.dragon-still {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  pointer-events:none;user-select:none;
 }
-.motion-drift,.motion-rain {animation-name:motif-drift;}
-.motion-rise {animation-name:motif-rise;}
-.motion-sweep,.motion-swim {animation-name:motif-sweep;}
-.motion-arc {animation-name:motif-arc;}
-.motion-spin {animation-name:motif-spin;}
-.motion-swing {animation-name:motif-swing;}
-.motion-burst {animation-name:motif-burst;}
-@keyframes motif-bounce {0%{opacity:0;transform:translateY(95px) scale(.4)}45%{opacity:1;transform:translateY(-36px) scale(1.1)}72%{transform:translateY(9px) scale(.95)}100%{transform:none}}
-@keyframes motif-drift {from{opacity:0;transform:translate(-110px,-85px) rotate(-20deg)}to{opacity:1;transform:translate(38px,26px) rotate(18deg)}}
-@keyframes motif-rise {from{opacity:0;transform:translateY(100px) scale(.8)}to{opacity:1;transform:translateY(-22px)}}
-@keyframes motif-sweep {0%{opacity:0;transform:translate(-190px,35px) scale(.65)}65%{opacity:1}100%{transform:translate(53px,-9px)}}
-@keyframes motif-arc {0%{opacity:0;transform:translate(-120px,95px)}55%{opacity:1;transform:translate(3px,-55px) rotate(-13deg)}100%{transform:translate(64px,5px)}}
-@keyframes motif-spin {0%{opacity:0;transform:rotate(-155deg) scale(.25)}60%{opacity:1;transform:rotate(22deg) scale(1.12)}100%{transform:none}}
-@keyframes motif-swing {0%{opacity:0;transform:translateY(-90px) rotate(-22deg)}50%{opacity:1;transform:rotate(21deg)}100%{transform:rotate(-7deg)}}
-@keyframes motif-burst {0%{opacity:0;transform:scale(.15)}48%{opacity:1;transform:scale(1.33)}100%{transform:scale(1.06)}}
-@keyframes party-fall {
-  0% {opacity:0;transform:translate(var(--from),var(--from-y,0px)) scale(.35);}
-  16% {opacity:1;}
-  75% {opacity:1;transform:translate(var(--dx),var(--dy)) rotate(var(--spin));}
-  100% {opacity:0;transform:translate(var(--dx),calc(var(--dy) + 62px)) rotate(var(--spin));}
-}
-.lantern-half {
-  position:absolute;top:41%;left:50%;font-size:clamp(48px,10vw,88px);line-height:1;
-  translate:-50% -50%;animation:lantern-left .9s both;
-}
-.lantern-half.left {clip-path:inset(0 50% 0 0);}
-.lantern-half.right {clip-path:inset(0 0 0 50%);animation-name:lantern-right;}
-.lantern-reveal {animation-delay:.48s;}
-@keyframes lantern-left {0%,36%{transform:none;opacity:1}100%{transform:translate(-56px,21px) rotate(22deg);opacity:0}}
-@keyframes lantern-right {0%,36%{transform:none;opacity:1}100%{transform:translate(56px,21px) rotate(-22deg);opacity:0}}
-@media (prefers-reduced-motion:reduce) {.lantern-half{display:none;}}
+.dragon-still {inset:8% auto auto 50%;width:46%;height:80%;opacity:.65;transform:translateX(-50%);}
+.dragon-film {transform:scale(1.13);}
