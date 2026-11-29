@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ひらがなクロス · Hiragana Cross</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <main>
   <header><h1 lang="ja">ひらがなクロス</h1><p>HIRAGANA CROSS</p></header>
   <nav id="languages"></nav>
@@ -17,9 +17,9 @@
     <div class="progress"><strong id="stage"></strong><span id="size"></span><button id="sound" data-text="sound" aria-pressed="true"></button><button id="exit" data-text="exit"></button></div>
     <details class="audio-settings">
       <summary data-text="music"></summary>
-      <label><span data-text="music"></span><select id="music"><option value="" data-text="off"></option></select></label>
+      <div class="audio-panel"><label><span data-text="music"></span><select id="music"><option value="" data-text="off"></option></select></label>
       <label><span data-text="musicVolume"></span><input id="music-volume" type="range" min="0" max="100"></label>
-      <label><span data-text="effectVolume"></span><input id="effect-volume" type="range" min="0" max="100"></label>
+      <label><span data-text="effectVolume"></span><input id="effect-volume" type="range" min="0" max="100"></label></div>
     </details>
     <div class="board-scene"><img class="cat" src="assets/cat.webp" alt=""><img class="spring" src="assets/spring.webp" alt=""><div id="board" role="group"></div></div>
     <div id="clues"></div>
