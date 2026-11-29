@@ -1,13 +1,18 @@
 const durationMs = 3300;
 let removalTimer;
+let finishPlayback;
 
 export function clearCelebration(container) {
   clearTimeout(removalTimer);
   container.replaceChildren();
+  const finish = finishPlayback;
+  finishPlayback = undefined;
+  finish?.();
 }
 
-export function showCelebration(container) {
+export function showCelebration(container, { start, finish } = {}) {
   clearCelebration(container);
+  finishPlayback = finish;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function showImage(animated) {
@@ -15,6 +20,9 @@ export function showCelebration(container) {
     image.src = animated ? 'assets/clear-dragon.webp' : 'assets/clear-dragon-still.webp';
     image.alt = '';
     image.className = animated ? 'dragon-film' : 'dragon-still';
+    if (animated) image.addEventListener('load', () => {
+      if (container.firstElementChild === image) start?.();
+    }, { once: true });
     container.replaceChildren(image);
     clearTimeout(removalTimer);
     removalTimer = setTimeout(() => clearCelebration(container), animated ? durationMs : 1400);
@@ -37,6 +45,7 @@ export function showCelebration(container) {
   const stillShowing = () => container.firstElementChild === video;
   const fallback = () => { if (stillShowing()) showImage(true); };
   container.append(video);
+  video.addEventListener('playing', () => { if (stillShowing()) start?.(); }, { once: true });
   video.addEventListener('ended', () => { if (stillShowing()) clearCelebration(container); }, { once: true });
   video.addEventListener('error', fallback, { once: true });
   removalTimer = setTimeout(() => { if (stillShowing()) clearCelebration(container); }, 6500);

@@ -1,6 +1,6 @@
 import { copy, languages, stages } from './content.mjs?v=7';
-import { effect } from './audio.mjs?v=5';
-import { clearCelebration, showCelebration } from './celebration.mjs?v=4';
+import { effect } from './audio.mjs?v=6';
+import { clearCelebration, showCelebration } from './celebration.mjs?v=5';
 
 import { pointsForMove } from './scoring.mjs';
 
@@ -181,19 +181,24 @@ let playing = false;
 let scoreChange = 0;
 const voice = new Audio();
 const music = new Audio();
+const victory = new Audio();
 music.loop = true;
 let currentTrack = '';
 let ducked = false;
+let victoryStarted = false;
 for (const [id, label] of Object.entries(tracks)) $('music').add(new Option(label, id));
 
 function mixMusic() {
-  music.volume = state.musicVolume / 100 * (ducked ? .20 : 1);
+  const volume = state.musicVolume / 100;
+  music.volume = volume * (victoryStarted ? .10 : ducked ? .20 : 1);
+  victory.volume = volume;
 }
 
 function syncMusic() {
   mixMusic();
   if (!playing || document.hidden || !state.sound || !state.music || state.musicVolume === 0) {
     music.pause();
+    if (victoryStarted) stopVictory();
     return;
   }
   if (state.music !== currentTrack) {
@@ -202,6 +207,24 @@ function syncMusic() {
   }
   if (music.paused) void music.play().catch(() => {});
 }
+
+function stopVictory() {
+  victoryStarted = false;
+  victory.pause();
+  mixMusic();
+}
+
+function playVictory() {
+  if (!playing || document.hidden || !state.sound || !state.music || !state.musicVolume || victoryStarted) return;
+  const track = state.stage % 2 === 0 ? 'a' : 'b';
+  victory.src = 'assets/bgm/dragon-victory-' + track + '.mp3';
+  victoryStarted = true;
+  mixMusic();
+  void victory.play().catch(stopVictory);
+}
+
+victory.addEventListener('ended', stopVictory);
+victory.addEventListener('error', stopVictory);
 
 function stopVoice() {
   voice.pause();
@@ -290,7 +313,7 @@ function input(value, reveal = false) {
     clearedWithoutHints: finished && state.revealed.length === 0 });
   state.stageScore += scoreChange;
   state.totalScore += scoreChange;
-  if (state.sound) effect(finished ? 'dragon' : completedWords ? 'word' :
+  if (state.sound && !finished) effect(completedWords ? 'word' :
     wrong ? 'mistake' : value ? 'tile' : 'erase', state.effectVolume / 100);
   update();
 }
@@ -442,6 +465,7 @@ function render() {
 
 function playWord(index) {
   if (!state.sound) return;
+  stopVictory();
   const word = words()[index];
   const prefix = puzzle().size === 4 ? '1-v' + state.revision + '-' : '';
   const source = word.voiceId ?? prefix + index;
@@ -484,7 +508,7 @@ function renderCelebration(done) {
   $('course-progress').value = state.stage + 1;
   if (celebratingStage === state.stage) return;
   celebratingStage = state.stage;
-  showCelebration($('celebration-show'));
+  showCelebration($('celebration-show'), { start: playVictory, finish: stopVictory });
   const reviewWords = new Map(words().map((word, index) => [word.answer, index]));
   $('learned-words').replaceChildren(...[...reviewWords].map(([answer, index]) => {
     const review = button(answer + ' 🔊', () => playWord(index));
