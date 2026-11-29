@@ -510,7 +510,7 @@ function render() {
   const format = new Intl.NumberFormat(state.locale);
   $('stage-score').textContent = format.format(state.stageScore);
   $('total-score').textContent = format.format(state.totalScore);
-  $('clear-score').textContent = format.format(state.stageScore);
+  $('learned-words').setAttribute('aria-label', t('learned'));
   $('score-change').textContent = scoreChange ? (scoreChange > 0 ? '+' : '−') + format.format(Math.abs(scoreChange)) : '';
   $('score-change').dataset.negative = String(scoreChange < 0);
   $('sound').setAttribute('aria-pressed', String(state.sound));

@@ -113,9 +113,14 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
 [data-theme=lunch] .tile { font-size:clamp(1.75rem,8vw,3rem); border-radius:11px; }
 [data-theme=lunch] .board-scene img { display:none; }
 @media(max-width:440px){.progress #exit{flex:1 0 100%;font-size:.9rem}.progress strong,.progress span{padding-inline:10px}}
-.audio-settings { margin: 0 0 12px; }
+.audio-settings { margin:0; }
 .audio-settings summary { cursor:pointer; width:max-content; font-size:.86rem; font-weight:750; }
-.audio-settings[open] { background:#fff6df; padding:8px 10px; border-radius:12px; }
+.audio-panel {
+  position:absolute; z-index:12; top:calc(100% + 6px); left:50%;
+  transform:translateX(-50%); width:min(350px,calc(100vw - 32px));
+  padding:8px 12px; border:1px solid #bb9c72; border-radius:12px;
+  background:#fff6df; box-shadow:0 5px 18px #132e4d33;
+}
 .audio-settings label { display:grid; grid-template-columns:minmax(95px,1fr) 1fr; align-items:center; gap:10px; min-height:38px; font-size:.9rem; }
 .audio-settings input, .audio-settings select { width:100%; accent-color:#a73432; color:inherit; }
 
@@ -134,9 +139,6 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
   .progress { grid-column:1/-1; margin-bottom:6px; }
   .board-scene { grid-column:1; grid-row:2/7; align-self:start; }
   #board { width:min(80%, 345px, max(220px, calc(100svh - 245px))); }
-  .audio-settings { grid-column:2; grid-row:2; margin-bottom:3px; position:relative; z-index:2; width:max-content; max-width:100%; }
-  .audio-settings[open] { padding:0; background:transparent; }
-  .audio-panel { position:absolute; top:calc(100% + 6px); left:0; width:min(350px,40vw); padding:8px 12px; border:1px solid #bb9c72; border-radius:12px; background:#fff6df; box-shadow:0 5px 18px #132e4d33; }
   #clues { grid-column:2; grid-row:3; margin-top:5px; }
   .clue { grid-column:2; grid-row:4; min-height:70px; margin-top:10px; }
   #keys { grid-column:2; grid-row:5; }
@@ -170,7 +172,7 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
 #focus-word button {min-width:42px;font-size:1.2rem;}
 #focus-word .current {background:#ffce60;}
 #focus-word .solved {background:#cae8cf;}
-#play.celebrating > :not(.progress):not(.audio-settings):not(.score-hud):not(#celebration) {display:none;}
+#play.celebrating > :not(.progress):not(.score-hud):not(#celebration) {display:none;}
 #celebration {
   grid-column:1/-1;grid-row:3;margin:12px auto 4px;width:min(100%,630px);
   text-align:center;background:#fff8e9;padding:clamp(14px,4vw,26px);
@@ -179,7 +181,7 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
 
 #celebration h2 {color:var(--stage-color);font-size:clamp(1.6rem,5vw,2.8rem);}
 #course-progress {width:min(78%,300px);accent-color:var(--stage-color);margin:8px 0;}
-#learned-words {display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:10px;max-height:135px;overflow:auto;padding:4px;}
+#learned-words {display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:10px;max-height:clamp(130px,24svh,228px);overflow:auto;padding:4px;scrollbar-gutter:stable;}
 #learned-words button {min-height:38px;}
 @media (min-width:760px) {
   #board.dense {width:min(95%,410px,max(230px,calc(100svh - 245px)));}
@@ -204,7 +206,6 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
 }
 @media (min-width:760px) and (max-height:740px) {
   #celebration {padding:14px 20px;margin-top:7px;}
-  #learned-words {max-height:91px;}
 }
 
 #board {container-type:inline-size;}
