@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ひらがなクロス · Hiragana Cross</title>
 <link rel="stylesheet" href="style.css?v=13">
-<link rel="stylesheet" href="arcade.css?v=5">
+<link rel="stylesheet" href="arcade.css?v=6">
 <main>
   <header>
     <div class="header-titles">
@@ -29,8 +29,8 @@
   <section id="play" hidden>
     <div class="progress"><strong id="stage"></strong><span id="size"></span><button id="sound" data-text="sound" aria-pressed="true"></button><button id="exit" data-text="exit"></button></div>
     <div class="score-hud">
-      <div><span data-text="stagePoints"></span><strong id="stage-score">0</strong></div>
-      <div><span data-text="totalPoints"></span><strong id="total-score">0</strong></div>
+      <div class="score-stage"><span data-text="stagePoints"></span><strong id="stage-score">0</strong></div>
+      <div class="score-total"><span data-text="totalPoints"></span><strong id="total-score">0</strong></div>
       <output id="score-change" aria-live="polite" aria-atomic="true"></output>
     </div>
     <details class="audio-settings">
@@ -49,7 +49,7 @@
     </div>
     <div id="focus-word" hidden></div>
     <div id="keys"></div>
-    <div class="actions"><button id="reveal" data-text="reveal"></button></div>
+    <div id="reveal-actions" class="actions" hidden><button id="reveal" data-text="reveal"></button></div>
     <section id="celebration" aria-labelledby="celebration-title" hidden>
       <h2 id="celebration-title" tabindex="-1"></h2>
       <p id="celebration-progress"></p>
@@ -81,5 +81,5 @@
     <a href="https://jls-prod.xendouk.workers.dev" id="back-jls-btn" class="primary auth-gate-link" data-text="openJls">Open JLS</a>
   </div>
 </div>
-<script type="module" src="game.mjs?v=16"></script>
+<script type="module" src="game.mjs?v=17"></script>
 </html>

@@ -124,6 +124,7 @@ if (session?.name) {
   }
 }
 
+const canReveal = session.role === 'teacher';
 const saveKey = `hiragana-cross:${session.uid}`;
 const boards = stages.map(({ size, words }) => {
   const cells = Array(size * size).fill('');
@@ -364,6 +365,7 @@ $('retry-dialog').addEventListener('close', () => {
 });
 
 function revealLetter() {
+  if (!canReveal) return;
   const word = words()[state.clue];
   const cell = !locked(state.cell) ? state.cell : word.cells.find(candidate => !locked(candidate));
   if (cell !== undefined) input(answer()[cell], true);
@@ -544,7 +546,8 @@ function render() {
   $('home-button').hidden = !done;
   renderFocusedWord(word, done);
   renderCelebration(done);
-  $('reveal').disabled = done || solved(word);
+  $('reveal-actions').hidden = !canReveal || done;
+  $('reveal').disabled = !canReveal || done || solved(word);
   const next = !locked(state.cell) ? state.cell : word.cells.find(cell => !locked(cell));
   const correct = answer()[next];
   const kana = [correct, ...[...'かきすなみらくさだ'].filter(letter => letter !== correct).slice(0, 3)].filter(Boolean).sort();

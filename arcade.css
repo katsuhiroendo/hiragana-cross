@@ -267,3 +267,50 @@ li:nth-child(3) .rank-medal {background:#db9766;}
 }
 .retry-copy h2 {color:#ffb681;font-size:clamp(1.65rem,8vw,3.2rem);line-height:1.13;text-shadow:2px 2px #801f2c;}
 .retry-copy p {margin:7px auto 11px;}
+
+.score-hud {
+  gap:6px;isolation:isolate;padding:4px;
+  background:linear-gradient(155deg,#e3aa59,#4b263c 21%,#130e20 44%,#101421 78%,#c98b51);
+  border:1px solid #f3be75;border-radius:3px 12px;
+  box-shadow:0 3px 0 #070711,0 0 16px #ec874b40,inset 0 0 0 2px #0e0c16;
+}
+.score-hud .score-stage,.score-hud .score-total {
+  position:relative;isolation:isolate;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:6px;min-width:0;min-height:40px;padding:3px 9px 4px;
+  border:1px solid #e9a861;border-radius:2px 9px;box-shadow:inset 0 -3px #0c0b16ab;
+}
+.score-hud .score-stage {
+  background:linear-gradient(105deg,#872936,#4b2134 59%,#1d1528);
+}
+.score-hud .score-total {
+  background:linear-gradient(105deg,#263759,#263055 58%,#16182e);
+}
+.score-hud .score-stage::before,.score-hud .score-total::before {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:repeating-linear-gradient(126deg,transparent 0 12px,#ffd68618 13px 16px,transparent 17px 25px);
+}
+.score-hud .score-stage::after,.score-hud .score-total::after {
+  content:"";position:absolute;inset:auto 0 1px;height:2px;
+  background:linear-gradient(90deg,#ffa85d,transparent 72%);
+}
+.score-hud .score-total::after {background:linear-gradient(90deg,#6bc9ff,transparent 72%);}
+.score-hud span {
+  color:#fff1cd;font-size:clamp(.61rem,1.3vw,.83rem);font-weight:850;
+  line-height:1.15;text-shadow:1px 1px #1b1220;
+}
+.score-hud strong {
+  color:#fff0a4;font-size:clamp(1.42rem,3vw,2rem);line-height:1.05;
+  letter-spacing:.03em;text-shadow:0 2px #772d31,0 0 11px #ffca6475;
+}
+.score-hud .score-total strong {color:#ffe6a2;text-shadow:0 2px #32395d,0 0 11px #ffdf746b;}
+#score-change {
+  align-self:center;min-width:0;padding:3px 5px;border-radius:3px;
+  background:#13172b;border:1px solid #63c9b2;font-size:.88rem;
+}
+#score-change[data-negative=true] {border-color:#d97873;}
+@media (max-width:440px) {
+  .score-hud .score-stage,.score-hud .score-total {padding-inline:5px;gap:4px;}
+  .score-hud strong {font-size:clamp(1.1rem,4.8vw,1.5rem);}
+  #score-change {padding-inline:3px;font-size:.74rem;}
+}
