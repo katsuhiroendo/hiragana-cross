@@ -60,7 +60,7 @@ test('all 56 puzzles use real uninterrupted slots, matching crossings and seven 
         entries.add(direction + ':' + cells.join(','));
       }
       assert.equal(new Set(words.map(word => word.answer)).size, words.length, id);
-      assert.ok(board.size >= size * size * .39, id);
+      assert.ok(board.size * 2 > size * size, id + " must have more white squares than black squares");
       const signature = Array.from({ length: size * size }, (_, index) => board.get(index) || '#').join('');
       assert.ok(!layouts.has(signature), id);
       layouts.add(signature);

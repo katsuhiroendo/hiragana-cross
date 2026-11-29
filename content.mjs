@@ -1,4 +1,4 @@
-import { vocabulary, grids } from './course-data.mjs?v=3';
+import { vocabulary, grids } from './course-data.mjs?v=4';
 
 export const languages = [
   ['en','🇬🇧','English'], ['vi','🇻🇳','Tiếng Việt'], ['th','🇹🇭','ไทย'],
@@ -256,6 +256,12 @@ function checkedPuzzle(entries, size) {
   }));
 }
 
+const revisedLayouts = new Set([
+  '10x10-1', '12x12-1', '12x12-3', '12x12-4', '13x13-4',
+  '14x14-2', '14x14-3', '14x14-4', '15x15-1', '15x15-2', '15x15-3', '15x15-4',
+  '16x16-1', '16x16-2', '16x16-3', '16x16-4'
+]);
+
 export const stages = themes.flatMap(([theme, color], index) => {
   const size = index + 3;
   if (size === 5) {
@@ -265,9 +271,10 @@ export const stages = themes.flatMap(([theme, color], index) => {
   }
   const opening = openingStages[index];
   const firstAdded = opening ? 2 : 1;
-  const added = grids[size].slice(0, 5 - firstAdded).map((entries, puzzleIndex) => ({
-    size, theme, color, revision: size >= 5 ? 3 : 2, id: size + 'x' + size + '-' + (puzzleIndex + firstAdded),
-    words: size === 3 ? checkedPuzzle(beginnerGrids[puzzleIndex], size)
+  const added = grids[size].slice(0, 5 - firstAdded).map((entries, puzzleIndex) => {
+    const id = size + 'x' + size + '-' + (puzzleIndex + firstAdded);
+    const revision = revisedLayouts.has(id) ? 4 : size >= 5 ? 3 : 2;
+    const words = size === 3 ? checkedPuzzle(beginnerGrids[puzzleIndex], size)
       : size === 4 ? checkedPuzzle([
         ...fourByFourGrids[puzzleIndex].across.map((word, row) => [word, row * size]),
         ...fourByFourGrids[puzzleIndex].down.map((word, col) => [word, col, true])
@@ -275,8 +282,9 @@ export const stages = themes.flatMap(([theme, color], index) => {
       const [answer, ...clues] = vocabulary[wordIndex];
       return { answer, clues, direction: vertical ? 'down' : 'across', voiceId: 'vocab-' + wordIndex,
         cells: [...answer].map((_, index) => start + index * (vertical ? size : 1)) };
-    })
-  }));
+    });
+    return { size, theme, color, revision, id, words };
+  });
   if (size === 3) return [{ ...opening, color, revision: 2, id: '3x3-1', words: checkedPuzzle(starterGrid, size) }, ...added];
   return opening ? [{ ...opening, color, id: size + 'x' + size + '-1' }, ...added] : added;
 });
