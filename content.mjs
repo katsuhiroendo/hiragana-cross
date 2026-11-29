@@ -35,15 +35,23 @@ export const copy = {
 
 export const stages = [
   { size: 3, theme: 'garden', words },
-  { size: 4, theme: 'lunch', words: [
-    { direction: 'across', answer: 'おにぎり', cells: [0,1,2,3], icon: '🍙',
-      clues: ['A rice ball you can hold in one hand.','Cơm nắm có thể cầm bằng một tay.','ข้าวปั้นที่ถือได้ด้วยมือข้างเดียว','Nasi kepal yang boleh dipegang dengan sebelah tangan.','Nasi kepal yang bisa dipegang dengan satu tangan.','Bola de arroz que se come con la mano.','かたてで もてる ごはんの おだんご。'] },
-    { direction: 'down', answer: 'おしるこ', cells: [0,4,8,12], icon: '🥣',
-      clues: ['Sweet red bean soup, often served with mochi.','Chè đậu đỏ ngọt thường ăn cùng bánh mochi.','ซุปถั่วแดงหวาน มักเสิร์ฟพร้อมโมจิ','Sup kacang merah manis, biasanya dihidang dengan mochi.','Sup kacang merah manis, biasanya disajikan dengan mochi.','Sopa dulce de judías rojas, a menudo con mochi.','おもちを いれる、あずきの あまい スープ。'] },
-    { direction: 'down', answer: 'りんご', cells: [3,7,11], icon: '🍎',
-      clues: ['A crisp fruit that is often red or green.','Quả giòn thường có màu đỏ hoặc xanh.','ผลไม้กรอบที่มักมีสีแดงหรือเขียว','Buah rangup yang biasanya merah atau hijau.','Buah renyah yang biasanya berwarna merah atau hijau.','Fruta crujiente, normalmente roja o verde.','あかや みどりの いろが ある、しゃきしゃきした くだもの。'] },
-    { direction: 'across', answer: 'こむぎ', cells: [12,13,14], icon: '🌾',
-      clues: ['The grain ground into flour for bread.','Loại hạt được xay thành bột để làm bánh mì.','ธัญพืชที่นำมาบดเป็นแป้งทำขนมปัง','Bijirin yang dikisar menjadi tepung untuk membuat roti.','Biji-bijian yang digiling menjadi tepung untuk membuat roti.','Cereal que se muele para hacer harina de pan.','こなに すると パンが つくれる つぶ。'] }
+  { size: 4, revision: 2, theme: 'lunch', words: [
+    { direction: 'across', answer: 'ひとたち', cells: [0,1,2,3], icon: '👥',
+      clues: ['Several people, spoken of as a group.','Nhiều người được nói đến như một nhóm.','คนหลายคนที่กล่าวถึงเป็นกลุ่ม','Beberapa orang yang disebut sebagai satu kumpulan.','Beberapa orang yang disebut sebagai satu kelompok.','Varias personas mencionadas como grupo.','「あのひと」は ひとり。「あの＿＿＿＿」は なんにんか。'] },
+    { direction: 'across', answer: 'とうしょ', cells: [4,5,6,7],
+      clues: ['At the very beginning of a plan or event.','Vào lúc đầu của một kế hoạch hoặc sự kiện.','ช่วงแรกเริ่มของแผนหรือเหตุการณ์','Pada awal sesuatu rancangan atau acara.','Pada awal suatu rencana atau acara.','Al comienzo de un plan o acontecimiento.','けいかくや できごとの いちばん はじめ。'] },
+    { direction: 'across', answer: 'いしょう', cells: [8,9,10,11], icon: '👘',
+      clues: ['An outfit worn by a performer on stage.','Trang phục của người biểu diễn trên sân khấu.','ชุดที่นักแสดงสวมบนเวที','Pakaian yang dipakai oleh pelakon di pentas.','Pakaian yang dikenakan pemain di panggung.','Ropa que lleva un artista en el escenario.','ぶたいで おどったり えんぎを したり するときの ふく。'] },
+    { direction: 'across', answer: 'きゅうり', cells: [12,13,14,15], icon: '🥒',
+      clues: ['A long green vegetable with pale flesh, often eaten raw.','Rau quả dài màu xanh, ruột nhạt màu, thường ăn sống.','ผักสีเขียวทรงยาว เนื้อสีอ่อน มักกินสด','Sayur hijau panjang berisi pucat yang sering dimakan mentah.','Sayur hijau panjang berdaging pucat yang sering dimakan mentah.','Verdura verde y alargada, de pulpa clara, que suele comerse cruda.','ほそながい みどりの やさい。なまで たべることが おおい。'] },
+    { direction: 'down', answer: 'ひといき', cells: [0,4,8,12],
+      clues: ['One breath. In Japanese, taking one also means taking a short rest.','Một hơi thở. Trong tiếng Nhật, lấy một hơi cũng có nghĩa là nghỉ một lát.','หนึ่งลมหายใจ ในภาษาญี่ปุ่นยังใช้สื่อถึงการพักสั้น ๆ','Satu nafas. Dalam bahasa Jepun, mengambilnya juga bererti berehat sebentar.','Satu tarikan napas. Dalam bahasa Jepang, mengambilnya juga berarti beristirahat sebentar.','Una respiración. En japonés, tomarla también significa descansar un momento.','いきを ひとつ。「＿＿＿＿ つく」は、すこし やすむ という いみ。'] },
+    { direction: 'down', answer: 'とうしゅ', cells: [1,5,9,13], icon: '⚾',
+      clues: ['The baseball player who throws the ball to the batter.','Cầu thủ bóng chày ném bóng cho người đánh bóng.','ผู้เล่นเบสบอลที่ขว้างลูกให้ผู้ตี','Pemain besbol yang membaling bola kepada pemukul.','Pemain bisbol yang melempar bola ke pemukul.','Jugador de béisbol que lanza la pelota al bateador.','やきゅうで バッターに ボールを なげる ひと。'] },
+    { direction: 'down', answer: 'たしょう', cells: [2,6,10,14],
+      clues: ['Somewhat or to some extent, as in “somewhat different.”','Hơi hoặc ở mức độ nào đó, như “hơi khác”.','ค่อนข้างหรือในระดับหนึ่ง เช่น “ต่างกันเล็กน้อย”','Agak atau sedikit, seperti dalam “agak berbeza”.','Agak atau sedikit, seperti dalam “agak berbeda”.','Algo o en cierta medida, como en «algo diferente».','「すこし」と おなじ いみ。「＿＿＿＿ ちがう」と いえる。'] },
+    { direction: 'down', answer: 'ちょうり', cells: [3,7,11,15], icon: '🍳',
+      clues: ['Preparing ingredients to make food, for example by cutting and heating them.','Chế biến nguyên liệu thành món ăn, ví dụ bằng cách cắt và đun nóng.','การเตรียมวัตถุดิบให้เป็นอาหาร เช่น การหั่นและให้ความร้อน','Menyediakan bahan menjadi makanan, misalnya dengan memotong dan memanaskannya.','Mengolah bahan menjadi makanan, misalnya dengan memotong dan memanaskannya.','Preparar alimentos a partir de ingredientes, por ejemplo, cortándolos y calentándolos.','ざいりょうを きったり、ひを とおしたり して、たべものを つくること。'] }
   ]}
 ];
 Object.assign(copy, {
@@ -58,3 +66,5 @@ Object.assign(copy, {
   effectVolume: ['Effects volume','Âm lượng hiệu ứng','ระดับเสียงเอฟเฟกต์','Kelantangan kesan','Volume efek','Volumen de los efectos','こうかおんの おんりょう'],
   off: ['Off','Tắt','ปิด','Tutup','Mati','Desactivada','なし']
 });
+
+copy.puzzleUpdated = ['The 4×4 puzzle has changed. Continue to start its new grid.', 'Ô chữ 4×4 đã thay đổi. Hãy tiếp tục để bắt đầu bảng mới.', 'ปริศนา 4×4 เปลี่ยนแล้ว กดเล่นต่อเพื่อเริ่มตารางใหม่', 'Teka silang kata 4×4 telah berubah. Sambung untuk memulakan petak baharu.', 'Teka-teki 4×4 sudah berubah. Lanjutkan untuk mulai papan baru.', 'El crucigrama de 4×4 ha cambiado. Pulsa Continuar para empezar el nuevo tablero.', '4×4の もんだいが あたらしく なりました。「つづきから」で あたらしい 4×4を はじめます。'];

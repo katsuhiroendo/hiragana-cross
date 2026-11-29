@@ -37,7 +37,8 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
 .clue strong{flex:1}
 #keys button{flex:1;max-width:100px;font-size:clamp(1.4rem,7vw,2.3rem);height:clamp(45px,13vw,68px)}
 #keys .erase,.primary{background:#a73432;color:white;border-color:#943434;box-shadow:0 3px #7b2c31}
-#ime{display:block;width:min(100%,260px);margin:11px auto 0;padding:5px 10px;border:1px solid #ab9169;border-radius:9px;background:#fff9e9}
+#ime{position:absolute;width:1px;height:1px;padding:0;border:0;clip-path:inset(50%);overflow:hidden}
+#play:has(#ime:focus-visible) .tile.current{outline:3px solid #2779ad;outline-offset:2px}
 .panel{text-align:center;margin:40px auto;padding:24px 10px;border:2px solid var(--ink);border-radius:20px;background:#fff7e7}
 .panel p{margin:12px 0 19px}.panel button{margin:4px}
 #status{color:#8b302c;text-align:center;margin-top:8px}
@@ -68,12 +69,12 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
   #play {
     display:grid;
     grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
-    grid-template-rows:repeat(7,auto);
+    grid-template-rows:repeat(6,auto);
     column-gap:22px;
     align-items:start;
   }
   .progress { grid-column:1/-1; margin-bottom:6px; }
-  .board-scene { grid-column:1; grid-row:2/8; align-self:start; }
+  .board-scene { grid-column:1; grid-row:2/7; align-self:start; }
   #board { width:min(80%, 345px, max(220px, calc(100svh - 245px))); }
   .audio-settings { grid-column:2; grid-row:2; margin-bottom:3px; position:relative; z-index:2; width:max-content; max-width:100%; }
   .audio-settings[open] { padding:0; background:transparent; }
@@ -83,5 +84,6 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
   #keys { grid-column:2; grid-row:5; }
   #keys button { min-height:45px; height:54px; }
   .actions { grid-column:2; grid-row:6; }
-  #ime { grid-column:2; grid-row:7; margin-top:9px; }
 }
+
+#clues{flex-wrap:wrap}

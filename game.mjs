@@ -1,4 +1,4 @@
-import { copy, languages, stages } from './content.mjs?v=2';
+import { copy, languages, stages } from './content.mjs?v=3';
 import { effect } from './audio.mjs?v=2';
 
 const $ = id => document.getElementById(id);
@@ -25,17 +25,22 @@ function audioSettings(settings) {
   };
 }
 const empty = (locale, stage = 0, settings = initialAudio) =>
-  ({ stage, cells: boards[stage].map(() => ''), clue: 0, cell: 0, revealed: [], locale, ...audioSettings(settings) });
+  ({ stage, revision: stages[stage].revision ?? 1, cells: boards[stage].map(() => ''), clue: 0, cell: 0, revealed: [], locale, ...audioSettings(settings) });
 const validKana = value => typeof value === 'string' && /^[ぁ-ゖ]$/u.test(value);
+let puzzleUpdated = false;
 function read() {
   try {
     const saved = JSON.parse(localStorage.getItem(saveKey));
     const stage = saved?.stage ?? 0;
     const answer = boards[stage];
     if (!answer || !saved || !Array.isArray(saved.cells) || saved.cells.length !== answer.length ||
-        !saved.cells.every((value, index) => value === '' || (answer[index] && validKana(value))) ||
-        !stages[stage].words[saved.clue]?.cells.includes(saved.cell) ||
         !languages.some(([locale]) => locale === saved.locale)) return null;
+    if ((saved.revision ?? 1) !== (stages[stage].revision ?? 1)) {
+      puzzleUpdated = true;
+      return empty(saved.locale, stage, saved);
+    }
+    if (!saved.cells.every((value, index) => value === '' || (answer[index] && validKana(value))) ||
+        !stages[stage].words[saved.clue]?.cells.includes(saved.cell)) return null;
     return { ...saved, stage, ...audioSettings(saved), revealed: Array.isArray(saved.revealed) ? saved.revealed : [] };
   } catch { return null; }
 }
@@ -186,7 +191,10 @@ function buildBoard() {
       $('board').append(block);
       return null;
     }
-    const tile = button('', () => selectCell(cell));
+    const tile = button('', event => {
+      selectCell(cell);
+      if (event.pointerType === 'mouse' && !$('ime').disabled) $('ime').focus({ preventScroll: true });
+    });
     tile.className = 'tile';
     tile.lang = 'ja';
     $('board').append(tile);
@@ -215,6 +223,7 @@ function render() {
   $('home').hidden = playing;
   $('play').hidden = !playing;
   $('resume').hidden = !saved;
+  $('puzzle-updated').hidden = !puzzleUpdated || playing;
   if (!playing) return;
   if (renderedStage !== state.stage) buildBoard();
   document.querySelector('main').dataset.theme = puzzle().theme;
@@ -268,6 +277,7 @@ function render() {
 
 $('start').onclick = () => {
   if (saved && !confirm(t('restart'))) return;
+  puzzleUpdated = false;
   state = empty(state.locale, 0, state);
   playing = true;
   update();
@@ -277,7 +287,10 @@ $('resume').onclick = () => {
   if (!saved) return;
   state = saved;
   playing = true;
-  render();
+  if (puzzleUpdated) {
+    puzzleUpdated = false;
+    update();
+  } else render();
   syncMusic();
 };
 function exit() {
@@ -320,9 +333,16 @@ $('listen').onclick = () => {
   if (!state.sound) return;
   ducked = true;
   mixMusic();
-  voice.src = 'assets/voice/' + (state.stage ? state.stage + '-' : '') + state.clue + '.mp3';
+  const prefix = state.stage ? state.stage + '-v' + state.revision + '-' : '';
+  voice.src = 'assets/voice/' + prefix + state.clue + '.mp3';
   voice.play().catch(stopVoice);
 };
+$('ime').addEventListener('keydown', event => {
+  if (event.key === 'Backspace' && !event.isComposing && !$('ime').value) {
+    event.preventDefault();
+    input('');
+  }
+});
 $('ime').addEventListener('input', event => {
   if (event.isComposing) return;
   for (const value of event.target.value.normalize('NFC')) {
