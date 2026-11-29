@@ -1,24 +1,42 @@
-import { copy, languages, words } from './content.mjs';
+import { copy, languages, stages } from './content.mjs?v=2';
+import { effect } from './audio.mjs?v=2';
 
 const $ = id => document.getElementById(id);
 const saveKey = 'hiragana-cross:v1';
-const empty = locale => ({ cells: Array(9).fill(''), clue: 0, cell: 0, revealed: [], locale });
-const answer = Array(9).fill('');
-for (const word of words) {
-  word.cells.forEach((cell, index) => {
-    if (answer[cell] && answer[cell] !== word.answer[index]) throw new Error('Invalid crossing');
-    answer[cell] = word.answer[index];
-  });
+const boards = stages.map(({ size, words }) => {
+  const cells = Array(size * size).fill('');
+  for (const word of words) {
+    word.cells.forEach((cell, index) => {
+      if (cells[cell] && cells[cell] !== word.answer[index]) throw new Error('Invalid crossing');
+      cells[cell] = word.answer[index];
+    });
+  }
+  return cells;
+});
+const tracks = { a: 'Spring Tiles A' };
+const initialAudio = { sound: true, music: 'a', musicVolume: 28, effectVolume: 65 };
+const volume = (value, fallback) => Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : fallback;
+function audioSettings(settings) {
+  return {
+    sound: settings.sound !== false,
+    music: settings.music === '' || Object.hasOwn(tracks, settings.music) ? settings.music : initialAudio.music,
+    musicVolume: volume(settings.musicVolume, initialAudio.musicVolume),
+    effectVolume: volume(settings.effectVolume, initialAudio.effectVolume)
+  };
 }
+const empty = (locale, stage = 0, settings = initialAudio) =>
+  ({ stage, cells: boards[stage].map(() => ''), clue: 0, cell: 0, revealed: [], locale, ...audioSettings(settings) });
 const validKana = value => typeof value === 'string' && /^[ぁ-ゖ]$/u.test(value);
 function read() {
   try {
     const saved = JSON.parse(localStorage.getItem(saveKey));
-    if (!saved || !Array.isArray(saved.cells) || saved.cells.length !== 9 ||
+    const stage = saved?.stage ?? 0;
+    const answer = boards[stage];
+    if (!answer || !saved || !Array.isArray(saved.cells) || saved.cells.length !== answer.length ||
         !saved.cells.every((value, index) => value === '' || (answer[index] && validKana(value))) ||
-        !words[saved.clue]?.cells.includes(saved.cell) ||
+        !stages[stage].words[saved.clue]?.cells.includes(saved.cell) ||
         !languages.some(([locale]) => locale === saved.locale)) return null;
-    return { ...saved, revealed: Array.isArray(saved.revealed) ? saved.revealed : [] };
+    return { ...saved, stage, ...audioSettings(saved), revealed: Array.isArray(saved.revealed) ? saved.revealed : [] };
   } catch { return null; }
 }
 function preferredLocale() {
@@ -30,9 +48,50 @@ let saved = read();
 let state = saved || empty(preferredLocale());
 let playing = false;
 const voice = new Audio();
+const music = new Audio();
+music.loop = true;
+let currentTrack = '';
+let ducked = false;
+for (const [id, label] of Object.entries(tracks)) $('music').add(new Option(label, id));
+
+function mixMusic() {
+  music.volume = state.musicVolume / 100 * (ducked ? .20 : 1);
+}
+
+function syncMusic() {
+  mixMusic();
+  if (!playing || document.hidden || !state.sound || !state.music || state.musicVolume === 0) {
+    music.pause();
+    return;
+  }
+  if (state.music !== currentTrack) {
+    currentTrack = state.music;
+    music.src = 'assets/bgm/spring-tiles-' + currentTrack + '.mp3';
+  }
+  if (music.paused) void music.play().catch(() => {});
+}
+
+function stopVoice() {
+  voice.pause();
+  ducked = false;
+  mixMusic();
+}
+
+voice.addEventListener('ended', stopVoice);
+voice.addEventListener('error', stopVoice);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopVoice();
+  syncMusic();
+});
+const puzzle = () => stages[state.stage];
+const words = () => puzzle().words;
+const answer = () => boards[state.stage];
+let renderedStage = -1;
+let tiles = [];
+let clueButtons = [];
 const solved = word => word.cells.every((cell, index) => state.cells[cell] === word.answer[index]);
-const complete = () => words.every(solved);
-const locked = cell => state.revealed.includes(cell) || words.some(word => word.cells.includes(cell) && solved(word));
+const complete = () => words().every(solved);
+const locked = cell => state.revealed.includes(cell) || words().some(word => word.cells.includes(cell) && solved(word));
 const languageIndex = () => languages.findIndex(([locale]) => locale === state.locale);
 const t = key => copy[key][languageIndex()];
 
@@ -56,7 +115,7 @@ function button(label, action) {
 }
 
 function selectCell(cell) {
-  const relevant = words.map((word,index) => word.cells.includes(cell) ? index : -1).filter(index => index !== -1);
+  const relevant = words().map((word,index) => word.cells.includes(cell) ? index : -1).filter(index => index !== -1);
   const clue = relevant.includes(state.clue)
     ? relevant[(relevant.indexOf(state.clue) + Number(cell === state.cell)) % relevant.length]
     : relevant[0];
@@ -65,17 +124,18 @@ function selectCell(cell) {
 }
 
 function selectClue(clue) {
-  const word = words[clue];
+  const word = words()[clue];
   state = { ...state, clue, cell: word.cells.find(cell => !locked(cell)) ?? word.cells[0] };
   update();
 }
 
 function input(value, reveal = false) {
   if (complete()) return;
-  const word = words[state.clue];
+  const word = words()[state.clue];
   const current = word.cells.includes(state.cell) && !locked(state.cell)
     ? state.cell : word.cells.find(cell => !locked(cell));
   if (current === undefined) return;
+  const wasSolved = solved(word);
   const cells = [...state.cells];
   cells[current] = value;
   state = { ...state, cells, revealed: reveal ? [...state.revealed, current] : state.revealed };
@@ -83,17 +143,18 @@ function input(value, reveal = false) {
     const next = [...word.cells.slice(word.cells.indexOf(current) + 1), ...word.cells].find(cell => !locked(cell) && !cells[cell]);
     if (next !== undefined) state.cell = next;
     else if (solved(word) && !complete()) {
-      state.clue = words.findIndex(item => !solved(item));
-      state.cell = words[state.clue].cells.find(cell => !locked(cell));
+      state.clue = words().findIndex(item => !solved(item));
+      state.cell = words()[state.clue].cells.find(cell => !locked(cell));
     } else state.cell = current;
   } else state.cell = current;
+  if (state.sound) effect(complete() ? 'clear' : !wasSolved && solved(word) ? 'word' : value ? 'tile' : 'erase', state.effectVolume / 100);
   update();
 }
 
 function revealLetter() {
-  const word = words[state.clue];
+  const word = words()[state.clue];
   const cell = !locked(state.cell) ? state.cell : word.cells.find(candidate => !locked(candidate));
-  if (cell !== undefined) input(answer[cell], true);
+  if (cell !== undefined) input(answer()[cell], true);
 }
 
 function update() {
@@ -113,24 +174,30 @@ const flags = languages.map(([locale, flag, label]) => {
   $('languages').append(node);
   return node;
 });
-const tiles = answer.map((letter, cell) => {
-  if (!letter) {
-    const block = document.createElement('div');
-    block.className = 'block';
-    $('board').append(block);
-    return null;
-  }
-  const tile = button('', () => selectCell(cell));
-  tile.className = 'tile';
-  tile.lang = 'ja';
-  $('board').append(tile);
-  return tile;
-});
-const clueButtons = words.map((word, index) => {
-  const node = button('', () => selectClue(index));
-  $('clues').append(node);
-  return node;
-});
+function buildBoard() {
+  renderedStage = state.stage;
+  $('board').replaceChildren();
+  $('clues').replaceChildren();
+  $('board').style.setProperty('--size', puzzle().size);
+  tiles = answer().map((letter, cell) => {
+    if (!letter) {
+      const block = document.createElement('div');
+      block.className = 'block';
+      $('board').append(block);
+      return null;
+    }
+    const tile = button('', () => selectCell(cell));
+    tile.className = 'tile';
+    tile.lang = 'ja';
+    $('board').append(tile);
+    return tile;
+  });
+  clueButtons = words().map((word, index) => {
+    const node = button('', () => selectClue(index));
+    $('clues').append(node);
+    return node;
+  });
+}
 const letterButtons = Array.from({ length: 4 }, () => {
   const node = button('', () => input(node.textContent));
   node.lang = 'ja';
@@ -149,7 +216,14 @@ function render() {
   $('play').hidden = !playing;
   $('resume').hidden = !saved;
   if (!playing) return;
-  const word = words[state.clue];
+  if (renderedStage !== state.stage) buildBoard();
+  document.querySelector('main').dataset.theme = puzzle().theme;
+  $('size').textContent = puzzle().size + '×' + puzzle().size;
+  $('sound').setAttribute('aria-pressed', String(state.sound));
+  $('music').value = state.music;
+  $('music-volume').value = state.musicVolume;
+  $('effect-volume').value = state.effectVolume;
+  const word = words()[state.clue];
   const done = complete();
   tiles.forEach((tile, cell) => {
     if (!tile) return;
@@ -160,12 +234,12 @@ function render() {
     tile.setAttribute('aria-label', (cell + 1) + (tile.textContent ? ' · ' + tile.textContent : ''));
   });
   clueButtons.forEach((node,index) => {
-    const clue = words[index];
+    const clue = words()[index];
     node.textContent = (index + 1) + (clue.direction === 'down' ? ' ↓' : ' →') + (solved(clue) ? ' ✓' : '');
     node.title = clue.clues[languageIndex()];
     node.setAttribute('aria-pressed', String(index === state.clue));
   });
-  $('stage').textContent = done ? t('clear') : t('stage') + ' 1';
+  $('stage').textContent = done ? t('clear') : t('stage') + ' ' + (state.stage + 1);
   $('board').classList.toggle('cleared', done);
   $('clue').textContent = (word.icon ? word.icon + '  ' : '') + word.clues[languageIndex()];
   const picture = $('clue-picture');
@@ -178,10 +252,11 @@ function render() {
   $('ime').placeholder = t('typing');
   $('ime').setAttribute('aria-label', t('typing'));
   $('ime').disabled = done;
-  $('home-button').hidden = !done;
+  $('next').hidden = !done || state.stage === stages.length - 1;
+  $('home-button').hidden = !done || !$('next').hidden;
   $('reveal').disabled = done || solved(word);
   const next = !locked(state.cell) ? state.cell : word.cells.find(cell => !locked(cell));
-  const correct = answer[next];
+  const correct = answer()[next];
   const kana = [correct, ...[...'かきすなみらくさだ'].filter(letter => letter !== correct).slice(0, 3)].filter(Boolean).sort();
   letterButtons.forEach((node,index) => {
     node.textContent = kana[index] || '';
@@ -193,30 +268,60 @@ function render() {
 
 $('start').onclick = () => {
   if (saved && !confirm(t('restart'))) return;
-  state = empty(state.locale);
+  state = empty(state.locale, 0, state);
   playing = true;
   update();
+  syncMusic();
 };
 $('resume').onclick = () => {
   if (!saved) return;
   state = saved;
   playing = true;
   render();
+  syncMusic();
 };
 function exit() {
   if (persist()) {
-    voice.pause();
+    stopVoice();
     playing = false;
+    syncMusic();
     render();
   }
 }
 $('exit').onclick = exit;
+$('sound').onclick = () => {
+  state = { ...state, sound: !state.sound };
+  if (!state.sound) stopVoice();
+  update();
+  syncMusic();
+};
+$('music').onchange = event => {
+  state = { ...state, music: event.target.value };
+  update();
+  syncMusic();
+};
+for (const [id, key] of [['music-volume', 'musicVolume'], ['effect-volume', 'effectVolume']]) {
+  $(id).oninput = event => {
+    state = { ...state, [key]: Number(event.target.value) };
+    persist();
+    syncMusic();
+  };
+}
+$('next').onclick = () => {
+  if (!complete() || state.stage + 1 >= stages.length) return;
+  stopVoice();
+  state = empty(state.locale, state.stage + 1, state);
+  update();
+};
 $('home-button').onclick = exit;
 $('reveal').onclick = revealLetter;
 $('direction').onclick = () => selectCell(state.cell);
 $('listen').onclick = () => {
-  voice.src = 'assets/voice/' + state.clue + '.mp3';
-  voice.play().catch(() => {});
+  if (!state.sound) return;
+  ducked = true;
+  mixMusic();
+  voice.src = 'assets/voice/' + (state.stage ? state.stage + '-' : '') + state.clue + '.mp3';
+  voice.play().catch(stopVoice);
 };
 $('ime').addEventListener('input', event => {
   if (event.isComposing) return;

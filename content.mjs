@@ -32,3 +32,29 @@ export const copy = {
   failed: ['Could not save. Please try again.','Không thể lưu. Hãy thử lại.','บันทึกไม่ได้ โปรดลองอีกครั้ง','Gagal menyimpan. Cuba lagi.','Gagal menyimpan. Coba lagi.','No se pudo guardar. Inténtalo de nuevo.','セーブできませんでした。もういちど おためしください。'],
   restart: ['Replace the saved puzzle?','Thay ván đã lưu?','แทนที่เกมที่บันทึกไว้หรือไม่','Gantikan permainan tersimpan?','Ganti permainan tersimpan?','¿Reemplazar la partida guardada?','セーブした データを うわがきしますか？']
 };
+
+export const stages = [
+  { size: 3, theme: 'garden', words },
+  { size: 4, theme: 'lunch', words: [
+    { direction: 'across', answer: 'おにぎり', cells: [0,1,2,3], icon: '🍙',
+      clues: ['A rice ball you can hold in one hand.','Cơm nắm có thể cầm bằng một tay.','ข้าวปั้นที่ถือได้ด้วยมือข้างเดียว','Nasi kepal yang boleh dipegang dengan sebelah tangan.','Nasi kepal yang bisa dipegang dengan satu tangan.','Bola de arroz que se come con la mano.','かたてで もてる ごはんの おだんご。'] },
+    { direction: 'down', answer: 'おしるこ', cells: [0,4,8,12], icon: '🥣',
+      clues: ['Sweet red bean soup, often served with mochi.','Chè đậu đỏ ngọt thường ăn cùng bánh mochi.','ซุปถั่วแดงหวาน มักเสิร์ฟพร้อมโมจิ','Sup kacang merah manis, biasanya dihidang dengan mochi.','Sup kacang merah manis, biasanya disajikan dengan mochi.','Sopa dulce de judías rojas, a menudo con mochi.','おもちを いれる、あずきの あまい スープ。'] },
+    { direction: 'down', answer: 'りんご', cells: [3,7,11], icon: '🍎',
+      clues: ['A crisp fruit that is often red or green.','Quả giòn thường có màu đỏ hoặc xanh.','ผลไม้กรอบที่มักมีสีแดงหรือเขียว','Buah rangup yang biasanya merah atau hijau.','Buah renyah yang biasanya berwarna merah atau hijau.','Fruta crujiente, normalmente roja o verde.','あかや みどりの いろが ある、しゃきしゃきした くだもの。'] },
+    { direction: 'across', answer: 'こむぎ', cells: [12,13,14], icon: '🌾',
+      clues: ['The grain ground into flour for bread.','Loại hạt được xay thành bột để làm bánh mì.','ธัญพืชที่นำมาบดเป็นแป้งทำขนมปัง','Bijirin yang dikisar menjadi tepung untuk membuat roti.','Biji-bijian yang digiling menjadi tepung untuk membuat roti.','Cereal que se muele para hacer harina de pan.','こなに すると パンが つくれる つぶ。'] }
+  ]}
+];
+Object.assign(copy, {
+  lunch: ['Bento shop','Tiệm cơm hộp','ร้านเบนโตะ','Kedai bento','Kedai bento','Tienda de bentō','おべんとうや'],
+  next: ['Next stage','Màn tiếp theo','ด่านถัดไป','Peringkat seterusnya','Tahap berikutnya','Siguiente nivel','つぎの ステージへ'],
+  sound: ['Sound','Âm thanh','เสียง','Bunyi','Suara','Sonido','おと']
+});
+
+Object.assign(copy, {
+  music: ['Music','Nhạc nền','เพลงประกอบ','Muzik','Musik','Música','BGM'],
+  musicVolume: ['Music volume','Âm lượng nhạc','ระดับเสียงเพลง','Kelantangan muzik','Volume musik','Volumen de la música','BGMの おんりょう'],
+  effectVolume: ['Effects volume','Âm lượng hiệu ứng','ระดับเสียงเอฟเฟกต์','Kelantangan kesan','Volume efek','Volumen de los efectos','こうかおんの おんりょう'],
+  off: ['Off','Tắt','ปิด','Tutup','Mati','Desactivada','なし']
+});
