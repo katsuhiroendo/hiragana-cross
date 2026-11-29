@@ -152,6 +152,25 @@ const fiveByFiveEntries = [
   ["くりかえし", "five-22", ["Doing the same thing again and again", "Làm đi làm lại cùng một việc", "ทำสิ่งเดิมซ้ำแล้วซ้ำอีก", "Melakukan perkara yang sama berulang kali", "Melakukan hal yang sama berulang kali", "Hacer lo mismo una y otra vez", "おなじ ことを なんかいも すること"]],
   ["しょくいん", "five-23", ["A staff member at a school or public office", "Nhân viên ở trường học hoặc cơ quan công", "เจ้าหน้าที่ของโรงเรียนหรือหน่วยงานรัฐ", "Kakitangan di sekolah atau pejabat awam", "Staf di sekolah atau kantor pemerintahan", "Miembro del personal de una escuela u oficina pública", "がっこうや やくしょで はたらく ひと"]],
   ["いくど", "five-24", ["How many times, as in wondering how often something happened", "Bao nhiêu lần, khi hỏi số lần một việc xảy ra", "กี่ครั้ง ใช้ถามจำนวนครั้งที่เกิดขึ้น", "Berapa kali sesuatu berlaku", "Berapa kali sesuatu terjadi", "Cuántas veces ocurrió algo", "「なんど」と おなじ いみの ３もじの ことば"]],
+  ["ない", "five-25", ["Absent or nonexistent", "Không có", "ไม่มี", "Tiada", "Tidak ada", "No hay", "ある の はんたい"]],
+  ["かんきょう", "five-26", ["The surroundings in which people or animals live", "Môi trường sống của người hoặc động vật", "สภาพแวดล้อมที่คนหรือสัตว์อาศัยอยู่", "Persekitaran tempat manusia atau haiwan hidup", "Lingkungan tempat manusia atau hewan hidup", "Entorno en el que viven las personas o los animales", "ひとや どうぶつが くらす まわりの ようす"]],
+  ["しょうご", "five-27", ["Exactly twelve noon", "Đúng mười hai giờ trưa", "เวลาเที่ยงตรง", "Tepat pukul dua belas tengah hari", "Tepat pukul dua belas siang", "Las doce del mediodía en punto", "ひるの １２じ ちょうど"]],
+  ["ひょうげん", "five-28", ["Showing a feeling or idea in words, pictures, or gestures", "Thể hiện cảm xúc hoặc ý tưởng bằng lời, hình ảnh hay cử chỉ", "การสื่อความรู้สึกหรือความคิดด้วยคำพูด ภาพ หรือท่าทาง", "Menyampaikan perasaan atau idea dengan kata-kata, gambar atau gerak isyarat", "Mengungkapkan perasaan atau gagasan dengan kata, gambar, atau gerakan", "Expresar un sentimiento o una idea con palabras, imágenes o gestos", "きもちや かんがえを ことばや えで あらわす こと"]],
+  ["とうぶん", "five-29", ["The sugar in a food or drink", "Lượng đường trong thức ăn hoặc đồ uống", "น้ำตาลที่อยู่ในอาหารหรือเครื่องดื่ม", "Kandungan gula dalam makanan atau minuman", "Kandungan gula dalam makanan atau minuman", "El azúcar presente en un alimento o una bebida", "たべものや のみものに はいって いる さとう など"]],
+  ["いんしょう", "five-30", ["The feeling or image something leaves in your mind", "Ấn tượng mà một điều gì đó để lại", "ความรู้สึกที่สิ่งหนึ่งทิ้งไว้ในใจ", "Tanggapan yang ditinggalkan oleh sesuatu", "Kesan yang ditinggalkan oleh sesuatu", "Impresión que algo deja en tu mente", "ひとに あった ときなど、こころに のこる かんじ"]],
+  ["きょうぶ", "five-31", ["The chest area of the body", "Vùng ngực của cơ thể", "บริเวณหน้าอกของร่างกาย", "Bahagian dada pada tubuh", "Bagian dada pada tubuh", "Zona del pecho", "からだの むねの ぶぶん。びょういん などで つかう ことば"]],
+  ["しょうげん", "five-32", ["A statement about what you saw or heard, given as evidence", "Lời khai về điều mình đã thấy hoặc nghe", "คำให้การเกี่ยวกับสิ่งที่เห็นหรือได้ยิน", "Keterangan tentang apa yang dilihat atau didengar sebagai bukti", "Kesaksian tentang apa yang dilihat atau didengar", "Testimonio sobre lo que viste u oíste", "じけんで みたり きいたり した ことを、しょうこ として はなす こと"]],
+  ["おうごん", "five-33", ["Gold, the bright yellow precious metal", "Vàng, kim loại quý màu vàng sáng", "ทองคำ โลหะมีค่าสีเหลืองเงา", "Emas, logam berharga berwarna kuning berkilat", "Emas, logam berharga berwarna kuning berkilau", "Oro, el metal precioso amarillo y brillante", "きいろく ひかる たかい きんぞく。４もじの ことば"]],
+  ["こいしい", "five-34", ["Missing someone or somewhere you love", "Nhớ da diết một người hay một nơi mình yêu quý", "คิดถึงคนหรือสถานที่ที่รัก", "Merindui seseorang atau tempat yang disayangi", "Merindukan seseorang atau tempat yang disayangi", "Echar de menos a una persona o un lugar querido", "はなれた ひとや ばしょに、また あいたいと おもう"]],
+  ["おうきゅう", "five-35", ["An immediate, temporary measure in an emergency", "Biện pháp tạm thời khi có việc khẩn cấp", "การรับมือชั่วคราวทันทีในเหตุฉุกเฉิน", "Tindakan sementara yang segera ketika kecemasan", "Tindakan sementara yang segera saat darurat", "Medida inmediata y provisional ante una urgencia", "きゅうな ことに、とりあえず すぐに たいおう する こと"]],
+  ["おはなし", "five-36", ["A story told to someone", "Câu chuyện kể cho ai đó", "เรื่องเล่าที่เล่าให้คนอื่นฟัง", "Cerita yang dikisahkan kepada seseorang", "Cerita yang dikisahkan kepada seseorang", "Un cuento que le cuentas a alguien", "だれかが きかせて くれる ものがたり。さいしょに「お」が つく"]],
+  ["きんりょく", "five-37", ["The strength of your muscles", "Sức mạnh của cơ bắp", "ความแข็งแรงของกล้ามเนื้อ", "Kekuatan otot", "Kekuatan otot", "Fuerza muscular", "おもい ものを もちあげる ときに つかう、きんにくの ちから"]],
+  ["うま", "five-38", ["An animal people can ride, with a mane and hooves", "Con ngựa, động vật có bờm và móng guốc", "ม้า สัตว์มีแผงคอและกีบที่คนขี่ได้", "Kuda, haiwan berjambul dan berkuku yang boleh ditunggang", "Kuda, hewan bersurai dan berkuku yang bisa ditunggangi", "Caballo, animal con crin y cascos que se puede montar", "たてがみが あり、ひとが せなかに のれる どうぶつ"]],
+  ["おおきな", "five-39", ["Big, as in “a big house”", "To lớn, như trong “ngôi nhà lớn”", "ใหญ่ เช่น ในคำว่า “บ้านหลังใหญ่”", "Besar, seperti dalam “rumah besar”", "Besar, seperti dalam “rumah besar”", "Grande, como en «una casa grande»", "「＿＿＿＿ いえ」のように、ものの おおきさを あらわす ４もじ"]],
+  ["こうはんい", "five-40", ["A wide area or broad range", "Khu vực rộng hoặc phạm vi rộng", "พื้นที่หรือขอบเขตที่กว้าง", "Kawasan atau lingkungan yang luas", "Wilayah atau cakupan yang luas", "Zona extensa o alcance amplio", "ひろい はんい。たとえば、いくつもの まちに ひろがる こと"]],
+  ["いきなり", "five-41", ["Suddenly, without warning", "Đột ngột, không báo trước", "จู่ ๆ โดยไม่มีสัญญาณเตือน", "Tiba-tiba tanpa amaran", "Tiba-tiba tanpa peringatan", "De repente, sin previo aviso", "まえぶれが なく、とつぜん"]],
+  ["しゅしょう", "five-42", ["The prime minister, who leads the government", "Thủ tướng, người đứng đầu chính phủ", "นายกรัฐมนตรี ผู้เป็นหัวหน้ารัฐบาล", "Perdana menteri, ketua kerajaan", "Perdana menteri, pemimpin pemerintahan", "Primer ministro o primera ministra", "ないかくの いちばん うえの ひと"]],
+  ["くま", "five-43", ["A large furry animal like a brown bear", "Con gấu, động vật lớn có lông dày", "หมี สัตว์ตัวใหญ่ที่มีขนหนา", "Beruang, haiwan besar yang berbulu", "Beruang, hewan besar berbulu", "Oso, animal grande de pelaje espeso", "やまなどに すむ、おおきくて けの おおい どうぶつ"]],
 ];
 
 const fiveByFiveGrid = [
@@ -184,6 +203,37 @@ const secondFiveByFiveGrid = [
   ["いくど", 4, true],
 ];
 
+const additionalFiveByFiveGrids = [
+  [
+    ["ない", 0],
+    ["しお", 3],
+    ["かんきょう", 5],
+    ["しょうご", 11],
+    ["ひょうげん", 15],
+    ["とうぶん", 20],
+    ["なか", 0, true],
+    ["ひと", 15, true],
+    ["いんしょう", 1, true],
+    ["きょうぶ", 7, true],
+    ["しょうげん", 3, true],
+    ["おうごん", 4, true],
+  ],
+  [
+    ["こいしい", 1],
+    ["おうきゅう", 5],
+    ["おはなし", 10],
+    ["きんりょく", 15],
+    ["ない", 20],
+    ["うま", 23],
+    ["おおきな", 5, true],
+    ["こうはんい", 1, true],
+    ["いきなり", 2, true],
+    ["しゅしょう", 3, true],
+    ["いう", 4, true],
+    ["くま", 19, true],
+  ],
+];
+
 const beginnerWords = new Map([
   ...vocabulary.map(([answer, ...clues], index) => [answer, { answer, clues, voiceId: 'vocab-' + index }]),
   ...[...beginnerEntries, ...fourByFourEntries, ...fiveByFiveEntries].map(([answer, voiceId, clues]) => [answer, { answer, clues, voiceId: 'beginner-' + voiceId }])
@@ -209,8 +259,13 @@ function checkedPuzzle(entries, size) {
 
 export const stages = themes.flatMap(([theme, color], index) => {
   const size = index + 3;
+  if (size === 5) {
+    return [fiveByFiveGrid, secondFiveByFiveGrid, ...additionalFiveByFiveGrids].map((grid, index) => ({
+      size, theme, color, id: '5x5-' + (index + 1), revision: index < 2 ? 3 : 4, words: checkedPuzzle(grid, size)
+    }));
+  }
   const opening = openingStages[index];
-  const firstAdded = size === 5 ? 3 : opening ? 2 : 1;
+  const firstAdded = opening ? 2 : 1;
   const added = grids[size].slice(0, 5 - firstAdded).map((entries, puzzleIndex) => ({
     size, theme, color, revision: size >= 5 ? 3 : 2, id: size + 'x' + size + '-' + (puzzleIndex + firstAdded),
     words: size === 3 ? checkedPuzzle(beginnerGrids[puzzleIndex], size)
@@ -223,12 +278,6 @@ export const stages = themes.flatMap(([theme, color], index) => {
         cells: [...answer].map((_, index) => start + index * (vertical ? size : 1)) };
     })
   }));
-  if (size === 5) {
-    const checked = [fiveByFiveGrid, secondFiveByFiveGrid].map((grid, index) => ({
-      size, theme, color, id: '5x5-' + (index + 1), revision: 3, words: checkedPuzzle(grid, size)
-    }));
-    return [...checked, ...added];
-  }
   if (size === 3) return [{ ...opening, color, revision: 2, id: '3x3-1', words: checkedPuzzle(starterGrid, size) }, ...added];
   return opening ? [{ ...opening, color, id: size + 'x' + size + '-1' }, ...added] : added;
 });

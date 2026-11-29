@@ -95,8 +95,8 @@ test('all 56 puzzles use real uninterrupted slots, matching crossings and seven 
 });
 
 
-test('the first ten puzzles cross every white square and use at most four black squares', () => {
-  for (const stage of stages.slice(0, 10)) {
+test('all 3×3 through 5×5 puzzles cross every white square and use at most four black squares', () => {
+  for (const stage of stages.filter(stage => stage.size <= 5)) {
     const across = new Set(stage.words.filter(word => word.direction === 'across').flatMap(word => word.cells));
     const down = new Set(stage.words.filter(word => word.direction === 'down').flatMap(word => word.cells));
     assert.deepEqual(across, down, stage.id);
@@ -112,4 +112,15 @@ test('stage 9 uses black squares as its only word dividers', () => {
   const black = Array.from({ length: stage.size ** 2 }, (_, cell) => cell)
     .filter(cell => !filled.has(cell));
   assert.deepEqual(black, [14, 22]);
+});
+
+test('5×5 puzzles use at most five black squares and the revised stages separate them by row and column', () => {
+  for (const stage of stages.filter(stage => stage.size === 5)) {
+    const filled = new Set(stage.words.flatMap(word => word.cells));
+    const black = Array.from({ length: 25 }, (_, cell) => cell).filter(cell => !filled.has(cell));
+    assert.ok(black.length <= 5, stage.id);
+    if (stage.id === '5x5-2') continue;
+    assert.equal(new Set(black.map(cell => Math.floor(cell / 5))).size, black.length, stage.id);
+    assert.equal(new Set(black.map(cell => cell % 5)).size, black.length, stage.id);
+  }
 });
