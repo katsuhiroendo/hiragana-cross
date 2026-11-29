@@ -15,7 +15,7 @@ button:disabled{opacity:.45;cursor:default}
 nav{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:15px 0 12px}
 nav button{font-size:clamp(17px,4.8vw,29px);padding:0}
 nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid #bc7700;background:#ffda7b}
-.progress{display:flex;align-items:center;gap:8px;margin:0 0 11px}
+.progress{display:flex;flex-wrap:wrap;align-items:center;gap:9px 8px;margin:0 0 11px;padding-bottom:4px}
 .progress strong,.progress span{border-radius:20px;padding:6px 13px;background:var(--ink);color:var(--cream);font-weight:800}
 .progress button{margin-left:auto;font-size:.86rem}
 .board-scene{position:relative;isolation:isolate;display:grid;justify-items:center}
@@ -46,14 +46,14 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
 #board { grid-template-columns: repeat(var(--size, 3), 1fr); }
 #sound { margin-left: auto; }
 #sound[aria-pressed=false] { opacity:.64; text-decoration: line-through; }
-.progress #exit { margin-left:0; }
+.progress #exit { margin-left:0; padding-block:8px; line-height:1.35; white-space:normal; max-width:100%; }
 [data-theme=lunch] { background:radial-gradient(ellipse at top,#fff6dc,#f4cba7); }
 [data-theme=lunch] header { background:repeating-linear-gradient(8deg,#85503e 0 6px,#784737 7px 15px); }
 [data-theme=lunch] #board { background:#8f5440; box-shadow:0 5px #65392f; }
 [data-theme=lunch] .block { background:#6d4339; }
 [data-theme=lunch] .tile { font-size:clamp(1.75rem,8vw,3rem); border-radius:11px; }
 [data-theme=lunch] .board-scene img { display:none; }
-@media(max-width:370px){.progress{gap:4px}.progress strong,.progress span{padding-inline:7px}.progress button{padding-inline:5px;font-size:.72rem}}
+@media(max-width:440px){.progress #exit{flex:1 0 100%;font-size:.9rem}.progress strong,.progress span{padding-inline:10px}}
 .audio-settings { margin: 0 0 12px; }
 .audio-settings summary { cursor:pointer; width:max-content; font-size:.86rem; font-weight:750; }
 .audio-settings[open] { background:#fff6df; padding:8px 10px; border-radius:12px; }
