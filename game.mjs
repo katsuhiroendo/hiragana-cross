@@ -1,5 +1,6 @@
 import { copy, languages, stages } from './content.mjs?v=4';
-import { effect } from './audio.mjs?v=2';
+import { effect } from './audio.mjs?v=3';
+import { celebrationKind, showCelebration } from './celebration.mjs';
 
 const $ = id => document.getElementById(id);
 const saveKey = 'hiragana-cross:v1';
@@ -157,7 +158,7 @@ function input(value, reveal = false) {
       state.cell = words()[state.clue].cells.find(cell => !locked(cell));
     } else state.cell = current;
   } else state.cell = current;
-  if (state.sound) effect(complete() ? 'clear' : !wasSolved && solved(word) ? 'word' : value ? 'tile' : 'erase', state.effectVolume / 100);
+  if (state.sound) effect(complete() ? celebrationKind(state.stage) : !wasSolved && solved(word) ? 'word' : value ? 'tile' : 'erase', state.effectVolume / 100);
   update();
 }
 
@@ -330,6 +331,7 @@ function renderCelebration(done) {
   $('course-progress').value = state.stage + 1;
   if (celebratingStage === state.stage) return;
   celebratingStage = state.stage;
+  showCelebration($('celebration-show'), state.stage);
   $('learned-words').replaceChildren(...words().map((word, index) => {
     const review = button(word.answer + ' 🔊', () => playWord(index));
     review.lang = 'ja';
@@ -360,6 +362,7 @@ function exit() {
   if (persist()) {
     stopVoice();
     playing = false;
+    celebratingStage = -1;
     syncMusic();
     render();
   }

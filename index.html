@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ひらがなクロス · Hiragana Cross</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <main>
   <header><h1 lang="ja">ひらがなクロス</h1><p>HIRAGANA CROSS</p></header>
   <nav id="languages"></nav>
@@ -34,7 +34,7 @@
     <div id="keys"></div>
     <div class="actions"><button id="reveal" data-text="reveal"></button></div>
     <section id="celebration" aria-labelledby="celebration-title" hidden>
-      <div class="celebration-stars" aria-hidden="true">✦ ★ ✦</div>
+      <div id="celebration-show" aria-hidden="true"></div>
       <h2 id="celebration-title" tabindex="-1"></h2>
       <p id="celebration-progress"></p>
       <progress id="course-progress"></progress>
@@ -46,5 +46,5 @@
   </section>
   <p id="status" role="status"></p>
 </main>
-<script type="module" src="game.mjs?v=5"></script>
+<script type="module" src="game.mjs?v=6"></script>
 </html>
