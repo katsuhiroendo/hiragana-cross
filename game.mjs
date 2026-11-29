@@ -1,4 +1,4 @@
-import { copy, languages, stages } from './content.mjs?v=14';
+import { copy, languages, stages } from './content.mjs?v=15';
 import { effect } from './audio.mjs?v=7';
 import { clearCelebration, showCelebration } from './celebration.mjs?v=9';
 

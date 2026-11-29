@@ -140,18 +140,6 @@ const fiveByFiveEntries = [
   ["しゅういつ", "five-10", ["Outstanding, as in an especially fine work", "Xuất sắc, chẳng hạn một tác phẩm đặc biệt hay", "ยอดเยี่ยมโดดเด่น เช่น ผลงานที่ดีเป็นพิเศษ", "Cemerlang dan menonjol, misalnya sebuah karya yang sangat baik", "Sangat unggul, misalnya sebuah karya yang istimewa", "Sobresaliente, como una obra especialmente lograda", "たくさんの さくひんの なかで、とくに すぐれて いること"]],
   ["いう", "five-11", ["To say something aloud", "Nói thành lời", "พูดออกมาเป็นคำ", "Mengucapkan sesuatu", "Mengucapkan sesuatu", "Decir algo en voz alta", "ことばを こえに だす"]],
   ["くき", "five-12", ["The stem of a plant that holds up leaves and flowers", "Thân cây đỡ lá và hoa", "ลำต้นของพืชที่รองรับใบและดอก", "Batang tumbuhan yang menyokong daun dan bunga", "Batang tumbuhan yang menyangga daun dan bunga", "Tallo de una planta que sostiene las hojas y las flores", "はなや はっぱを ささえる、しょくぶつの ほそい ぶぶん"]],
-  ["うつくしい", "five-13", ["Beautiful to look at, like a sunset", "Đẹp, như cảnh hoàng hôn", "สวยงาม เช่น พระอาทิตย์ตก", "Indah dipandang, seperti matahari terbenam", "Indah dipandang, seperti matahari terbenam", "Hermoso a la vista, como un atardecer", "ゆうやけ などが とても きれいな ようす"]],
-  ["たいりょく", "five-14", ["Physical strength and stamina for running or working", "Thể lực để chạy hoặc làm việc", "กำลังกายและความอึดสำหรับวิ่งหรือทำงาน", "Kekuatan dan daya tahan badan untuk berlari atau bekerja", "Kekuatan dan daya tahan tubuh untuk berlari atau bekerja", "Fuerza y resistencia física para correr o trabajar", "はしったり はたらいたり する ための、からだの ちから"]],
-  ["かくど", "five-15", ["How wide a corner opens, measured in degrees", "Độ mở của một góc, đo bằng độ", "ความกว้างของมุม วัดเป็นองศา", "Bukaan antara dua garis, diukur dalam darjah", "Bukaan antara dua garis, diukur dalam derajat", "Abertura entre dos líneas, medida en grados", "２ほんの せんが つくる かどの ひろがり。９０ど などで あらわす"]],
-  ["けいえい", "five-16", ["Running a business, such as a shop or restaurant", "Điều hành một cơ sở kinh doanh, như cửa hàng hoặc nhà hàng", "การบริหารกิจการ เช่น ร้านค้าหรือร้านอาหาร", "Mengurus perniagaan seperti kedai atau restoran", "Mengelola usaha seperti toko atau restoran", "Gestión de un negocio, como una tienda o un restaurante", "みせや かいしゃを うごかして いくこと"]],
-  ["どくしん", "five-17", ["Being unmarried", "Chưa kết hôn", "สถานะโสด ยังไม่ได้แต่งงาน", "Bujang, belum berkahwin", "Lajang, tidak menikah", "Estado de soltero, sin estar casado", "けっこん していない こと"]],
-  ["うた", "five-18", ["A song you can sing", "Bài hát", "เพลงที่ร้องได้", "Lagu yang boleh dinyanyikan", "Lagu yang bisa dinyanyikan", "Canción que puedes cantar", "メロディーに あわせて、こえに だす おんがく"]],
-  ["けど", "five-19", ["But or although, in casual conversation", "Nhưng, trong lời nói thân mật", "แต่ ในภาษาพูดแบบกันเอง", "Tetapi, dalam perbualan santai", "Tapi, dalam percakapan santai", "Pero, en una conversación informal", "「いきたい＿＿、じかんが ない」の「でも」に にた ことば"]],
-  ["つい", "five-20", ["Without meaning to, as when you eat one more cookie", "Vô tình làm, như lỡ ăn thêm một cái bánh quy", "เผลอทำ เช่น เผลอกินคุกกี้อีกชิ้น", "Terbuat tanpa sengaja, seperti termakan sekeping lagi biskut", "Tanpa sengaja, seperti kebablasan makan satu kukis lagi", "Sin querer, como cuando comes otra galleta sin pensarlo", "その つもりは なかったのに、してしまう ときの ことば"]],
-  ["いく", "five-21", ["To go from here to another place", "Đi từ đây đến nơi khác", "ไปจากที่นี่ไปยังที่อื่น", "Pergi dari sini ke tempat lain", "Pergi dari sini ke tempat lain", "Ir de aquí a otro lugar", "ここから べつの ばしょへ むかう"]],
-  ["くりかえし", "five-22", ["Doing the same thing again and again", "Làm đi làm lại cùng một việc", "ทำสิ่งเดิมซ้ำแล้วซ้ำอีก", "Melakukan perkara yang sama berulang kali", "Melakukan hal yang sama berulang kali", "Hacer lo mismo una y otra vez", "おなじ ことを なんかいも すること"]],
-  ["しょくいん", "five-23", ["A staff member at a school or public office", "Nhân viên ở trường học hoặc cơ quan công", "เจ้าหน้าที่ของโรงเรียนหรือหน่วยงานรัฐ", "Kakitangan di sekolah atau pejabat awam", "Staf di sekolah atau kantor pemerintahan", "Miembro del personal de una escuela u oficina pública", "がっこうや やくしょで はたらく ひと"]],
-  ["いくど", "five-24", ["How many times, as in wondering how often something happened", "Bao nhiêu lần, khi hỏi số lần một việc xảy ra", "กี่ครั้ง ใช้ถามจำนวนครั้งที่เกิดขึ้น", "Berapa kali sesuatu berlaku", "Berapa kali sesuatu terjadi", "Cuántas veces ocurrió algo", "「なんど」と おなじ いみの ３もじの ことば"]],
   ["ない", "five-25", ["Absent or nonexistent", "Không có", "ไม่มี", "Tiada", "Tidak ada", "No hay", "ある の はんたい"]],
   ["かんきょう", "five-26", ["The surroundings in which people or animals live", "Môi trường sống của người hoặc động vật", "สภาพแวดล้อมที่คนหรือสัตว์อาศัยอยู่", "Persekitaran tempat manusia atau haiwan hidup", "Lingkungan tempat manusia atau hewan hidup", "Entorno en el que viven las personas o los animales", "ひとや どうぶつが くらす まわりの ようす"]],
   ["しょうご", "five-27", ["Exactly twelve noon", "Đúng mười hai giờ trưa", "เวลาเที่ยงตรง", "Tepat pukul dua belas tengah hari", "Tepat pukul dua belas siang", "Las doce del mediodía en punto", "ひるの １２じ ちょうど"]],
@@ -171,6 +159,17 @@ const fiveByFiveEntries = [
   ["いきなり", "five-41", ["Suddenly, without warning", "Đột ngột, không báo trước", "จู่ ๆ โดยไม่มีสัญญาณเตือน", "Tiba-tiba tanpa amaran", "Tiba-tiba tanpa peringatan", "De repente, sin previo aviso", "まえぶれが なく、とつぜん"]],
   ["しゅしょう", "five-42", ["The prime minister, who leads the government", "Thủ tướng, người đứng đầu chính phủ", "นายกรัฐมนตรี ผู้เป็นหัวหน้ารัฐบาล", "Perdana menteri, ketua kerajaan", "Perdana menteri, pemimpin pemerintahan", "Primer ministro o primera ministra", "ないかくの いちばん うえの ひと"]],
   ["くま", "five-43", ["A large furry animal like a brown bear", "Con gấu, động vật lớn có lông dày", "หมี สัตว์ตัวใหญ่ที่มีขนหนา", "Beruang, haiwan besar yang berbulu", "Beruang, hewan besar berbulu", "Oso, animal grande de pelaje espeso", "やまなどに すむ、おおきくて けの おおい どうぶつ"]],
+  ["あとおし", "five-44", ["Support that encourages someone to take a step forward", "Sự động viên giúp ai đó tiến thêm một bước", "การสนับสนุนให้ใครบางคนกล้าก้าวต่อไป", "Sokongan yang mendorong seseorang untuk melangkah ke hadapan", "Dukungan yang mendorong seseorang untuk melangkah maju", "Apoyo que anima a alguien a dar un paso adelante", "ひとが いっぽ ふみだせる ように、せなかを おす ような おうえん"]],
+  ["たいしかん", "five-45", ["An embassy, where a country officially represents itself abroad", "Đại sứ quán, nơi đại diện chính thức của một nước ở nước ngoài", "สถานทูต สำนักงานตัวแทนของประเทศหนึ่งในต่างประเทศ", "Kedutaan yang mewakili sesebuah negara di negara lain", "Kedutaan yang mewakili suatu negara di negara lain", "Embajada, representación oficial de un país en otro", "ほかの くにで、じぶんの くにを だいひょう する しせつ"]],
+  ["ある", "five-46", ["To exist, said of a thing rather than a person or animal", "Có hoặc tồn tại, dùng cho đồ vật", "มีหรืออยู่ ใช้กับสิ่งของ", "Ada atau wujud, digunakan untuk benda", "Ada atau terdapat, digunakan untuk benda", "Haber o existir, dicho de una cosa", "「つくえの うえに ほんが ＿＿」に はいる ことば"]],
+  ["しょうさい", "five-47", ["Small details of a plan or event", "Chi tiết cụ thể của một kế hoạch hoặc sự kiện", "รายละเอียดของแผนหรือเหตุการณ์", "Butiran terperinci tentang rancangan atau acara", "Rincian sebuah rencana atau peristiwa", "Detalles de un plan o acontecimiento", "よていなどの、こまかい ところまでの じょうほう"]],
+  ["つうしん", "five-48", ["Sending or receiving information over a distance", "Truyền hoặc nhận thông tin từ xa", "การส่งหรือรับข้อมูลจากระยะไกล", "Penghantaran atau penerimaan maklumat dari jauh", "Pengiriman atau penerimaan informasi dari jarak jauh", "Envío o recepción de información a distancia", "はなれた ところへ じょうほうを おくったり、うけとったり すること"]],
+  ["たいしつ", "five-49", ["How a person's body naturally tends to react, for example to cold", "Cơ địa, cách cơ thể thường phản ứng, chẳng hạn với cái lạnh", "ลักษณะเฉพาะของร่างกาย เช่น การตอบสนองต่อความหนาว", "Sifat tubuh seseorang, misalnya tindak balas terhadap sejuk", "Karakter tubuh seseorang, misalnya reaksinya terhadap dingin", "Constitución física, por ejemplo cómo reacciona el cuerpo al frío", "さむさに よわい など、その ひとの からだの せいしつ"]],
+  ["あいしょう", "five-50", ["How well people or things go together", "Mức độ hợp nhau giữa người hoặc vật", "ความเข้ากันได้ของคนหรือสิ่งของ", "Keserasian antara orang atau benda", "Kecocokan antara orang atau benda", "Compatibilidad entre personas o cosas", "ひとと ひと、または ものと ものの くみあわせの よしあし"]],
+  ["とし", "five-51", ["Age, as when asking how old someone is", "Tuổi, như khi hỏi ai đó bao nhiêu tuổi", "อายุ เช่น เวลาถามว่าใครอายุเท่าไร", "Umur, seperti ketika bertanya berapa umur seseorang", "Umur, seperti saat bertanya usia seseorang", "Edad, como cuando preguntas cuántos años tiene alguien", "ひとが うまれてからの ねんすう。２もじの ことば"]],
+  ["うし", "five-52", ["A farm animal that moos and gives milk", "Con bò, loài vật nuôi kêu ò ò và cho sữa", "วัว สัตว์เลี้ยงในฟาร์มที่ร้องและให้นม", "Lembu, haiwan ternakan yang menguak dan menghasilkan susu", "Sapi, hewan ternak yang melenguh dan menghasilkan susu", "Vaca, animal de granja que muge y da leche", "「モー」と なく、ちちを だす どうぶつ"]],
+  ["おかあさん", "five-53", ["A common way to address your mother", "Cách gọi mẹ thường dùng", "คำเรียกแม่ที่ใช้ทั่วไป", "Panggilan biasa untuk ibu", "Panggilan umum untuk ibu", "Forma habitual de llamar a tu madre", "じぶんの ははを よぶ ときの ことば"]],
+  ["しんるい", "five-54", ["Relatives, such as cousins, aunts, and uncles", "Họ hàng, như anh chị em họ, cô dì và chú bác", "ญาติ เช่น ลูกพี่ลูกน้อง ป้า น้า หรืออา", "Saudara-mara seperti sepupu, ibu saudara dan bapa saudara", "Kerabat seperti sepupu, bibi, dan paman", "Parientes, como primos, tías y tíos", "いとこや おじ、おば など。かぞくで つながって いる ひと"]],
 ];
 
 const fiveByFiveGrid = [
@@ -189,18 +188,18 @@ const fiveByFiveGrid = [
 ];
 
 const secondFiveByFiveGrid = [
-  ["うつくしい", 0],
-  ["たいりょく", 5],
-  ["かくど", 12],
-  ["けいえい", 15],
-  ["どくしん", 20],
-  ["うた", 0, true],
-  ["けど", 15, true],
-  ["つい", 1, true],
-  ["いく", 16, true],
-  ["くりかえし", 2, true],
-  ["しょくいん", 3, true],
-  ["いくど", 4, true],
+  ["あとおし", 1],
+  ["たいしかん", 5],
+  ["いし", 10],
+  ["ある", 13],
+  ["しょうさい", 15],
+  ["つうしん", 20],
+  ["たいしつ", 5, true],
+  ["あいしょう", 1, true],
+  ["とし", 2, true],
+  ["うし", 17, true],
+  ["おかあさん", 3, true],
+  ["しんるい", 4, true],
 ];
 
 const additionalFiveByFiveGrids = [
@@ -261,7 +260,7 @@ export const stages = themes.flatMap(([theme, color], index) => {
   const size = index + 3;
   if (size === 5) {
     return [fiveByFiveGrid, secondFiveByFiveGrid, ...additionalFiveByFiveGrids].map((grid, index) => ({
-      size, theme, color, id: '5x5-' + (index + 1), revision: index < 2 ? 3 : 4, words: checkedPuzzle(grid, size)
+      size, theme, color, id: '5x5-' + (index + 1), revision: index === 0 ? 3 : 4, words: checkedPuzzle(grid, size)
     }));
   }
   const opening = openingStages[index];

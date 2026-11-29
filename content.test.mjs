@@ -114,13 +114,12 @@ test('stage 9 uses black squares as its only word dividers', () => {
   assert.deepEqual(black, [14, 22]);
 });
 
-test('5×5 puzzles use at most five black squares and the revised stages separate them by row and column', () => {
-  for (const stage of stages.filter(stage => stage.size === 5)) {
+test('3×3 through 5×5 puzzles use at most five black squares and separate them by row and column', () => {
+  for (const stage of stages.filter(stage => stage.size <= 5)) {
     const filled = new Set(stage.words.flatMap(word => word.cells));
-    const black = Array.from({ length: 25 }, (_, cell) => cell).filter(cell => !filled.has(cell));
+    const black = Array.from({ length: stage.size ** 2 }, (_, cell) => cell).filter(cell => !filled.has(cell));
     assert.ok(black.length <= 5, stage.id);
-    if (stage.id === '5x5-2') continue;
-    assert.equal(new Set(black.map(cell => Math.floor(cell / 5))).size, black.length, stage.id);
-    assert.equal(new Set(black.map(cell => cell % 5)).size, black.length, stage.id);
+    assert.equal(new Set(black.map(cell => Math.floor(cell / stage.size))).size, black.length, stage.id);
+    assert.equal(new Set(black.map(cell => cell % stage.size)).size, black.length, stage.id);
   }
 });
