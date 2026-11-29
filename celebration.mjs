@@ -14,12 +14,14 @@ export function showCelebration(container, { start, finish, retry = false } = {}
   clearCelebration(container);
   finishPlayback = finish;
   const clip = retry ? 'retry-gods' : 'clear-dragon';
-  const version = retry ? '1' : '2';
+  const portrait = !retry && container.clientHeight > container.clientWidth;
+  const movingClip = clip + (portrait ? '-portrait' : '');
+  const version = retry ? '1' : '3';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function showImage(animated) {
     const image = document.createElement('img');
-    image.src = 'assets/' + clip + (animated ? '.webp' : '-still.webp') + '?v=' + version;
+    image.src = 'assets/' + (animated ? movingClip + '.webp' : clip + '-still.webp') + '?v=' + version;
     image.alt = '';
     image.className = animated ? 'dragon-film' : 'dragon-still';
     image.addEventListener('load', () => {
@@ -40,7 +42,7 @@ export function showCelebration(container, { start, finish, retry = false } = {}
     showImage(true);
     return;
   }
-  video.src = 'assets/' + clip + '.webm?v=' + version;
+  video.src = 'assets/' + movingClip + '.webm?v=' + version;
   video.className = 'dragon-film';
   video.muted = true;
   video.playsInline = true;

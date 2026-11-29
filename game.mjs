@@ -1,6 +1,6 @@
 import { copy, languages, stages } from './content.mjs?v=9';
 import { effect } from './audio.mjs?v=7';
-import { clearCelebration, showCelebration } from './celebration.mjs?v=7';
+import { clearCelebration, showCelebration } from './celebration.mjs?v=8';
 
 import { pointsForMove } from './scoring.mjs';
 import { topScores } from './ranking.mjs';

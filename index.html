@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ひらがなクロス · Hiragana Cross</title>
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <link rel="stylesheet" href="arcade.css?v=5">
 <main>
   <header>
@@ -51,7 +51,6 @@
     <div id="keys"></div>
     <div class="actions"><button id="reveal" data-text="reveal"></button></div>
     <section id="celebration" aria-labelledby="celebration-title" hidden>
-      <div id="celebration-show" aria-hidden="true"></div>
       <h2 id="celebration-title" tabindex="-1"></h2>
       <p id="celebration-progress"></p>
       <progress id="course-progress"></progress>
@@ -64,6 +63,7 @@
     <input id="ime" type="text" lang="ja" autocomplete="off" autocapitalize="off" inputmode="text">
   </section>
   <p id="status" role="status"></p>
+  <div id="celebration-show" aria-hidden="true"></div>
 </main>
 <dialog id="retry-dialog" aria-labelledby="retry-title" aria-describedby="retry-desc">
   <div id="retry-show" aria-hidden="true"></div>
@@ -81,5 +81,5 @@
     <a href="https://jls-prod.xendouk.workers.dev" id="back-jls-btn" class="primary auth-gate-link" data-text="openJls">Open JLS</a>
   </div>
 </div>
-<script type="module" src="game.mjs?v=15"></script>
+<script type="module" src="game.mjs?v=16"></script>
 </html>
