@@ -243,7 +243,7 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
 #celebration {position:relative;isolation:isolate;}
 #celebration-show {
   position:absolute;inset:0;overflow:hidden;border-radius:inherit;
-  z-index:10;pointer-events:none;
+  z-index:20;pointer-events:none;
 }
 @media (min-width:760px) and (max-height:740px) {
   #celebration {padding:14px 20px;margin-top:7px;}
