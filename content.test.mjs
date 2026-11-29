@@ -29,9 +29,11 @@ test('all 56 puzzles use real uninterrupted slots, matching crossings and seven 
   for (let size = 3; size <= 16; size++) {
     const group = stages.filter(stage => stage.size === size);
     assert.equal(group.length, 4);
-    for (const { id, words } of group) {
+    for (const { id, words, barred } of group) {
       const board = new Map();
       const entries = new Set();
+      const edges = new Map();
+      const occupancy = new Set();
       for (const { direction, cells, clues, answer } of words) {
         assert.match(answer, /^[ぁ-ゖ]{2,}$/u, id);
         assert.equal(cells.length, answer.length, id);
@@ -44,10 +46,21 @@ test('all 56 puzzles use real uninterrupted slots, matching crossings and seven 
           if (direction === 'across') assert.equal(Math.floor(cell / size), Math.floor(cells[0] / size), id);
           if (board.has(cell)) assert.equal(board.get(cell), answer[index], id);
           board.set(cell, answer[index]);
+          const key = direction + ':' + cell;
+          assert.ok(!occupancy.has(key), id);
+          occupancy.add(key);
+          if (index > 0) {
+            const previous = cells[index - 1];
+            if (!edges.has(previous)) edges.set(previous, []);
+            if (!edges.has(cell)) edges.set(cell, []);
+            edges.get(previous).push(cell);
+            edges.get(cell).push(previous);
+          }
         });
         entries.add(direction + ':' + cells.join(','));
       }
-      assert.equal(new Set(words.map(word => word.answer)).size, words.length, id);
+      if (!barred) assert.equal(new Set(words.map(word => word.answer)).size, words.length, id);
+      assert.ok(size * size - board.size <= 4, id);
       const signature = Array.from({ length: size * size }, (_, index) => board.get(index) || '#').join('');
       assert.ok(!layouts.has(signature), id);
       layouts.add(signature);
@@ -55,14 +68,14 @@ test('all 56 puzzles use real uninterrupted slots, matching crossings and seven 
       const queue = [...reached];
       while (queue.length) {
         const cell = queue.pop();
-        const col = cell % size;
-        for (const next of [col > 0 ? cell - 1 : -1, col < size - 1 ? cell + 1 : -1, cell - size, cell + size]) {
+        for (const next of edges.get(cell) ?? []) {
           if (!board.has(next) || reached.has(next)) continue;
           reached.add(next);
           queue.push(next);
         }
       }
       assert.equal(reached.size, board.size, id);
+      if (barred) continue;
       for (const direction of ['across', 'down']) {
         const step = direction === 'across' ? 1 : size;
         for (let line = 0; line < size; line++) {

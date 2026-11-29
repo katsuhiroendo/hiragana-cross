@@ -5,6 +5,8 @@ const palettes = [
   ['#ffcb66', '#77ede9', '#b4a2ff', '#ff839d', '#fff']
 ];
 
+let removalTimer;
+
 export const celebrationKind = stage => kinds[stage % kinds.length];
 
 function element(className, text) {
@@ -15,6 +17,7 @@ function element(className, text) {
 }
 
 export function showCelebration(container, stage) {
+  clearTimeout(removalTimer);
   const kind = celebrationKind(stage);
   const art = element('party-art');
   if (kind === 'cracker') {
@@ -43,4 +46,8 @@ export function showCelebration(container, stage) {
   }
   container.dataset.kind = kind;
   container.replaceChildren(confetti, art);
+  removalTimer = setTimeout(() => {
+    container.replaceChildren();
+    delete container.dataset.kind;
+  }, 2300);
 }

@@ -1,6 +1,6 @@
-import { copy, languages, stages } from './content.mjs?v=4';
+import { copy, languages, stages } from './content.mjs?v=5';
 import { effect } from './audio.mjs?v=3';
-import { celebrationKind, showCelebration } from './celebration.mjs';
+import { celebrationKind, showCelebration } from './celebration.mjs?v=2';
 
 const $ = id => document.getElementById(id);
 const saveKey = 'hiragana-cross:v1';
@@ -190,7 +190,16 @@ function buildBoard() {
   focusedClue = -1;
   $('board').replaceChildren();
   $('clues').replaceChildren();
-  $('board').style.setProperty('--size', puzzle().size);
+  const { size, barred } = puzzle();
+  $('board').style.setProperty('--size', size);
+  $('board').classList.toggle('barred', Boolean(barred));
+  $('bar-help').hidden = !barred;
+  const across = new Set();
+  const down = new Set();
+  if (barred) for (const word of words()) {
+    const open = word.direction === 'across' ? across : down;
+    word.cells.slice(0, -1).forEach(cell => open.add(cell));
+  }
   tiles = answer().map((letter, cell) => {
     if (!letter) {
       const block = document.createElement('div');
@@ -203,6 +212,10 @@ function buildBoard() {
       if (event.pointerType === 'mouse' && !$('ime').disabled) $('ime').focus({ preventScroll: true });
     });
     tile.className = 'tile';
+    if (barred) {
+      tile.classList.toggle('bar-right', cell % size !== size - 1 && !across.has(cell));
+      tile.classList.toggle('bar-bottom', cell < size * (size - 1) && !down.has(cell));
+    }
     tile.lang = 'ja';
     $('board').append(tile);
     return tile;
@@ -332,8 +345,9 @@ function renderCelebration(done) {
   if (celebratingStage === state.stage) return;
   celebratingStage = state.stage;
   showCelebration($('celebration-show'), state.stage);
-  $('learned-words').replaceChildren(...words().map((word, index) => {
-    const review = button(word.answer + ' 🔊', () => playWord(index));
+  const reviewWords = new Map(words().map((word, index) => [word.answer, index]));
+  $('learned-words').replaceChildren(...[...reviewWords].map(([answer, index]) => {
+    const review = button(answer + ' 🔊', () => playWord(index));
     review.lang = 'ja';
     return review;
   }));

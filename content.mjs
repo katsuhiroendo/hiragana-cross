@@ -1,4 +1,4 @@
-import { vocabulary, grids } from './course-data.mjs?v=1';
+import { vocabulary, grids } from './course-data.mjs?v=2';
 
 export const languages = [
   ['en','🇬🇧','English'], ['vi','🇻🇳','Tiếng Việt'], ['th','🇹🇭','ไทย'],
@@ -69,7 +69,7 @@ Object.assign(copy, {
   off: ['Off','Tắt','ปิด','Tutup','Mati','Desactivada','なし']
 });
 
-copy.puzzleUpdated = ['The 4×4 puzzle has changed. Continue to start its new grid.', 'Ô chữ 4×4 đã thay đổi. Hãy tiếp tục để bắt đầu bảng mới.', 'ปริศนา 4×4 เปลี่ยนแล้ว กดเล่นต่อเพื่อเริ่มตารางใหม่', 'Teka silang kata 4×4 telah berubah. Sambung untuk memulakan petak baharu.', 'Teka-teki 4×4 sudah berubah. Lanjutkan untuk mulai papan baru.', 'El crucigrama de 4×4 ha cambiado. Pulsa Continuar para empezar el nuevo tablero.', '4×4の もんだいが あたらしく なりました。「つづきから」で あたらしい 4×4を はじめます。'];
+copy.puzzleUpdated = ['This puzzle has changed. Continue to start its new grid.', 'Ô chữ này đã thay đổi. Hãy tiếp tục để bắt đầu bảng mới.', 'ปริศนานี้เปลี่ยนแล้ว กดเล่นต่อเพื่อเริ่มตารางใหม่', 'Teka silang kata ini telah berubah. Sambung untuk memulakan petak baharu.', 'Teka-teki ini sudah berubah. Lanjutkan untuk mulai papan baru.', 'Este crucigrama ha cambiado. Pulsa Continuar para empezar el nuevo tablero.', 'この もんだいが あたらしく なりました。「つづきから」で あたらしい マスを はじめます。'];
 
 
 const themes = [
@@ -83,7 +83,7 @@ export const stages = themes.flatMap(([theme, color], index) => {
   const size = index + 3;
   const opening = openingStages[index];
   const added = grids[size].slice(0, opening ? 3 : 4).map((entries, puzzleIndex) => ({
-    size, theme, color, id: size + 'x' + size + '-' + (puzzleIndex + (opening ? 2 : 1)),
+    size, theme, color, ...(size >= 5 ? { barred: true, revision: 2 } : {}), id: size + 'x' + size + '-' + (puzzleIndex + (opening ? 2 : 1)),
     words: entries.map(([wordIndex, start, vertical]) => {
       const [answer, ...clues] = vocabulary[wordIndex];
       return { answer, clues, direction: vertical ? 'down' : 'across', voiceId: 'vocab-' + wordIndex,
@@ -98,3 +98,5 @@ Object.assign(copy, {
   victory: ['All puzzles cleared!','Bạn đã giải hết các ô chữ!','ไขปริศนาครบทุกด่านแล้ว!','Semua teka silang kata selesai!','Semua teka-teki selesai!','¡Resolviste todos los crucigramas!','ぜんもん クリア！'],
   learned: ['Listen to the words you solved.','Nghe lại những từ bạn đã giải.','ฟังคำศัพท์ที่คุณตอบถูกอีกครั้ง','Dengar semula perkataan yang anda selesaikan.','Dengarkan kembali kata yang kamu pecahkan.','Escucha las palabras que resolviste.','といた ことばを きいてみよう。']
 });
+
+copy.bars = ['Thick lines separate words.','Đường đậm ngăn cách các từ.','เส้นหนาคั่นระหว่างคำ','Garis tebal memisahkan perkataan.','Garis tebal memisahkan kata.','Las líneas gruesas separan palabras.','ふとい せんで ことばが わかれます。'];
