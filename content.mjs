@@ -180,13 +180,13 @@ copy.bars = ['Thick lines separate words.','Đường đậm ngăn cách các t�
 Object.assign(copy, {
   stagePoints: ['Stage score','Điểm màn','คะแนนด่าน','Skor peringkat','Skor tahap','Puntos del nivel','ステージ とくてん'],
   totalPoints: ['Total score','Tổng điểm','คะแนนรวม','Jumlah skor','Skor total','Puntuación total','ごうけい とくてん'],
-  scoreRules: ['100 per word · −10 per mistake · −25 per reveal · +50 for clearing without reveals',
-    '100 mỗi từ · −10 khi sai · −25 khi hiện chữ · +50 khi hoàn thành không cần trợ giúp',
-    '100 ต่อคำ · −10 เมื่อตอบผิด · −25 เมื่อเปิดตัวอักษร · +50 เมื่อผ่านโดยไม่เปิดตัวอักษร',
-    '100 setiap perkataan · −10 jika salah · −25 setiap huruf bantuan · +50 jika tamat tanpa bantuan',
-    '100 per kata · −10 jika salah · −25 per huruf bantuan · +50 jika selesai tanpa bantuan',
-    '100 por palabra · −10 por error · −25 por letra revelada · +50 por completar sin revelar letras',
-    '1ことば 100てん・まちがい −10・1もじ みる −25・ヒントなしで クリア +50']
+  scoreRules: ['100 per word · −10 per mistake · +50 for clearing without reveals',
+    '100 mỗi từ · −10 khi sai · +50 khi hoàn thành không cần trợ giúp',
+    '100 ต่อคำ · −10 เมื่อตอบผิด · +50 เมื่อผ่านโดยไม่เปิดตัวอักษร',
+    '100 setiap perkataan · −10 jika salah · +50 jika tamat tanpa bantuan',
+    '100 per kata · −10 jika salah · +50 jika selesai tanpa bantuan',
+    '100 por palabra · −10 por error · +50 por completar sin revelar letras',
+    '1ことば 100てん・まちがい −10・ヒントなしで クリア +50']
 });
 
 
