@@ -251,7 +251,7 @@ let tiles = [];
 let clueButtons = [];
 let celebratingStage = -1;
 let clearPreviewTimer;
-const clearPreviewMs = 500;
+const clearPreviewMs = 1000;
 let focusedClue = -1;
 let focusedTiles = [];
 const solved = word => word.cells.every((cell, index) => state.cells[cell] === word.answer[index]);

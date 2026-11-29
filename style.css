@@ -35,12 +35,21 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
   outline:2px solid #ffe49a;
   box-shadow:0 0 20px #ffc760b3, inset 0 0 10px #ffe49a80;
 }
+#board.cleared .tile {
+  background:linear-gradient(125deg,#e6a322 0%,#ffe386 30%,#fff8ce 47%,#ffe386 62%,#e6a322 100%);
+  background-size:240% 100%;
+  background-position:50% 50%;
+  color:#39220a;
+  border-color:#fff2ad;
+  text-shadow:0 1px #fff7cb;
+  box-shadow:inset 0 0 10px #fffcda9c,0 0 7px #ffc45180;
+}
 @media (prefers-reduced-motion: no-preference) {
-  #board.cleared {animation:clear-glow .5s ease-out;}
+  #board.cleared .tile {animation:clear-glow 1s ease-in-out;}
 }
 @keyframes clear-glow {
-  0%, 100% {box-shadow:0 0 12px #ffc7609c, inset 0 0 8px #ffe49a66;}
-  50% {box-shadow:0 0 26px #ffc760, inset 0 0 14px #ffe49ab3;}
+  from {background-position:100% 50%;}
+  to {background-position:0 50%;}
 }
 #clues,#keys,.actions{display:flex;justify-content:center;gap:7px;margin-top:12px}
 #clues button{min-width:45px}
