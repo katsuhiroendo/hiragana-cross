@@ -177,10 +177,6 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
   font-size:.88rem;
   white-space:nowrap;
 }
-#focus-word {display:flex;justify-content:center;gap:5px;margin-top:8px;}
-#focus-word button {min-width:42px;font-size:1.2rem;}
-#focus-word .current {background:#ffce60;}
-#focus-word .solved {background:#cae8cf;}
 #play.celebrating > :not(.progress):not(.score-hud):not(#celebration) {display:none;}
 #celebration {
   grid-column:1/-1;grid-row:3;margin:12px auto 4px;width:min(100%,630px);
@@ -194,9 +190,6 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
 #learned-words button {min-height:38px;}
 @media (min-width:760px) {
   #board.dense {width:min(95%,410px,max(230px,calc(100svh - 245px)));}
-  #focus-word {grid-column:2;grid-row:5;}
-  #keys {grid-row:6;}
-  #play > .actions {grid-row:7;}
 }
 @media (min-width:760px) {
   #play:has(#board.dense) .clue {min-height:62px;}
@@ -204,7 +197,7 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
   #play:has(#board.dense) > .actions {margin-top:8px;}
 }
 @media (min-width:760px) {
-  #play:not(.celebrating) .board-scene {grid-row:2/8;}
+  #play:not(.celebrating) .board-scene {grid-row:2/7;}
   #board.dense {width:min(95%,410px,max(210px,calc(100svh - 275px)));}
 }
 

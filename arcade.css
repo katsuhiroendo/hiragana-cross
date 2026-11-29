@@ -199,7 +199,6 @@ main[data-theme] #board .block,main #board .block {
   background:linear-gradient(145deg,#e95e44,#a52835 68%,#842339);color:#fff9e2;
   border-color:#eda96b;box-shadow:inset 0 1px #ffc493,inset 0 -3px #69172c,0 3px #090912;
 }
-#focus-word .current,#focus-word .solved {color:#1a1526;}
 #celebration,.panel,.auth-gate-card {
   background:linear-gradient(145deg,#372440,#1e182d 65%);color:#fff0ce;
   border:1px solid #cf9e63;border-radius:5px 18px;box-shadow:0 5px 18px #090813ad;
@@ -248,10 +247,9 @@ main header::before {
   .score-hud {grid-column:2;grid-row:2;align-self:start;margin-bottom:5px;}
   #clues {grid-row:3;}
   .clue {grid-row:4;}
-  #focus-word {grid-row:5;}
-  #keys {grid-row:6;}
-  #play > .actions {grid-row:7;}
-  #play:not(.celebrating) .board-scene {grid-row:2/8;}
+  #keys {grid-row:5;}
+  #play > .actions {grid-row:6;}
+  #play:not(.celebrating) .board-scene {grid-row:2/7;}
   #play.celebrating {row-gap:0;}
   #play.celebrating .score-hud {
     grid-column:1/-1;justify-self:center;width:min(100%,500px);

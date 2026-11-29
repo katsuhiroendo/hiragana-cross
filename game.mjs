@@ -252,8 +252,6 @@ let clueButtons = [];
 let celebratingStage = -1;
 let clearPreviewTimer;
 const clearPreviewMs = 1000;
-let focusedClue = -1;
-let focusedTiles = [];
 const solved = word => word.cells.every((cell, index) => state.cells[cell] === word.answer[index]);
 const complete = () => words().every(solved);
 const locked = cell => state.revealed.includes(cell) || words().some(word => word.cells.includes(cell) && solved(word));
@@ -452,7 +450,6 @@ const flags = languages.map(([locale, flag, label]) => {
 });
 function buildBoard() {
   renderedStage = state.stage;
-  focusedClue = -1;
   $('board').replaceChildren();
   $('clues').replaceChildren();
   $('board').style.setProperty('--size', puzzle().size);
@@ -551,7 +548,6 @@ function render() {
   $('ime').disabled = done;
   $('next').hidden = !done || state.stage === stages.length - 1;
   $('home-button').hidden = !done;
-  renderFocusedWord(word, done);
   renderCelebration(done && clearPreviewTimer === undefined);
   $('reveal-actions').hidden = !canReveal || done;
   $('reveal').disabled = !canReveal || done || solved(word);
@@ -576,25 +572,6 @@ function playWord(index) {
   mixMusic();
   voice.src = 'assets/voice/' + source + '.mp3';
   voice.play().catch(stopVoice);
-}
-
-function renderFocusedWord(word, done) {
-  const region = $('focus-word');
-  region.hidden = done || puzzle().size < 9;
-  if (region.hidden) return;
-  if (focusedClue !== state.clue) {
-    focusedClue = state.clue;
-    focusedTiles = word.cells.map(cell => button('', () => selectCell(cell)));
-    region.replaceChildren(...focusedTiles);
-  }
-  focusedTiles.forEach((tile, i) => {
-    const cell = word.cells[i];
-    tile.lang = 'ja';
-    tile.textContent = state.cells[cell] || '·';
-    tile.setAttribute('aria-label', (i + 1) + (state.cells[cell] ? ' · ' + state.cells[cell] : ''));
-    tile.classList.toggle('current', cell === state.cell);
-    tile.classList.toggle('solved', locked(cell));
-  });
 }
 
 function renderCelebration(done) {
