@@ -143,8 +143,20 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
 #board.dense .tile,#board.dense .block {border-radius:4px;}
 #board.dense .tile {border-width:1px;box-shadow:none;}
 #board.dense .tile.current {border-width:2px;}
-#clues.dense {max-height:99px;overflow:auto;align-content:start;justify-content:start;padding:3px 3px 6px;}
-#clues.dense button {min-height:38px;}
+#clues.dense {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(43px,1fr));
+  gap:5px;
+  min-width:0;
+  padding:3px 3px 6px;
+}
+#clues.dense button {
+  min-width:0;
+  min-height:36px;
+  padding:4px 2px;
+  font-size:.88rem;
+  white-space:nowrap;
+}
 #focus-word {display:flex;justify-content:center;gap:5px;margin-top:8px;}
 #focus-word button {min-width:42px;font-size:1.2rem;}
 #focus-word .current {background:#ffce60;}
@@ -167,8 +179,6 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
   #play > .actions {grid-row:7;}
 }
 @media (min-width:760px) {
-  #clues.dense {flex-wrap:nowrap;max-height:58px;overflow-x:auto;overflow-y:hidden;}
-  #clues.dense button {flex-shrink:0;}
   #play:has(#board.dense) .clue {min-height:62px;}
   #play:has(#board.dense) #keys {margin-top:8px;}
   #play:has(#board.dense) > .actions {margin-top:8px;}
