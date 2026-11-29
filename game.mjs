@@ -250,6 +250,8 @@ let renderedStage = -1;
 let tiles = [];
 let clueButtons = [];
 let celebratingStage = -1;
+let clearPreviewTimer;
+const clearPreviewMs = 500;
 let focusedClue = -1;
 let focusedTiles = [];
 const solved = word => word.cells.every((cell, index) => state.cells[cell] === word.answer[index]);
@@ -323,6 +325,12 @@ function input(value, reveal = false) {
     } else state.cell = current;
   } else state.cell = current;
   const finished = complete();
+  if (finished) {
+    clearPreviewTimer = setTimeout(() => {
+      clearPreviewTimer = undefined;
+      render();
+    }, clearPreviewMs);
+  }
   const newlyCredited = words().flatMap((word, index) =>
     solved(word) && !state.creditedWords.includes(index) ? [index] : []);
   state.creditedWords = [...state.creditedWords, ...newlyCredited];
@@ -529,7 +537,7 @@ function render() {
     node.setAttribute('aria-pressed', String(index === state.clue));
   });
   $('stage').textContent = done ? t('clear') : t('stage') + ' ' + (state.stage + 1);
-  $('board').classList.toggle('cleared', done);
+  $('board').classList.toggle('cleared', done && clearPreviewTimer !== undefined);
   $('clue').textContent = (word.icon ? word.icon + '  ' : '') + word.clues[languageIndex()];
   const picture = $('clue-picture');
   picture.hidden = !word.image;
@@ -544,7 +552,7 @@ function render() {
   $('next').hidden = !done || state.stage === stages.length - 1;
   $('home-button').hidden = !done;
   renderFocusedWord(word, done);
-  renderCelebration(done);
+  renderCelebration(done && clearPreviewTimer === undefined);
   $('reveal-actions').hidden = !canReveal || done;
   $('reveal').disabled = !canReveal || done || solved(word);
   const next = !locked(state.cell) ? state.cell : word.cells.find(cell => !locked(cell));
@@ -639,6 +647,8 @@ $('resume').onclick = () => {
 };
 function exit() {
   if (persist()) {
+    clearTimeout(clearPreviewTimer);
+    clearPreviewTimer = undefined;
     stopVoice();
     playing = false;
     scoreChange = 0;

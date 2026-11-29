@@ -31,8 +31,17 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
 .tile.solved{background:linear-gradient(#ddf2dd,#a8ceae);border-color:#9dc39e}
 .tile.current{background:linear-gradient(#ffd975,#ffb632);border:3px solid #fff0ae}
 .block{background:#1c3856}
-#board.cleared{animation:celebrate .6s ease}
-@keyframes celebrate{50%{scale:1.04;box-shadow:0 0 28px #edaa3c}}
+#board.cleared {
+  outline:2px solid #ffe49a;
+  box-shadow:0 0 20px #ffc760b3, inset 0 0 10px #ffe49a80;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #board.cleared {animation:clear-glow .5s ease-out;}
+}
+@keyframes clear-glow {
+  0%, 100% {box-shadow:0 0 12px #ffc7609c, inset 0 0 8px #ffe49a66;}
+  50% {box-shadow:0 0 26px #ffc760, inset 0 0 14px #ffe49ab3;}
+}
 #clues,#keys,.actions{display:flex;justify-content:center;gap:7px;margin-top:12px}
 #clues button{min-width:45px}
 .clue{min-height:88px;display:flex;align-items:center;gap:10px;padding:9px;border:2px solid var(--ink);border-radius:18px;background:#fffaed;margin-top:12px}
