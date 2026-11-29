@@ -5,17 +5,6 @@ export const languages = [
   ['ms','🇲🇾','Bahasa Melayu'], ['id','🇮🇩','Bahasa Indonesia'], ['es','🇪🇸','Español'], ['ja','🇯🇵','日本語']
 ];
 
-export const words = [
-  { direction: 'across', answer: 'さくら', cells: [0,1,2], icon: '🌸',
-    clues: ['Pink blossoms you can see in spring.','Hoa màu hồng nở vào mùa xuân.','ดอกไม้สีชมพูที่บานในฤดูใบไม้ผลิ','Bunga merah jambu yang mekar pada musim bunga.','Bunga merah muda yang mekar pada musim semi.','Flores rosadas que florecen en primavera.','はるに さく ピンクの はな。'] },
-  { direction: 'down', answer: 'さかな', cells: [0,3,6], image: 'assets/fish.webp',
-    clues: ['It swims and has fins.','Con vật biết bơi và có vây.','สัตว์ที่ว่ายน้ำได้และมีครีบ','Haiwan yang berenang dan mempunyai sirip.','Hewan yang berenang dan memiliki sirip.','Nada y tiene aletas.','ひれが あって、みずの なかを およぐ。'] },
-  { direction: 'down', answer: 'らくだ', cells: [2,5,8], icon: '🐪',
-    clues: ['A desert animal with a hump.','Động vật sa mạc có bướu.','สัตว์ทะเลทรายที่มีโหนก','Haiwan gurun yang mempunyai bonggol.','Hewan gurun yang memiliki punuk.','Un animal del desierto con joroba.','せなかに こぶが ある さばくの どうぶつ。'] },
-  { direction: 'across', answer: 'なみだ', cells: [6,7,8], icon: '💧',
-    clues: ['Drops that fall from your eyes when you cry.','Những giọt chảy ra từ mắt khi bạn khóc.','หยดที่ไหลจากตาเมื่อร้องไห้','Titisan yang jatuh dari mata ketika menangis.','Tetesan dari mata saat menangis.','Gotas que caen de los ojos al llorar.','なくと ひとみから こぼれる しずく。'] }
-];
-
 export const copy = {
   garden: ['Spring garden','Vườn mùa xuân','สวนฤดูใบไม้ผลิ','Taman musim bunga','Taman musim semi','Jardín de primavera','はるの にわ'],
   intro: ['Read the clue and fill the tiles in hiragana.','Đọc gợi ý và điền hiragana.','อ่านคำใบ้แล้วเติมฮิรางานะ','Baca petunjuk dan isi petak dengan hiragana.','Baca petunjuk dan isi kotak dengan hiragana.','Lee la pista y rellena las casillas en hiragana.','ヒントを よんで、ひらがなを いれよう。'],
@@ -47,7 +36,7 @@ export const copy = {
 };
 
 const openingStages = [
-  { size: 3, theme: 'garden', words },
+  { size: 3, theme: 'garden' },
   { size: 4, revision: 2, theme: 'lunch', words: [
     { direction: 'across', answer: 'ひとたち', cells: [0,1,2,3], icon: '👥',
       clues: ['Several people, spoken of as a group.','Nhiều người được nói đến như một nhóm.','คนหลายคนที่กล่าวถึงเป็นกลุ่ม','Beberapa orang yang disebut sebagai satu kumpulan.','Beberapa orang yang disebut sebagai satu kelompok.','Varias personas mencionadas como grupo.','「あのひと」は ひとり。「あの＿＿＿＿」は なんにんか。'] },
@@ -90,17 +79,56 @@ const themes = [
   ['shrine', '#9a353b'], ['sunrise', '#784c79']
 ];
 
+// In the opening boards, every playable square belongs to a word in both directions.
+const beginnerEntries = [
+  ['いるい', 'clothing',
+    ['Clothing as a category, such as shirts and trousers.','Quần áo nói chung, như áo và quần.','เครื่องแต่งกายโดยรวม เช่น เสื้อและกางเกง','Pakaian secara umum, seperti baju dan seluar.','Pakaian secara umum, seperti baju dan celana.','La ropa en general, como camisas y pantalones.','シャツや ズボンなどの ふくを まとめて いう ことば。']],
+  ['とまと', 'tomato',
+    ['A round, usually red fruit used in salads and pasta sauce.','Quả tròn thường màu đỏ, dùng trong salad và sốt mì Ý.','ผลกลมมักมีสีแดง ใช้ทำสลัดและซอสพาสต้า','Buah bulat biasanya merah yang digunakan dalam salad dan sos pasta.','Buah bulat biasanya merah untuk salad dan saus pasta.','Fruto redondo, normalmente rojo, usado en ensaladas y salsas para pasta.','サラダや パスタの ソースに つかう、まるくて あかい もの。']],
+  ['さいと', 'website',
+    ['A collection of pages you can open in a web browser.','Tập hợp các trang có thể mở bằng trình duyệt web.','ชุดหน้าเว็บที่เปิดได้ในเบราว์เซอร์','Kumpulan halaman yang boleh dibuka dalam pelayar web.','Kumpulan halaman yang bisa dibuka di peramban web.','Conjunto de páginas que puedes abrir en un navegador.','インターネットで ひらいて みる、ページの あつまり。']],
+  ['らいと', 'light',
+    ['A small lamp used to light up a dark place, for example on a bicycle.','Đèn nhỏ soi chỗ tối, chẳng hạn đèn xe đạp.','ไฟขนาดเล็กไว้ส่องที่มืด เช่น ไฟจักรยาน','Lampu kecil untuk menerangi tempat gelap, seperti pada basikal.','Lampu kecil untuk menerangi tempat gelap, seperti pada sepeda.','Lámpara pequeña para iluminar un lugar oscuro, como la de una bicicleta.','じてんしゃの まえなどに つけて、くらい みちを てらす もの。']],
+  ['あるく', 'walk',
+    ['To walk, moving forward on foot.','Đi bộ, di chuyển bằng chân.','เดินไปข้างหน้าด้วยเท้า','Berjalan kaki ke hadapan.','Berjalan kaki ke depan.','Caminar, desplazarse a pie.','あしを つかって、はしらずに すすむ。']],
+  ['はしる', 'run',
+    ['To run, moving faster than when you walk.','Chạy, di chuyển nhanh hơn đi bộ.','วิ่ง เคลื่อนที่เร็วกว่าเดิน','Berlari, bergerak lebih pantas daripada berjalan.','Berlari, bergerak lebih cepat daripada berjalan.','Correr, moverse más rápido que al caminar.','あしを つかって、あるくより はやく すすむ。']],
+  ['みなみ', 'south',
+    ['South, the direction opposite north.','Hướng nam, đối diện hướng bắc.','ทิศใต้ ตรงข้ามกับทิศเหนือ','Selatan, arah yang bertentangan dengan utara.','Selatan, arah yang berlawanan dengan utara.','Sur, la dirección opuesta al norte.','きたの はんたいの ほうがく。']]
+];
+
+const beginnerWords = new Map([
+  ...vocabulary.map(([answer, ...clues], index) => [answer, { answer, clues, voiceId: 'vocab-' + index }]),
+  ...beginnerEntries.map(([answer, voiceId, clues]) => [answer, { answer, clues, voiceId: 'beginner-' + voiceId }])
+]);
+
+const starterGrid = [['さくら', 0], ['いるい', 3], ['とまと', 6], ['さいと', 0, true], ['くるま', 1, true], ['らいと', 2, true]];
+
+const beginnerGrids = [
+  [['あな', 1], ['くるま', 3], ['つくえ', 6], ['あるく', 1, true], ['なまえ', 2, true], ['くつ', 3, true]],
+  [['あき', 1], ['はしる', 3], ['した', 6], ['はし', 3, true], ['あした', 1, true], ['きる', 2, true]],
+  [['かお', 0], ['みなみ', 3], ['かぎ', 7], ['かみ', 0, true], ['おなか', 1, true], ['みぎ', 5, true]]
+];
+
+function beginnerPuzzle(entries) {
+  return entries.map(([answer, start, vertical]) => ({
+    ...beginnerWords.get(answer), direction: vertical ? 'down' : 'across',
+    cells: [...answer].map((_, index) => start + index * (vertical ? 3 : 1))
+  }));
+}
+
 export const stages = themes.flatMap(([theme, color], index) => {
   const size = index + 3;
   const opening = openingStages[index];
   const added = grids[size].slice(0, opening ? 3 : 4).map((entries, puzzleIndex) => ({
-    size, theme, color, ...(size >= 5 ? { barred: true, revision: 2 } : {}), id: size + 'x' + size + '-' + (puzzleIndex + (opening ? 2 : 1)),
-    words: entries.map(([wordIndex, start, vertical]) => {
+    size, theme, color, ...(size >= 5 ? { barred: true, revision: 2 } : {}), ...(size === 3 ? { revision: 2 } : {}), id: size + 'x' + size + '-' + (puzzleIndex + (opening ? 2 : 1)),
+    words: size === 3 ? beginnerPuzzle(beginnerGrids[puzzleIndex]) : entries.map(([wordIndex, start, vertical]) => {
       const [answer, ...clues] = vocabulary[wordIndex];
       return { answer, clues, direction: vertical ? 'down' : 'across', voiceId: 'vocab-' + wordIndex,
         cells: [...answer].map((_, index) => start + index * (vertical ? size : 1)) };
     })
   }));
+  if (size === 3) return [{ ...opening, color, revision: 2, id: '3x3-1', words: beginnerPuzzle(starterGrid) }, ...added];
   return opening ? [{ ...opening, color, id: size + 'x' + size + '-1' }, ...added] : added;
 });
 
