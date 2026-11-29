@@ -96,8 +96,8 @@ body:has(#board.cleared) {overflow-x:clip;}
 }
 .clear-burst i:nth-child(3n) {background:#ffae28;width:clamp(10px,6cqi,21px);}
 @media (prefers-reduced-motion: no-preference) {
-  .clear-burst::before {animation:clear-rays 1s ease-out both;}
-  .clear-burst i {animation:clear-star .76s var(--delay) ease-out both;}
+  .clear-burst::before {animation:clear-rays 1.6s ease-out both;}
+  .clear-burst i {animation:clear-star 1.36s var(--delay) ease-out both;}
 }
 @keyframes clear-rays {
   0% {opacity:.2;transform:scale(.8);}
@@ -119,11 +119,11 @@ body:has(#board.cleared) {overflow-x:clip;}
   box-shadow:inset 0 0 10px #fffcda9c,0 0 7px #ffc45180;
 }
 @media (prefers-reduced-motion: no-preference) {
-  #board.cleared .tile {animation:clear-glow .85s ease-out both;}
+  #board.cleared .tile {animation:clear-glow 1.45s ease-out both;}
   #board.cleared .tile:nth-child(3n + 2) {animation-delay:.06s;}
   #board.cleared .tile:nth-child(3n) {animation-delay:.12s;}
-  #board.cleared::before {animation:clear-glow 1s ease-out,clear-frame-flare 1s ease-out;}
-  #board.cleared::after {animation:clear-sparkle 1s ease-out;}
+  #board.cleared::before {animation:clear-glow 1.6s ease-out,clear-frame-flare 1.6s ease-out;}
+  #board.cleared::after {animation:clear-sparkle 1.6s ease-out;}
 }
 @keyframes clear-sparkle {
   0% {opacity:.2;transform:scale(.92);}
