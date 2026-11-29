@@ -127,9 +127,39 @@ const fourByFourGrids = [
   { across: ['まいとし', 'えんりょ', 'むしょう', 'きゅうり'], down: ['まえむき', 'いんしゅ', 'とりょう', 'しょうり'] }
 ];
 
+const fiveByFiveEntries = [
+  ["おそろしい", "five-01", ["Terrifying", "Đáng sợ", "น่ากลัวมาก", "Amat menakutkan", "Sangat menakutkan", "Aterrador", "とても こわい"]],
+  ["もうじゅう", "five-02", ["A fierce wild animal, such as a lion", "Thú dữ, như sư tử", "สัตว์ป่าดุร้าย เช่น สิงโต", "Binatang buas seperti singa", "Binatang buas seperti singa", "Fiera, como un león", "ライオンの ような、つよくて あぶない どうぶつ"]],
+  ["いりょう", "five-03", ["Medical care for illness or injury", "Chăm sóc y tế khi bị bệnh hoặc bị thương", "การดูแลรักษาเมื่อเจ็บป่วยหรือบาดเจ็บ", "Penjagaan perubatan untuk penyakit atau kecederaan", "Perawatan medis untuk penyakit atau cedera", "Atención médica por enfermedad o lesión", "びょうきや けがを なおす ための しごと"]],
+  ["きょういく", "five-04", ["Education, such as what children receive at school", "Giáo dục, chẳng hạn như ở trường học", "การศึกษา เช่น ที่เด็กได้รับในโรงเรียน", "Pendidikan, seperti di sekolah", "Pendidikan, seperti di sekolah", "Educación, como la que se recibe en la escuela", "がっこうなどで こどもに いろいろな ことを おしえること"]],
+  ["りく", "five-05", ["Dry land, as opposed to the sea", "Đất liền, trái với biển", "พื้นดิน ตรงข้ามกับทะเล", "Daratan, lawan laut", "Daratan, kebalikan dari laut", "Tierra firme, frente al mar", "うみに たいして、じめんが ある ところ"]],
+  ["つき", "five-06", ["The moon, which is full about once a month", "Mặt trăng, tròn khoảng mỗi tháng một lần", "ดวงจันทร์ที่เต็มดวงประมาณเดือนละครั้ง", "Bulan yang mengambang penuh kira-kira sekali sebulan", "Bulan yang purnama sekitar sebulan sekali", "La luna, que se llena aproximadamente una vez al mes", "よるの そらに みえて、まるい ひも ある"]],
+  ["おもいきり", "five-07", ["With all your strength, as when kicking a ball", "Hết sức, như khi sút bóng thật mạnh", "อย่างสุดแรง เช่น ตอนเตะลูกบอล", "Dengan sekuat tenaga, seperti ketika menendang bola", "Sekuat tenaga, seperti saat menendang bola", "Con todas tus fuerzas, como al patear una pelota", "ボールを ける ときなどに、ちからを ぜんぶ だす ようす"]],
+  ["そうりょく", "five-08", ["The combined strength of everyone in a team", "Toàn bộ sức lực của cả đội", "กำลังทั้งหมดของคนทั้งทีม", "Seluruh kekuatan yang digabungkan oleh satu pasukan", "Seluruh kekuatan yang digabungkan oleh satu tim", "Todas las fuerzas de un equipo juntas", "チームの みんなの ちからを あわせた もの"]],
+  ["ろじょう", "five-09", ["On the street or road itself", "Ngay trên đường phố", "บนถนน", "Di atas jalan itu sendiri", "Di jalan itu sendiri", "En la propia calle o calzada", "やねの したや たてものの なか ではなく、みちの うえ"]],
+  ["しゅういつ", "five-10", ["Outstanding, as in an especially fine work", "Xuất sắc, chẳng hạn một tác phẩm đặc biệt hay", "ยอดเยี่ยมโดดเด่น เช่น ผลงานที่ดีเป็นพิเศษ", "Cemerlang dan menonjol, misalnya sebuah karya yang sangat baik", "Sangat unggul, misalnya sebuah karya yang istimewa", "Sobresaliente, como una obra especialmente lograda", "たくさんの さくひんの なかで、とくに すぐれて いること"]],
+  ["いう", "five-11", ["To say something aloud", "Nói thành lời", "พูดออกมาเป็นคำ", "Mengucapkan sesuatu", "Mengucapkan sesuatu", "Decir algo en voz alta", "ことばを こえに だす"]],
+  ["くき", "five-12", ["The stem of a plant that holds up leaves and flowers", "Thân cây đỡ lá và hoa", "ลำต้นของพืชที่รองรับใบและดอก", "Batang tumbuhan yang menyokong daun dan bunga", "Batang tumbuhan yang menyangga daun dan bunga", "Tallo de una planta que sostiene las hojas y las flores", "はなや はっぱを ささえる、しょくぶつの ほそい ぶぶん"]],
+];
+
+const fiveByFiveGrid = [
+  ["おそろしい", 0],
+  ["もうじゅう", 5],
+  ["いりょう", 10],
+  ["きょういく", 15],
+  ["りく", 20],
+  ["つき", 23],
+  ["おもいきり", 0, true],
+  ["そうりょく", 1, true],
+  ["ろじょう", 2, true],
+  ["しゅういつ", 3, true],
+  ["いう", 4, true],
+  ["くき", 19, true],
+];
+
 const beginnerWords = new Map([
   ...vocabulary.map(([answer, ...clues], index) => [answer, { answer, clues, voiceId: 'vocab-' + index }]),
-  ...[...beginnerEntries, ...fourByFourEntries].map(([answer, voiceId, clues]) => [answer, { answer, clues, voiceId: 'beginner-' + voiceId }])
+  ...[...beginnerEntries, ...fourByFourEntries, ...fiveByFiveEntries].map(([answer, voiceId, clues]) => [answer, { answer, clues, voiceId: 'beginner-' + voiceId }])
 ]);
 
 const cucumber = openingStages[1].words.find(word => word.answer === 'きゅうり');
@@ -165,6 +195,10 @@ export const stages = themes.flatMap(([theme, color], index) => {
         cells: [...answer].map((_, index) => start + index * (vertical ? size : 1)) };
     })
   }));
+  if (size === 5) {
+    const first = { size, theme, color, id: '5x5-1', revision: 3, words: checkedPuzzle(fiveByFiveGrid, size) };
+    return [first, ...added.slice(1)];
+  }
   if (size === 3) return [{ ...opening, color, revision: 2, id: '3x3-1', words: checkedPuzzle(starterGrid, size) }, ...added];
   return opening ? [{ ...opening, color, id: size + 'x' + size + '-1' }, ...added] : added;
 });

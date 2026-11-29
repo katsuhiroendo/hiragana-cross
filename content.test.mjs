@@ -96,11 +96,21 @@ test('all 56 puzzles use real uninterrupted slots, matching crossings and seven 
 });
 
 
-test('every 3×3 and 4×4 puzzle has at most four black squares and every white square is fully crossed', () => {
-  for (const stage of stages.filter(puzzle => puzzle.size <= 4)) {
+test('every puzzle without bars crosses every white square in both directions', () => {
+  for (const stage of stages.filter(puzzle => !puzzle.barred)) {
     const across = new Set(stage.words.filter(word => word.direction === 'across').flatMap(word => word.cells));
     const down = new Set(stage.words.filter(word => word.direction === 'down').flatMap(word => word.cells));
     assert.deepEqual(across, down, stage.id);
     assert.ok(stage.size ** 2 - across.size <= (stage.size === 3 ? 2 : 4), stage.id);
   }
+});
+
+test('stage 9 uses black squares as its only word dividers', () => {
+  const stage = stages[8];
+  assert.equal(stage.id, '5x5-1');
+  assert.ok(!stage.barred);
+  const filled = new Set(stage.words.flatMap(word => word.cells));
+  const black = Array.from({ length: stage.size ** 2 }, (_, cell) => cell)
+    .filter(cell => !filled.has(cell));
+  assert.deepEqual(black, [14, 22]);
 });
