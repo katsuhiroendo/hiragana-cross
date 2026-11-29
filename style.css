@@ -87,3 +87,51 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
 }
 
 #clues{flex-wrap:wrap}
+
+main:not([data-theme=garden]):not([data-theme=lunch]) {
+  background:radial-gradient(ellipse at top,#fff8e9,color-mix(in srgb,var(--stage-color),#fff 77%));
+}
+main:not([data-theme=garden]):not([data-theme=lunch]) header,
+main:not([data-theme=garden]):not([data-theme=lunch]) #board {background:var(--stage-color)}
+main:not([data-theme=garden]):not([data-theme=lunch]) .block {background:color-mix(in srgb,var(--stage-color),#000 34%)}
+main:not([data-theme=garden]) .board-scene img {display:none}
+#board {grid-template-columns:repeat(var(--size,3),minmax(0,1fr));}
+#board .tile {min-height:0;min-width:0;}
+#board.dense {width:min(95%,415px);gap:2px;border-radius:13px;}
+#board.dense .tile,#board.dense .block {border-radius:4px;}
+#board.dense .tile {font-size:clamp(.64rem,3.4vw,1.27rem);border-width:1px;box-shadow:none;}
+#board.dense .tile.current {border-width:2px;}
+#clues.dense {max-height:99px;overflow:auto;align-content:start;justify-content:start;padding:3px 3px 6px;}
+#clues.dense button {min-height:38px;}
+#focus-word {display:flex;justify-content:center;gap:5px;margin-top:8px;}
+#focus-word button {min-width:42px;font-size:1.2rem;}
+#focus-word .current {background:#ffce60;}
+#focus-word .solved {background:#cae8cf;}
+#play.celebrating > :not(.progress):not(.audio-settings):not(#celebration) {display:none;}
+#celebration {
+  grid-column:1/-1;grid-row:3;margin:12px auto 4px;width:min(100%,630px);
+  text-align:center;background:#fff8e9;padding:clamp(14px,4vw,26px);
+  border:2px solid var(--stage-color);border-radius:23px;box-shadow:0 4px var(--stage-color);
+}
+.celebration-stars {font-size:2rem;color:#9b5a04;animation:celebrate .65s ease;}
+#celebration h2 {color:var(--stage-color);font-size:clamp(1.6rem,5vw,2.8rem);}
+#course-progress {width:min(78%,300px);accent-color:var(--stage-color);margin:8px 0;}
+#learned-words {display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:10px;max-height:135px;overflow:auto;padding:4px;}
+#learned-words button {min-height:38px;}
+@media (min-width:760px) {
+  #board.dense {width:min(95%,410px,max(230px,calc(100svh - 245px)));}
+  #focus-word {grid-column:2;grid-row:5;}
+  #keys {grid-row:6;}
+  #play > .actions {grid-row:7;}
+}
+@media (min-width:760px) {
+  #clues.dense {flex-wrap:nowrap;max-height:58px;overflow-x:auto;overflow-y:hidden;}
+  #clues.dense button {flex-shrink:0;}
+  #play:has(#board.dense) .clue {min-height:62px;}
+  #play:has(#board.dense) #keys {margin-top:8px;}
+  #play:has(#board.dense) > .actions {margin-top:8px;}
+}
+@media (min-width:760px) {
+  #play:not(.celebrating) .board-scene {grid-row:2/8;}
+  #board.dense {width:min(95%,410px,max(210px,calc(100svh - 275px)));}
+}

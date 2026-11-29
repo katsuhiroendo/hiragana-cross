@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ひらがなクロス · Hiragana Cross</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <main>
   <header><h1 lang="ja">ひらがなクロス</h1><p>HIRAGANA CROSS</p></header>
   <nav id="languages"></nav>
@@ -30,11 +30,21 @@
       <strong id="clue"></strong>
       <button id="listen" hidden>🔊</button>
     </div>
+    <div id="focus-word" hidden></div>
     <div id="keys"></div>
-    <div class="actions"><button id="reveal" data-text="reveal"></button><button id="next" class="primary" data-text="next" hidden></button><button id="home-button" data-text="home" hidden></button></div>
+    <div class="actions"><button id="reveal" data-text="reveal"></button></div>
+    <section id="celebration" aria-labelledby="celebration-title" hidden>
+      <div class="celebration-stars" aria-hidden="true">✦ ★ ✦</div>
+      <h2 id="celebration-title" tabindex="-1"></h2>
+      <p id="celebration-progress"></p>
+      <progress id="course-progress"></progress>
+      <p data-text="learned"></p>
+      <div id="learned-words"></div>
+      <div class="actions"><button id="next" class="primary" data-text="next"></button><button id="home-button" data-text="home"></button></div>
+    </section>
     <input id="ime" type="text" lang="ja" autocomplete="off" autocapitalize="off" inputmode="text">
   </section>
   <p id="status" role="status"></p>
 </main>
-<script type="module" src="game.mjs?v=4"></script>
+<script type="module" src="game.mjs?v=5"></script>
 </html>

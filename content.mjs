@@ -1,3 +1,5 @@
+import { vocabulary, grids } from './course-data.mjs?v=1';
+
 export const languages = [
   ['en','🇬🇧','English'], ['vi','🇻🇳','Tiếng Việt'], ['th','🇹🇭','ไทย'],
   ['ms','🇲🇾','Bahasa Melayu'], ['id','🇮🇩','Bahasa Indonesia'], ['es','🇪🇸','Español'], ['ja','🇯🇵','日本語']
@@ -33,7 +35,7 @@ export const copy = {
   restart: ['Replace the saved puzzle?','Thay ván đã lưu?','แทนที่เกมที่บันทึกไว้หรือไม่','Gantikan permainan tersimpan?','Ganti permainan tersimpan?','¿Reemplazar la partida guardada?','セーブした データを うわがきしますか？']
 };
 
-export const stages = [
+const openingStages = [
   { size: 3, theme: 'garden', words },
   { size: 4, revision: 2, theme: 'lunch', words: [
     { direction: 'across', answer: 'ひとたち', cells: [0,1,2,3], icon: '👥',
@@ -68,3 +70,31 @@ Object.assign(copy, {
 });
 
 copy.puzzleUpdated = ['The 4×4 puzzle has changed. Continue to start its new grid.', 'Ô chữ 4×4 đã thay đổi. Hãy tiếp tục để bắt đầu bảng mới.', 'ปริศนา 4×4 เปลี่ยนแล้ว กดเล่นต่อเพื่อเริ่มตารางใหม่', 'Teka silang kata 4×4 telah berubah. Sambung untuk memulakan petak baharu.', 'Teka-teki 4×4 sudah berubah. Lanjutkan untuk mulai papan baru.', 'El crucigrama de 4×4 ha cambiado. Pulsa Continuar para empezar el nuevo tablero.', '4×4の もんだいが あたらしく なりました。「つづきから」で あたらしい 4×4を はじめます。'];
+
+
+const themes = [
+  ['garden', '#234969'], ['lunch', '#8f5440'], ['school', '#386657'], ['shops', '#784b67'],
+  ['festival', '#973d49'], ['seaside', '#196782'], ['hills', '#507141'], ['rail', '#48646f'],
+  ['moon', '#49416f'], ['maple', '#9b492d'], ['harbor', '#166d69'], ['snow', '#486c89'],
+  ['shrine', '#9a353b'], ['sunrise', '#784c79']
+];
+
+export const stages = themes.flatMap(([theme, color], index) => {
+  const size = index + 3;
+  const opening = openingStages[index];
+  const added = grids[size].slice(0, opening ? 3 : 4).map((entries, puzzleIndex) => ({
+    size, theme, color, id: size + 'x' + size + '-' + (puzzleIndex + (opening ? 2 : 1)),
+    words: entries.map(([wordIndex, start, vertical]) => {
+      const [answer, ...clues] = vocabulary[wordIndex];
+      return { answer, clues, direction: vertical ? 'down' : 'across', voiceId: 'vocab-' + wordIndex,
+        cells: [...answer].map((_, index) => start + index * (vertical ? size : 1)) };
+    })
+  }));
+  return opening ? [{ ...opening, color, id: size + 'x' + size + '-1' }, ...added] : added;
+});
+
+Object.assign(copy, {
+  bravo: ['Nice work!','Làm tốt lắm!','ทำได้ดีมาก!','Syabas!','Kerja bagus!','¡Muy bien!','よく できました！'],
+  victory: ['All puzzles cleared!','Bạn đã giải hết các ô chữ!','ไขปริศนาครบทุกด่านแล้ว!','Semua teka silang kata selesai!','Semua teka-teki selesai!','¡Resolviste todos los crucigramas!','ぜんもん クリア！'],
+  learned: ['Listen to the words you solved.','Nghe lại những từ bạn đã giải.','ฟังคำศัพท์ที่คุณตอบถูกอีกครั้ง','Dengar semula perkataan yang anda selesaikan.','Dengarkan kembali kata yang kamu pecahkan.','Escucha las palabras que resolviste.','といた ことばを きいてみよう。']
+});

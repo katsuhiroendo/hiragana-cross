@@ -1,4 +1,4 @@
-import { copy, languages, stages } from './content.mjs?v=3';
+import { copy, languages, stages } from './content.mjs?v=4';
 import { effect } from './audio.mjs?v=2';
 
 const $ = id => document.getElementById(id);
@@ -25,13 +25,15 @@ function audioSettings(settings) {
   };
 }
 const empty = (locale, stage = 0, settings = initialAudio) =>
-  ({ stage, revision: stages[stage].revision ?? 1, cells: boards[stage].map(() => ''), clue: 0, cell: 0, revealed: [], locale, ...audioSettings(settings) });
+  ({ stage, puzzleId: stages[stage].id, revision: stages[stage].revision ?? 1, cells: boards[stage].map(() => ''), clue: 0, cell: stages[stage].words[0].cells[0], revealed: [], locale, ...audioSettings(settings) });
 const validKana = value => typeof value === 'string' && /^[ぁ-ゖ]$/u.test(value);
 let puzzleUpdated = false;
 function read() {
   try {
     const saved = JSON.parse(localStorage.getItem(saveKey));
-    const stage = saved?.stage ?? 0;
+    const stage = saved?.puzzleId
+      ? stages.findIndex(puzzle => puzzle.id === saved.puzzleId)
+      : saved?.stage === 1 ? 4 : 0;
     const answer = boards[stage];
     if (!answer || !saved || !Array.isArray(saved.cells) || saved.cells.length !== answer.length ||
         !languages.some(([locale]) => locale === saved.locale)) return null;
@@ -41,7 +43,7 @@ function read() {
     }
     if (!saved.cells.every((value, index) => value === '' || (answer[index] && validKana(value))) ||
         !stages[stage].words[saved.clue]?.cells.includes(saved.cell)) return null;
-    return { ...saved, stage, ...audioSettings(saved), revealed: Array.isArray(saved.revealed) ? saved.revealed : [] };
+    return { ...saved, stage, puzzleId: stages[stage].id, ...audioSettings(saved), revealed: Array.isArray(saved.revealed) ? saved.revealed : [] };
   } catch { return null; }
 }
 function preferredLocale() {
@@ -94,6 +96,9 @@ const answer = () => boards[state.stage];
 let renderedStage = -1;
 let tiles = [];
 let clueButtons = [];
+let celebratingStage = -1;
+let focusedClue = -1;
+let focusedTiles = [];
 const solved = word => word.cells.every((cell, index) => state.cells[cell] === word.answer[index]);
 const complete = () => words().every(solved);
 const locked = cell => state.revealed.includes(cell) || words().some(word => word.cells.includes(cell) && solved(word));
@@ -181,6 +186,7 @@ const flags = languages.map(([locale, flag, label]) => {
 });
 function buildBoard() {
   renderedStage = state.stage;
+  focusedClue = -1;
   $('board').replaceChildren();
   $('clues').replaceChildren();
   $('board').style.setProperty('--size', puzzle().size);
@@ -226,7 +232,11 @@ function render() {
   $('puzzle-updated').hidden = !puzzleUpdated || playing;
   if (!playing) return;
   if (renderedStage !== state.stage) buildBoard();
-  document.querySelector('main').dataset.theme = puzzle().theme;
+  const main = document.querySelector('main');
+  main.dataset.theme = puzzle().theme;
+  main.style.setProperty('--stage-color', puzzle().color);
+  $('board').classList.toggle('dense', puzzle().size >= 8);
+  $('clues').classList.toggle('dense', puzzle().size >= 8);
   $('size').textContent = puzzle().size + '×' + puzzle().size;
   $('sound').setAttribute('aria-pressed', String(state.sound));
   $('music').value = state.music;
@@ -262,7 +272,9 @@ function render() {
   $('ime').setAttribute('aria-label', t('typing'));
   $('ime').disabled = done;
   $('next').hidden = !done || state.stage === stages.length - 1;
-  $('home-button').hidden = !done || !$('next').hidden;
+  $('home-button').hidden = !done;
+  renderFocusedWord(word, done);
+  renderCelebration(done);
   $('reveal').disabled = done || solved(word);
   const next = !locked(state.cell) ? state.cell : word.cells.find(cell => !locked(cell));
   const correct = answer()[next];
@@ -273,6 +285,57 @@ function render() {
   });
   erase.disabled = done || solved(word);
   erase.setAttribute('aria-label', t('delete'));
+}
+
+function playWord(index) {
+  if (!state.sound) return;
+  const word = words()[index];
+  const prefix = puzzle().size === 4 ? '1-v' + state.revision + '-' : '';
+  const source = word.voiceId ?? prefix + index;
+  ducked = true;
+  mixMusic();
+  voice.src = 'assets/voice/' + source + '.mp3';
+  voice.play().catch(stopVoice);
+}
+
+function renderFocusedWord(word, done) {
+  const region = $('focus-word');
+  region.hidden = done || puzzle().size < 9;
+  if (region.hidden) return;
+  if (focusedClue !== state.clue) {
+    focusedClue = state.clue;
+    focusedTiles = word.cells.map(cell => button('', () => selectCell(cell)));
+    region.replaceChildren(...focusedTiles);
+  }
+  focusedTiles.forEach((tile, i) => {
+    const cell = word.cells[i];
+    tile.lang = 'ja';
+    tile.textContent = state.cells[cell] || '·';
+    tile.setAttribute('aria-label', (i + 1) + (state.cells[cell] ? ' · ' + state.cells[cell] : ''));
+    tile.classList.toggle('current', cell === state.cell);
+    tile.classList.toggle('solved', locked(cell));
+  });
+}
+
+function renderCelebration(done) {
+  $('celebration').hidden = !done;
+  $('play').classList.toggle('celebrating', done);
+  if (!done) {
+    celebratingStage = -1;
+    return;
+  }
+  $('celebration-title').textContent = t(state.stage === stages.length - 1 ? 'victory' : 'bravo');
+  $('celebration-progress').textContent = t('stage') + ' ' + (state.stage + 1) + ' / ' + stages.length + ' · ' + t('clear');
+  $('course-progress').max = stages.length;
+  $('course-progress').value = state.stage + 1;
+  if (celebratingStage === state.stage) return;
+  celebratingStage = state.stage;
+  $('learned-words').replaceChildren(...words().map((word, index) => {
+    const review = button(word.answer + ' 🔊', () => playWord(index));
+    review.lang = 'ja';
+    return review;
+  }));
+  $('celebration-title').focus({ preventScroll: true });
 }
 
 $('start').onclick = () => {
@@ -329,14 +392,7 @@ $('next').onclick = () => {
 $('home-button').onclick = exit;
 $('reveal').onclick = revealLetter;
 $('direction').onclick = () => selectCell(state.cell);
-$('listen').onclick = () => {
-  if (!state.sound) return;
-  ducked = true;
-  mixMusic();
-  const prefix = state.stage ? state.stage + '-v' + state.revision + '-' : '';
-  voice.src = 'assets/voice/' + prefix + state.clue + '.mp3';
-  voice.play().catch(stopVoice);
-};
+$('listen').onclick = () => playWord(state.clue);
 $('ime').addEventListener('keydown', event => {
   if (event.key === 'Backspace' && !event.isComposing && !$('ime').value) {
     event.preventDefault();
