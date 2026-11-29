@@ -5,7 +5,16 @@
 <title>ひらがなクロス · Hiragana Cross</title>
 <link rel="stylesheet" href="style.css?v=9">
 <main>
-  <header><h1 lang="ja">ひらがなクロス</h1><p>HIRAGANA CROSS</p></header>
+  <header>
+    <div class="header-titles">
+      <h1 lang="ja">ひらがなクロス</h1>
+      <p>HIRAGANA CROSS</p>
+    </div>
+    <div id="player-badge" class="player-badge" hidden>
+      <span class="player-label">Player:</span>
+      <strong id="player-name"></strong>
+    </div>
+  </header>
   <nav id="languages"></nav>
   <section id="home" class="panel" hidden>
     <h2 data-text="garden"></h2>
@@ -46,5 +55,13 @@
   </section>
   <p id="status" role="status"></p>
 </main>
-<script type="module" src="game.mjs?v=8"></script>
+<div id="jls-auth-gate" class="auth-gate-backdrop" hidden>
+  <div class="auth-gate-card">
+    <div class="auth-gate-icon">🧩</div>
+    <h2 data-text="jlsRequired">Access restricted</h2>
+    <p data-text="jlsRequiredDesc">Please launch this tool from Japanese Learning Studio (JLS) after signing in.</p>
+    <a href="https://jls-prod.xendouk.workers.dev" id="back-jls-btn" class="primary auth-gate-link" data-text="openJls">Open JLS</a>
+  </div>
+</div>
+<script type="module" src="game.mjs?v=9"></script>
 </html>

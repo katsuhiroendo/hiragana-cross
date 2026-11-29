@@ -3,7 +3,125 @@ import { effect } from './audio.mjs?v=3';
 import { celebrationKind, showCelebration } from './celebration.mjs?v=3';
 
 const $ = id => document.getElementById(id);
-const saveKey = 'hiragana-cross:v1';
+
+const JLS_API_ORIGIN = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+  ? 'http://localhost:8787'
+  : 'https://jls-prod.xendouk.workers.dev';
+const SHARED_SECRET = 'jls-hiragana-cross-sso-secret-202611';
+
+function parseBase64Url(str) {
+  try {
+    let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const binary = atob(b64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  } catch {
+    return null;
+  }
+}
+
+async function verifyTicket(ticket, secret) {
+  try {
+    if (!ticket || typeof ticket !== 'string') return null;
+    const parts = ticket.split('.');
+    if (parts.length !== 2) return null;
+    const [payloadB64, sigB64] = parts;
+    const sigBytes = parseBase64Url(sigB64);
+    if (!sigBytes) return null;
+
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey(
+      'raw',
+      enc.encode(secret),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['verify']
+    );
+    const isValid = await crypto.subtle.verify('HMAC', key, sigBytes, enc.encode(payloadB64));
+    if (!isValid) return null;
+
+    const payloadBytes = parseBase64Url(payloadB64);
+    if (!payloadBytes) return null;
+    const payloadText = new TextDecoder().decode(payloadBytes);
+    const payload = JSON.parse(payloadText);
+
+    const now = Math.floor(Date.now() / 1000);
+    if (payload.exp && payload.exp < now - 60) return null;
+    if (payload.aud !== 'hiragana-cross') return null;
+    if (!payload.uid) return null;
+
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+const urlParams = new URLSearchParams(window.location.search);
+const ticketParam = urlParams.get('ticket');
+const langParam = urlParams.get('lang');
+
+let session = null;
+if (ticketParam) {
+  session = await verifyTicket(ticketParam, SHARED_SECRET);
+  if (session) {
+    session.ticket = ticketParam;
+    try {
+      sessionStorage.setItem('hiragana-cross-jls-session', JSON.stringify(session));
+      localStorage.setItem('hiragana-cross-sso-ticket', ticketParam);
+    } catch {}
+    urlParams.delete('ticket');
+    const newQuery = urlParams.toString();
+    const newUrl = window.location.pathname + (newQuery ? '?' + newQuery : '') + window.location.hash;
+    window.history.replaceState({}, document.title, newUrl);
+  }
+}
+
+if (!session) {
+  try {
+    const stored = sessionStorage.getItem('hiragana-cross-jls-session');
+    if (stored) session = JSON.parse(stored);
+  } catch {}
+}
+
+if (session && !session.ticket) {
+  try {
+    const savedTicket = localStorage.getItem('hiragana-cross-sso-ticket');
+    if (savedTicket) session.ticket = savedTicket;
+  } catch {}
+}
+
+function preferredLocale() {
+  const browserLocale = navigator.language.split('-')[0];
+  return languages.some(([locale]) => locale === browserLocale) ? browserLocale : 'en';
+}
+
+// Access restricted if not signed in via JLS
+if (!session || !session.uid) {
+  const gate = $('jls-auth-gate');
+  if (gate) gate.hidden = false;
+  const initialLocale = langParam && languages.some(([l]) => l === langParam) ? langParam : preferredLocale();
+  document.documentElement.lang = initialLocale;
+  const langIdx = languages.findIndex(([l]) => l === initialLocale);
+  document.querySelectorAll('[data-text]').forEach(node => {
+    if (copy[node.dataset.text]) {
+      node.textContent = copy[node.dataset.text][langIdx >= 0 ? langIdx : 0];
+    }
+  });
+  throw new Error("JLS_AUTHENTICATION_REQUIRED");
+}
+
+if (session?.name) {
+  const badge = $('player-badge');
+  const nameEl = $('player-name');
+  if (badge && nameEl) {
+    nameEl.textContent = session.name;
+    badge.hidden = false;
+  }
+}
+
+const saveKey = `hiragana-cross:${session.uid}`;
 const boards = stages.map(({ size, words }) => {
   const cells = Array(size * size).fill('');
   for (const word of words) {
@@ -47,13 +165,15 @@ function read() {
     return { ...saved, stage, puzzleId: stages[stage].id, ...audioSettings(saved), revealed: Array.isArray(saved.revealed) ? saved.revealed : [] };
   } catch { return null; }
 }
-function preferredLocale() {
-  const browserLocale = navigator.language.split('-')[0];
-  return languages.some(([locale]) => locale === browserLocale) ? browserLocale : 'en';
-}
+const preferred = langParam && languages.some(([l]) => l === langParam)
+  ? langParam
+  : (session.locale && languages.some(([l]) => l === session.locale) ? session.locale : preferredLocale());
 
 let saved = read();
-let state = saved || empty(preferredLocale());
+let state = saved || empty(preferred);
+if (saved && langParam && languages.some(([l]) => l === langParam)) {
+  state.locale = langParam;
+}
 let playing = false;
 const voice = new Audio();
 const music = new Audio();

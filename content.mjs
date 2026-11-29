@@ -32,7 +32,18 @@ export const copy = {
   typing: ['Type in Japanese','Nhập tiếng Nhật','พิมพ์ภาษาญี่ปุ่น','Taip dalam bahasa Jepun','Ketik dalam bahasa Jepang','Escribir en japonés','にほんごで にゅうりょく'],
   clear: ['Stage clear!','Đã qua màn!','ผ่านด่านแล้ว!','Peringkat selesai!','Tahap selesai!','¡Nivel completado!','ステージ クリア！'],
   failed: ['Could not save. Please try again.','Không thể lưu. Hãy thử lại.','บันทึกไม่ได้ โปรดลองอีกครั้ง','Gagal menyimpan. Cuba lagi.','Gagal menyimpan. Coba lagi.','No se pudo guardar. Inténtalo de nuevo.','セーブできませんでした。もういちど おためしください。'],
-  restart: ['Replace the saved puzzle?','Thay ván đã lưu?','แทนที่เกมที่บันทึกไว้หรือไม่','Gantikan permainan tersimpan?','Ganti permainan tersimpan?','¿Reemplazar la partida guardada?','セーブした データを うわがきしますか？']
+  restart: ['Replace the saved puzzle?','Thay ván đã lưu?','แทนที่เกมที่บันทึกไว้หรือไม่','Gantikan permainan tersimpan?','Ganti permainan tersimpan?','¿Reemplazar la partida guardada?','セーブした データを うわがきしますか？'],
+  jlsRequired: ['Access restricted', 'Truy cập bị hạn chế', 'จำกัดการเข้าถึง', 'Akses terhad', 'Akses dibatasi', 'Acceso restringido', '利用制限'],
+  jlsRequiredDesc: [
+    'Please launch this tool from Japanese Learning Studio (JLS) after signing in.',
+    'Vui lòng mở công cụ này từ Japanese Learning Studio (JLS) sau khi đăng nhập.',
+    'กรุณาเปิดเครื่องมือนี้จาก Japanese Learning Studio (JLS) หลังจากเข้าสู่ระบบ',
+    'Sila buka alat ini daripada Japanese Learning Studio (JLS) selepas log masuk.',
+    'Silakan buka alat ini dari Japanese Learning Studio (JLS) setelah masuk.',
+    'Abre esta herramienta desde Japanese Learning Studio (JLS) después de iniciar sesión.',
+    'ログイン後に Japanese Learning Studio (JLS) から起動してください。'
+  ],
+  openJls: ['Open JLS', 'Mở JLS', 'เปิด JLS', 'Buka JLS', 'Buka JLS', 'Abrir JLS', 'JLSを開く']
 };
 
 const openingStages = [

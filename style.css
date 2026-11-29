@@ -3,7 +3,10 @@
 [hidden]{display:none!important}
 body{margin:0}
 main{max-width:620px;min-height:100svh;margin:auto;background:radial-gradient(ellipse at top,#fff8e9,#f4e0ba);padding:16px clamp(10px,3vw,25px) 18px}
-header{text-align:center;background:repeating-radial-gradient(ellipse at bottom,#234969 0 5px,#193855 6px 11px);color:var(--cream);padding:11px;border-radius:21px;box-shadow:0 4px #102e46}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:repeating-radial-gradient(ellipse at bottom,#234969 0 5px,#193855 6px 11px);color:var(--cream);padding:10px 18px;border-radius:21px;box-shadow:0 4px #102e46}
+.header-titles{text-align:left}
+.player-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--cream);color:var(--ink);font-size:.82rem;font-weight:750;box-shadow:0 2px rgba(0,0,0,.2)}
+.player-badge .player-label{opacity:.65;font-size:.75rem}
 h1,h2,p{margin:0}
 h1{font-size:clamp(1.9rem,8vw,3.4rem);letter-spacing:-.035em;line-height:1.22}
 header p{letter-spacing:.2em;font-weight:800;font-size:.75rem}
@@ -42,6 +45,52 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
 .panel{text-align:center;margin:40px auto;padding:24px 10px;border:2px solid var(--ink);border-radius:20px;background:#fff7e7}
 .panel p{margin:12px 0 19px}.panel button{margin:4px}
 #status{color:#8b302c;text-align:center;margin-top:8px}
+
+.auth-gate-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(19, 46, 77, 0.85);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.auth-gate-card {
+  max-width: 420px;
+  width: 100%;
+  background: #fff8e9;
+  border: 2px solid #bb9c72;
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  color: #132e4d;
+}
+.auth-gate-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+.auth-gate-card h2 {
+  font-size: 1.3rem;
+  margin: 0 0 10px;
+  color: #132e4d;
+}
+.auth-gate-card p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0 0 24px;
+  opacity: 0.85;
+}
+.auth-gate-link {
+  display: inline-block;
+  text-decoration: none;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 
 #board { grid-template-columns: repeat(var(--size, 3), 1fr); }
