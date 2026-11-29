@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { languages, stages } from './content.mjs';
+import { celebrationScenes } from './celebration.mjs';
 
 test('the 4×4 grid has a three-or-more-letter clue in both directions for every tile', () => {
   const { size, words } = stages.find(stage => stage.id === '4x4-1');
@@ -93,4 +94,11 @@ test('all 56 puzzles use real uninterrupted slots, matching crossings and seven 
       assert.equal(entries.size, 0, id);
     }
   }
+});
+
+
+test('each stage has its own celebration scene and motif', () => {
+  assert.equal(celebrationScenes.length, stages.length);
+  assert.equal(new Set(celebrationScenes.map(([id]) => id)).size, stages.length);
+  assert.equal(new Set(celebrationScenes.map(([, motif]) => motif)).size, stages.length);
 });

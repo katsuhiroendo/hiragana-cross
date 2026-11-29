@@ -99,7 +99,7 @@ main:not([data-theme=garden]) .board-scene img {display:none}
 #board .tile {min-height:0;min-width:0;}
 #board.dense {width:min(95%,415px);gap:2px;border-radius:13px;}
 #board.dense .tile,#board.dense .block {border-radius:4px;}
-#board.dense .tile {font-size:clamp(.64rem,3.4vw,1.27rem);border-width:1px;box-shadow:none;}
+#board.dense .tile {border-width:1px;box-shadow:none;}
 #board.dense .tile.current {border-width:2px;}
 #clues.dense {max-height:99px;overflow:auto;align-content:start;justify-content:start;padding:3px 3px 6px;}
 #clues.dense button {min-height:38px;}
@@ -151,41 +151,6 @@ main:not([data-theme=garden]) .board-scene img {display:none}
 }
 .party-piece:nth-child(6n + 1) {background:none;}
 .party-piece:nth-child(4n) {width:4px;height:14px;}
-@keyframes party-fall {
-  0% {opacity:0;transform:translate(var(--from),0) scale(.35);}
-  16% {opacity:1;}
-  75% {opacity:1;transform:translate(var(--dx),var(--dy)) rotate(var(--spin));}
-  100% {opacity:0;transform:translate(var(--dx),calc(var(--dy) + 62px)) rotate(var(--spin));}
-}
-.cracker-cone {
-  position:absolute;top:29%;left:calc(50% - 112px);width:59px;height:63px;
-  clip-path:polygon(24% 0,98% 13%,0 100%);
-  background:repeating-linear-gradient(143deg,#ffdf78 0 8px,#d94a70 8px 15px,#ff923e 15px 23px);
-  transform:rotate(12deg);animation:cracker-pop .75s both, party-vanish .40s 1.85s forwards;
-}
-.cracker-cone.right {left:auto;right:calc(50% - 112px);scale:-1 1;}
-@keyframes cracker-pop {
-  0% {opacity:0;transform:translate(-12px,24px) scale(.65) rotate(-15deg);}
-  44% {opacity:1;transform:translate(0,0) scale(1) rotate(12deg);}
-  56% {transform:translate(-8px,10px) scale(.94) rotate(1deg);}
-  100% {transform:rotate(12deg);}
-}
-.party-string {position:absolute;left:50%;top:0;height:26%;width:3px;background:#ad6b17;}
-.ball-half {
-  position:absolute;left:calc(50% - 44px);top:16%;width:44px;height:69px;border-radius:85% 0 0 85% / 50%;
-  border:2px solid #ffd166;border-right:0;transform-origin:100% 15%;
-  background:repeating-linear-gradient(150deg,#ffdf78 0 8px,#ec7546 8px 14px,#bd394e 14px 22px);
-  animation:ball-open .82s both;
-}
-.ball-half.right {left:50%;scale:-1 1;translate:-44px 0;}
-@keyframes ball-open {0%,34% {transform:rotate(0);} 74% {transform:rotate(69deg);} 100% {transform:rotate(49deg);}}
-.party-ribbon {
-  position:absolute;left:calc(50% - 15px);top:19%;height:38%;width:30px;
-  background:linear-gradient(90deg,#ffeec3,#fffdf0 60%,#f9c971);
-  clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);transform-origin:top;
-  animation:ribbon-drop 1s both;
-}
-@keyframes ribbon-drop {0%,39% {transform:scaleY(0);} 74% {transform:scaleY(1.1);} 100% {transform:scaleY(1);}}
 .clap {
   position:absolute;left:50%;top:50%;font-size:clamp(35px,7vw,70px);line-height:1;
   transform:translate(-50%,-50%);animation:party-clap .32s .19s alternate 5 both;
@@ -195,7 +160,6 @@ main:not([data-theme=garden]) .board-scene img {display:none}
 @keyframes party-clap {from {transform:translate(-50%,-53%) scale(.78) rotate(-11deg);} to {transform:translate(-50%,-47%) scale(1.09) rotate(8deg);}}
 @media (prefers-reduced-motion:reduce) {
   .party-piece:nth-child(-n + 24) {opacity:.85;transform:translate(var(--dx),var(--dy)) rotate(var(--spin));}
-  .ball-half {transform:rotate(49deg);}
 }
 @media (min-width:760px) and (max-height:740px) {
   #celebration {padding:14px 20px;margin-top:7px;}
@@ -203,8 +167,7 @@ main:not([data-theme=garden]) .board-scene img {display:none}
 }
 
 #board.barred {gap:1px;border-radius:14px;}
-#board.barred .tile {position:relative;border-radius:3px;box-shadow:none;border-width:1px;font-size:clamp(.78rem,calc(29vw / var(--size)),2.2rem);}
-#board.barred:not(.dense) .tile {font-size:clamp(1.25rem,calc(47vw / var(--size)),2.4rem);}
+#board.barred .tile {position:relative;border-radius:3px;box-shadow:none;border-width:1px;}
 #board.barred .tile.bar-right::after,#board.barred .tile.bar-bottom::before {
   content:'';position:absolute;background:var(--stage-color);pointer-events:none;z-index:1;
 }
@@ -214,3 +177,48 @@ main:not([data-theme=garden]) .board-scene img {display:none}
 @media (min-width:760px) {
   #board.barred.dense {width:min(95%,410px,max(200px,calc(100svh - 297px)));}
 }
+
+#board {container-type:inline-size;}
+#board .tile {
+  display:grid;place-items:center;overflow:hidden;line-height:1;
+  font-size:clamp(.65rem,calc(64cqi / var(--size,3)),3.45rem);
+}
+#board.barred .tile.bar-right::after {right:-1px;top:0;bottom:0;width:3px;}
+#board.barred .tile.bar-bottom::before {bottom:-1px;left:0;right:0;height:3px;}
+
+.party-motif {
+  position:absolute;top:41%;left:50%;font-size:clamp(48px,10vw,88px);line-height:1;
+  translate:-50% -50%;filter:drop-shadow(0 5px 12px #ffffffa3);
+  animation:motif-bounce 1.6s cubic-bezier(.21,.61,.38,1) both;
+}
+.motion-drift,.motion-rain {animation-name:motif-drift;}
+.motion-rise {animation-name:motif-rise;}
+.motion-sweep,.motion-swim {animation-name:motif-sweep;}
+.motion-arc {animation-name:motif-arc;}
+.motion-spin {animation-name:motif-spin;}
+.motion-swing {animation-name:motif-swing;}
+.motion-burst {animation-name:motif-burst;}
+@keyframes motif-bounce {0%{opacity:0;transform:translateY(95px) scale(.4)}45%{opacity:1;transform:translateY(-36px) scale(1.1)}72%{transform:translateY(9px) scale(.95)}100%{transform:none}}
+@keyframes motif-drift {from{opacity:0;transform:translate(-110px,-85px) rotate(-20deg)}to{opacity:1;transform:translate(38px,26px) rotate(18deg)}}
+@keyframes motif-rise {from{opacity:0;transform:translateY(100px) scale(.8)}to{opacity:1;transform:translateY(-22px)}}
+@keyframes motif-sweep {0%{opacity:0;transform:translate(-190px,35px) scale(.65)}65%{opacity:1}100%{transform:translate(53px,-9px)}}
+@keyframes motif-arc {0%{opacity:0;transform:translate(-120px,95px)}55%{opacity:1;transform:translate(3px,-55px) rotate(-13deg)}100%{transform:translate(64px,5px)}}
+@keyframes motif-spin {0%{opacity:0;transform:rotate(-155deg) scale(.25)}60%{opacity:1;transform:rotate(22deg) scale(1.12)}100%{transform:none}}
+@keyframes motif-swing {0%{opacity:0;transform:translateY(-90px) rotate(-22deg)}50%{opacity:1;transform:rotate(21deg)}100%{transform:rotate(-7deg)}}
+@keyframes motif-burst {0%{opacity:0;transform:scale(.15)}48%{opacity:1;transform:scale(1.33)}100%{transform:scale(1.06)}}
+@keyframes party-fall {
+  0% {opacity:0;transform:translate(var(--from),var(--from-y,0px)) scale(.35);}
+  16% {opacity:1;}
+  75% {opacity:1;transform:translate(var(--dx),var(--dy)) rotate(var(--spin));}
+  100% {opacity:0;transform:translate(var(--dx),calc(var(--dy) + 62px)) rotate(var(--spin));}
+}
+.lantern-half {
+  position:absolute;top:41%;left:50%;font-size:clamp(48px,10vw,88px);line-height:1;
+  translate:-50% -50%;animation:lantern-left .9s both;
+}
+.lantern-half.left {clip-path:inset(0 50% 0 0);}
+.lantern-half.right {clip-path:inset(0 0 0 50%);animation-name:lantern-right;}
+.lantern-reveal {animation-delay:.48s;}
+@keyframes lantern-left {0%,36%{transform:none;opacity:1}100%{transform:translate(-56px,21px) rotate(22deg);opacity:0}}
+@keyframes lantern-right {0%,36%{transform:none;opacity:1}100%{transform:translate(56px,21px) rotate(-22deg);opacity:0}}
+@media (prefers-reduced-motion:reduce) {.lantern-half{display:none;}}

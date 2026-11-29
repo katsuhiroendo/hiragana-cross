@@ -1,6 +1,6 @@
 import { copy, languages, stages } from './content.mjs?v=5';
 import { effect } from './audio.mjs?v=3';
-import { celebrationKind, showCelebration } from './celebration.mjs?v=2';
+import { celebrationKind, showCelebration } from './celebration.mjs?v=3';
 
 const $ = id => document.getElementById(id);
 const saveKey = 'hiragana-cross:v1';
