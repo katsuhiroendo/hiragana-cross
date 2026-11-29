@@ -77,6 +77,38 @@ nav button[aria-pressed=true],#clues button[aria-pressed=true]{border:2px solid 
   background-repeat:no-repeat;
   filter:drop-shadow(0 0 5px #ffb929);
 }
+body:has(#board.cleared) {overflow-x:clip;}
+
+.clear-burst {display:none;}
+#board.cleared .clear-burst {
+  display:block;position:absolute;inset:0;z-index:2;pointer-events:none;
+}
+.clear-burst::before {
+  content:"";position:absolute;inset:-19%;
+  background:repeating-conic-gradient(from 8deg,transparent 0deg 9deg,#ffce57c9 11deg,#fff7c1 13deg,transparent 16deg 25deg);
+  mask:radial-gradient(ellipse,transparent 49%,#000 63%,transparent 73%);
+}
+.clear-burst i {
+  position:absolute;top:50%;left:50%;width:clamp(15px,9cqi,32px);aspect-ratio:1;
+  background:#fffbd5;
+  clip-path:polygon(50% 0,62% 37%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 37%);
+  transform:translate(-50%,-50%) rotate(var(--angle)) translateX(53cqi);
+}
+.clear-burst i:nth-child(3n) {background:#ffae28;width:clamp(10px,6cqi,21px);}
+@media (prefers-reduced-motion: no-preference) {
+  .clear-burst::before {animation:clear-rays 1s ease-out both;}
+  .clear-burst i {animation:clear-star .76s var(--delay) ease-out both;}
+}
+@keyframes clear-rays {
+  0% {opacity:.2;transform:scale(.8);}
+  27% {opacity:1;transform:scale(1.04) rotate(7deg);}
+  100% {opacity:0;transform:scale(1.22) rotate(18deg);}
+}
+@keyframes clear-star {
+  0% {opacity:0;transform:translate(-50%,-50%) rotate(var(--angle)) translateX(41cqi) scale(.2);}
+  33% {opacity:1;scale:1.15;}
+  100% {opacity:0;transform:translate(-50%,-50%) rotate(var(--angle)) translateX(var(--reach)) rotate(85deg) scale(.55);}
+}
 #board.cleared .tile {
   background:linear-gradient(125deg,#e6a322 0%,#ffe386 30%,#fff8ce 47%,#ffe386 62%,#e6a322 100%);
   background-size:240% 100%;

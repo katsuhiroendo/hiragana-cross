@@ -469,6 +469,17 @@ function buildBoard() {
     $('board').append(tile);
     return tile;
   });
+  const sparks = document.createElement('div');
+  sparks.className = 'clear-burst';
+  sparks.setAttribute('aria-hidden', 'true');
+  for (let index = 0; index < 20; index++) {
+    const spark = document.createElement('i');
+    spark.style.setProperty('--angle', (index * 18 + 9) + 'deg');
+    spark.style.setProperty('--reach', (60 + (index % 4) * 5) + 'cqi');
+    spark.style.setProperty('--delay', (index % 5) * 24 + 'ms');
+    sparks.append(spark);
+  }
+  $('board').append(sparks);
   clueButtons = words().map((word, index) => {
     const node = button('', () => selectClue(index));
     $('clues').append(node);
