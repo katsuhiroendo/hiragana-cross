@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ひらがなクロス · Hiragana Cross</title>
 <link rel="stylesheet" href="style.css?v=13">
-<link rel="stylesheet" href="arcade.css?v=6">
+<link rel="stylesheet" href="arcade.css?v=7">
 <main>
   <header>
     <div class="header-titles">
@@ -27,7 +27,13 @@
     <div id="home-ranking"></div>
   </section>
   <section id="play" hidden>
-    <div class="progress"><strong id="stage"></strong><span id="size"></span><button id="sound" data-text="sound" aria-pressed="true"></button><button id="exit" data-text="exit"></button></div>
+    <div class="progress">
+      <div class="stage-status"><strong id="stage"></strong><span id="size"></span></div>
+      <div class="stage-controls">
+        <button id="sound" data-text="sound" aria-pressed="true"></button>
+        <button id="exit" data-text="exit"></button>
+      </div>
+    </div>
     <div class="score-hud">
       <div class="score-stage"><span data-text="stagePoints"></span><strong id="stage-score">0</strong></div>
       <div class="score-total"><span data-text="totalPoints"></span><strong id="total-score">0</strong></div>
