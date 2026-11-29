@@ -19,6 +19,7 @@ export const copy = {
   listen: ['Listen','Nghe','ฟัง','Dengar','Dengarkan','Escuchar','きく'],
   delete: ['Delete letter','Xóa chữ','ลบตัวอักษร','Padam huruf','Hapus huruf','Borrar letra','1もじ けす'],
   typing: ['Type in Japanese','Nhập tiếng Nhật','พิมพ์ภาษาญี่ปุ่น','Taip dalam bahasa Jepun','Ketik dalam bahasa Jepang','Escribir en japonés','にほんごで にゅうりょく'],
+  wordSolved: ['Solved','Đã giải','ตอบถูกแล้ว','Selesai','Sudah terjawab','Resuelto','せいかいずみ'],
   clear: ['Stage clear!','Đã qua màn!','ผ่านด่านแล้ว!','Peringkat selesai!','Tahap selesai!','¡Nivel completado!','ステージ クリア！'],
   failed: ['Could not save. Please try again.','Không thể lưu. Hãy thử lại.','บันทึกไม่ได้ โปรดลองอีกครั้ง','Gagal menyimpan. Cuba lagi.','Gagal menyimpan. Coba lagi.','No se pudo guardar. Inténtalo de nuevo.','セーブできませんでした。もういちど おためしください。'],
   restart: ['Replace the saved puzzle?','Thay ván đã lưu?','แทนที่เกมที่บันทึกไว้หรือไม่','Gantikan permainan tersimpan?','Ganti permainan tersimpan?','¿Reemplazar la partida guardada?','セーブした データを うわがきしますか？'],

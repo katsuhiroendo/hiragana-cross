@@ -1,4 +1,4 @@
-import { copy, languages, stages } from './content.mjs?v=16';
+import { copy, languages, stages } from './content.mjs?v=17';
 import { effect } from './audio.mjs?v=7';
 import { clearCelebration, showCelebration } from './celebration.mjs?v=9';
 
@@ -521,7 +521,10 @@ function render() {
   });
   clueButtons.forEach((node,index) => {
     const clue = words()[index];
-    node.textContent = (index + 1) + (clue.direction === 'down' ? ' ↓' : ' →') + (solved(clue) ? ' ✓' : '');
+    const completed = solved(clue);
+    node.textContent = (index + 1) + (clue.direction === 'down' ? ' ↓' : ' →');
+    node.classList.toggle('completed', completed);
+    node.setAttribute('aria-label', [index + 1, t(clue.direction), ...(completed ? [t('wordSolved')] : [])].join(' · '));
     node.title = clue.clues[languageIndex()];
     node.setAttribute('aria-pressed', String(index === state.clue));
   });
