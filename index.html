@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ひらがなクロス · Hiragana Cross</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header><h1 lang="ja">ひらがなクロス</h1><p>HIRAGANA CROSS</p></header>
+  <nav id="languages"></nav>
+  <section id="home" class="panel" hidden>
+    <h2 data-text="garden"></h2>
+    <p data-text="intro"></p>
+    <button class="primary" id="resume" data-text="resume" hidden></button>
+    <button id="start" data-text="start"></button>
+  </section>
+  <section id="play" hidden>
+    <div class="progress"><strong id="stage"></strong><span>3×3</span><button id="exit" data-text="exit"></button></div>
+    <div class="board-scene"><img class="cat" src="assets/cat.webp" alt=""><img class="spring" src="assets/spring.webp" alt=""><div id="board" role="group"></div></div>
+    <div id="clues"></div>
+    <div class="clue">
+      <button id="direction"></button>
+      <img id="clue-picture" alt="" hidden>
+      <strong id="clue"></strong>
+      <button id="listen" hidden>🔊</button>
+    </div>
+    <div id="keys"></div>
+    <div class="actions"><button id="reveal" data-text="reveal"></button><button id="home-button" data-text="home" hidden></button></div>
+    <input id="ime" type="text" lang="ja" autocomplete="off" autocapitalize="off" inputmode="text">
+  </section>
+  <p id="status" role="status"></p>
+</main>
+<script type="module" src="game.mjs"></script>
+</html>
