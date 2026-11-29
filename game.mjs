@@ -1,5 +1,5 @@
 import { copy, languages, stages } from './content.mjs?v=17';
-import { effect } from './audio.mjs?v=7';
+import { effect } from './audio.mjs?v=8';
 import { clearCelebration, showCelebration } from './celebration.mjs?v=9';
 
 import { pointsForMove } from './scoring.mjs';
@@ -337,8 +337,10 @@ function input(value, reveal = false) {
     clearedWithoutHints: finished && !state.usedHint });
   state.stageScore += scoreChange;
   state.totalScore += scoreChange;
-  if (state.sound && !finished) effect(completedWords ? 'word' :
-    value ? 'tile' : 'erase', state.effectVolume / 100);
+  if (state.sound) {
+    const sound = finished ? 'sparkle' : completedWords ? 'word' : value ? 'tile' : 'erase';
+    effect(sound, state.effectVolume / 100);
+  }
   update();
 }
 
