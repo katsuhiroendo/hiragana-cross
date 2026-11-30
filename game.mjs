@@ -249,6 +249,7 @@ const answer = () => boards[state.stage];
 let renderedStage = -1;
 let tiles = [];
 let clueButtons = [];
+let wordFrame;
 let celebratingStage = -1;
 let clearPreviewTimer;
 const clearPreviewMs = 1600;
@@ -482,11 +483,52 @@ function buildBoard() {
     sparks.append(spark);
   }
   $('board').append(sparks);
+  wordFrame = document.createElement('div');
+  wordFrame.className = 'word-frame';
+  wordFrame.setAttribute('aria-hidden', 'true');
+  $('board').append(wordFrame);
   clueButtons = words().map((word, index) => {
     const node = button('', () => selectClue(index));
     $('clues').append(node);
     return node;
   });
+}
+
+function updateWordFrame(word, done) {
+  if (!wordFrame) return;
+  if (done || !word || !word.cells || !word.cells.length) {
+    wordFrame.hidden = true;
+    return;
+  }
+  const activeTiles = word.cells.map(cell => tiles[cell]).filter(Boolean);
+  if (!activeTiles.length) {
+    wordFrame.hidden = true;
+    return;
+  }
+  wordFrame.hidden = false;
+  wordFrame.dataset.direction = word.direction;
+
+  let minLeft = Infinity;
+  let minTop = Infinity;
+  let maxRight = -Infinity;
+  let maxBottom = -Infinity;
+
+  for (const tile of activeTiles) {
+    const l = tile.offsetLeft;
+    const t = tile.offsetTop;
+    const r = l + tile.offsetWidth;
+    const b = t + tile.offsetHeight;
+    if (l < minLeft) minLeft = l;
+    if (t < minTop) minTop = t;
+    if (r > maxRight) maxRight = r;
+    if (b > maxBottom) maxBottom = b;
+  }
+
+  const pad = 3;
+  wordFrame.style.left = `${minLeft - pad}px`;
+  wordFrame.style.top = `${minTop - pad}px`;
+  wordFrame.style.width = `${maxRight - minLeft + pad * 2}px`;
+  wordFrame.style.height = `${maxBottom - minTop + pad * 2}px`;
 }
 const letterButtons = Array.from({ length: 4 }, () => {
   const node = button('', () => input(node.textContent));
@@ -537,6 +579,7 @@ function render() {
     tile.classList.toggle('solved', locked(cell));
     tile.setAttribute('aria-label', (cell + 1) + (tile.textContent ? ' · ' + tile.textContent : ''));
   });
+  updateWordFrame(word, done);
   clueButtons.forEach((node,index) => {
     const clue = words()[index];
     const completed = solved(clue);
@@ -693,5 +736,10 @@ $('ime').addEventListener('input', event => {
     if (state.clue !== clue || $('retry-dialog').open) break;
   }
   event.target.value = '';
+});
+window.addEventListener('resize', () => {
+  if (playing && renderedStage === state.stage) {
+    updateWordFrame(words()[state.clue], complete());
+  }
 });
 render();
